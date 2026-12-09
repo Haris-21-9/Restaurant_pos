@@ -39,6 +39,11 @@ if (getenv('VERCEL')) {
         putenv('SESSION_DRIVER=cookie');
         $_ENV['SESSION_DRIVER'] = $_SERVER['SESSION_DRIVER'] = 'cookie';
     }
+    // Vercel mounts this entrypoint at /api/index.php, causing Symfony to strip "/api"
+    // from "/api/*" URLs via SCRIPT_NAME baseUrl detection. Normalize to root /index.php.
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
+    $_SERVER['PHP_SELF'] = '/index.php';
+    $_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/../public/index.php';
 }
 
 require __DIR__ . '/../public/index.php';
