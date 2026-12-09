@@ -1,0 +1,4 @@
+/* Popovers: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-popovers-page {
+  min-width: 0;
+}

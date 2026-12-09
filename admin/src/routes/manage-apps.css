@@ -1,0 +1,4 @@
+/* Manage Apps: shared Metor page styling is defined in colocated AdminPages.css. */
+.manage-apps-page {
+  min-width: 0;
+}

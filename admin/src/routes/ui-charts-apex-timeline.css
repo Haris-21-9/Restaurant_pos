@@ -1,0 +1,4 @@
+/* Timeline: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-timeline-page {
+  min-width: 0;
+}

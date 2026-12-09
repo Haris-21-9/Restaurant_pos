@@ -1,0 +1,205 @@
+.toolbarContainer {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Real-Time Ticket Search Bar */
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  max-width: 320px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  background: #030712;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 12px 8px 36px;
+  font-size: 0.85rem;
+  color: #f8fafc;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.3);
+  background: #090e17;
+}
+
+.searchInput::placeholder {
+  color: #64748b;
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.clearSearchBtn:hover {
+  color: #cbd5e1;
+}
+
+/* Dropdown Filters */
+.dropdownGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filterSelectWrapper {
+  position: relative;
+}
+
+.filterSelect {
+  appearance: none;
+  background: #030712;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 32px 8px 12px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.filterSelect:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f1f5f9;
+}
+
+.filterSelect:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.25);
+}
+
+.filterChevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+/* Right Actions Group */
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticketCountBadge {
+  font-size: 0.775rem;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+/* Prominent Emergency Override Action Button */
+.emergencyOverrideButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 0.825rem;
+  font-weight: 700;
+  border: 1px solid rgba(254, 202, 202, 0.25);
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.emergencyOverrideButton:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 0 26px rgba(239, 68, 68, 0.65);
+  transform: translateY(-1px);
+}
+
+.emergencyOverrideButton:active {
+  transform: translateY(0);
+}
+
+.emergencyIcon {
+  width: 16px;
+  height: 16px;
+  animation: pulseRotate 2s infinite ease-in-out;
+}
+
+@keyframes pulseRotate {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 900px) {
+  .toolbarContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .leftControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .searchWrapper {
+    max-width: 100%;
+  }
+  .dropdownGroup {
+    flex-wrap: wrap;
+  }
+  .rightActions {
+    justify-content: space-between;
+  }
+}

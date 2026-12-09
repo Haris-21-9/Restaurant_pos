@@ -1,0 +1,20 @@
+/* ==========================================================================
+   DELIVERY TERMINAL PAGE WRAPPER STYLES
+   Strict Code & Styling Isolation for /delivery/terminal
+   ========================================================================== */
+
+.delivery-terminal-page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  background-color: var(--bg-primary, #0f172a);
+  color: var(--text-primary, #f8fafc);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+[data-theme="light"] .delivery-terminal-page-wrapper {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+

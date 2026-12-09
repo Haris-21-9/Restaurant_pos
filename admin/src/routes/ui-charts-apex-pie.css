@@ -1,0 +1,4 @@
+/* Pie: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-pie-page {
+  min-width: 0;
+}

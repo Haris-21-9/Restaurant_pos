@@ -1,0 +1,70 @@
+"use client";
+
+import React, { useEffect } from "react";
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  process.env.VITE_API_BASE_URL ||
+  "http://127.0.0.1:8000/api";
+
+export function KitchenBrandingProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchBranding = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/settings`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const settings = await res.json();
+        if (!isMounted) return;
+
+        // 1. Dynamically update document title using specific kitchen_brand_name
+        const kitchenTitle =
+          settings.kitchen_brand_name ||
+          settings.kds_brand_name ||
+          (settings.app_name ? `${settings.app_name} Kitchen` : "Multani Kitchen");
+        document.title = settings.kitchen_brand_name || kitchenTitle;
+
+        // 2. Dynamically pull global app_favicon for browser tab icon
+        const fav =
+          settings.app_favicon ||
+          settings.favicon_url ||
+          settings.favicon ||
+          settings.app_logo;
+        if (fav) {
+          try {
+            localStorage.setItem("kds_brand_favicon", fav);
+          } catch {}
+
+          const existing = document.querySelectorAll<HTMLLinkElement>(
+            "link[rel*='icon'], link[rel='shortcut icon'], link[rel='apple-touch-icon']"
+          );
+          if (existing.length > 0) {
+            existing.forEach((el) => {
+              el.href = fav;
+            });
+          } else {
+            const link = document.createElement("link");
+            link.rel = "icon";
+            link.href = fav;
+            document.head.appendChild(link);
+          }
+        }
+      } catch {}
+    };
+
+    fetchBranding();
+    const interval = setInterval(fetchBranding, 3000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, []);
+
+  return <>{children}</>;
+}
+
+export default KitchenBrandingProvider;

@@ -1,0 +1,19 @@
+Role		|	ID/Code			Name				Accepted Username / Email / Login IDs		Password(s)
+Admin		|	1/admin-1/
+		|	ADM-101			System Admin / Sarah Connor	admin@admin.com, admin, 			admin123 (also admin, password123, 1234 in Login gateway)
+										admin@restaurant.com, adm-101, sarah
+___________________________________________________________________________________________________________________________________________________________________________________					
+		|
+Manager		|	emp-mgr-13/
+		|	EMP-PQ809		Asad Khan			manager@restaurant.com, manager, asad, 		manager123, asad123, password123, 1234, 123456
+		|								asad@gmail.com, emp-pq809			
+__________________________________________________________________________________________________________________________________________________________________________
+		|
+Cashier(POS #1)	|	emp-pos-04/ 		Haris Javed			cashier@restaurant.com, cashier, haris,		cashier123, haris123, 1234, 123456, password123
+		|	EMP-OJONL					 	haris@gmail.com, emp-ojonl
+________________________________________________________________________________________________________________________________________________________________
+		|									
+Cashier(POS #2)	|	emp-pos-05/ 
+		|	EMP-8G5OM		Daniyal				daniyal@gmail.com, daniyal, 			daniyal123, cashier123, 1234, 123456, password123
+		|								daniyal@restaurant.com, emp-8g5om	
+______________________________________________________________________________________________________________________________________________________________________________________-

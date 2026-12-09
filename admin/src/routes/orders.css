@@ -1,0 +1,4 @@
+/* Orders: shared Metor page styling is defined in colocated AdminPages.css. */
+.orders-page {
+  min-width: 0;
+}

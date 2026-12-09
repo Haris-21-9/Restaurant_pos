@@ -1,0 +1,207 @@
+.rider-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.rider-modal-dialog {
+  background: var(--card, #ffffff);
+  color: var(--card-foreground, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rider-modal-dialog .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.rider-modal-dialog .header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rider-modal-dialog .modal-icon {
+  color: var(--primary, #6366f1);
+}
+
+.rider-modal-dialog h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.rider-modal-dialog .subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.rider-modal-dialog .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground, #94a3b8);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.rider-modal-dialog .close-btn:hover {
+  background: var(--muted, #f1f5f9);
+  color: var(--foreground, #0f172a);
+}
+
+.rider-modal-dialog .modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rider-modal-dialog .form-row.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rider-modal-dialog .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rider-modal-dialog .form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.rider-modal-dialog .form-group input,
+.rider-modal-dialog .form-group select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  outline: none;
+}
+
+.rider-modal-dialog .form-group input:focus,
+.rider-modal-dialog .form-group select:focus {
+  border-color: var(--primary, #6366f1);
+}
+
+.rider-modal-dialog .toggle-group {
+  justify-content: flex-end;
+}
+
+.rider-modal-dialog .toggle-switch-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.rider-modal-dialog .toggle-switch-label input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.rider-modal-dialog .toggle-slider {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  background-color: #cbd5e1;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.rider-modal-dialog .toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.rider-modal-dialog .toggle-switch-label input:checked + .toggle-slider {
+  background-color: #10b981;
+}
+
+.rider-modal-dialog .toggle-switch-label input:checked + .toggle-slider:before {
+  transform: translateX(16px);
+}
+
+.rider-modal-dialog .toggle-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground, #0f172a);
+}
+
+.rider-modal-dialog .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border, #e2e8f0);
+  background: var(--secondary, #f8fafc);
+}
+
+.rider-modal-dialog .cancel-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rider-modal-dialog .save-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rider-modal-dialog .save-btn:hover {
+  opacity: 0.92;
+}
+
+.rider-modal-dialog .save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

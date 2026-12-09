@@ -1,0 +1,293 @@
+.live-fleet-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.live-fleet-monitor .fleet-metrics-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.live-fleet-monitor .stat-pill-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.live-fleet-monitor .stat-pill-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.live-fleet-monitor .stat-pill-card.active-filter {
+  outline: 2px solid var(--primary, #6366f1);
+  outline-offset: 1px;
+}
+
+.live-fleet-monitor .stat-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.live-fleet-monitor .idle-icon {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.live-fleet-monitor .busy-icon {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+}
+
+.live-fleet-monitor .offline-icon {
+  background: rgba(100, 116, 139, 0.14);
+  color: #64748b;
+}
+
+.live-fleet-monitor .runs-icon {
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--primary, #6366f1);
+}
+
+.live-fleet-monitor .stat-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.live-fleet-monitor .stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground, #64748b);
+}
+
+.live-fleet-monitor .stat-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.live-fleet-monitor .fleet-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 12px 16px;
+}
+
+.live-fleet-monitor .search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--muted, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  height: 40px;
+  transition: all 0.2s ease;
+}
+
+.dark .live-fleet-monitor .search-input-box {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(51, 65, 85, 0.8);
+}
+
+.dark .live-fleet-monitor .search-input-box:focus-within {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: var(--primary, #6366f1);
+}
+
+.live-fleet-monitor .search-input-box .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground, #94a3b8);
+  pointer-events: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.live-fleet-monitor .search-input-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--foreground, #0f172a);
+  width: 100%;
+  height: 100%;
+  padding-left: 38px;
+  padding-right: 32px;
+}
+
+.live-fleet-monitor .clear-search-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: var(--muted-foreground, #94a3b8);
+  cursor: pointer;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-fleet-monitor .controls-right-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-fleet-monitor .status-filter-pills {
+  display: flex;
+  align-items: center;
+  background: var(--muted, #f1f5f9);
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.live-fleet-monitor .filter-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  color: var(--muted-foreground, #64748b);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.live-fleet-monitor .filter-btn:hover {
+  color: var(--foreground, #0f172a);
+}
+
+.live-fleet-monitor .filter-btn.selected {
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.live-fleet-monitor .refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.live-fleet-monitor .refresh-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.live-fleet-monitor .spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.live-fleet-monitor .add-rider-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.live-fleet-monitor .add-rider-btn:hover {
+  opacity: 0.92;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.live-fleet-monitor .fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.live-fleet-monitor .empty-fleet-state {
+  background: var(--card, #ffffff);
+  border: 1px dashed var(--border, #cbd5e1);
+  border-radius: var(--radius-lg, 12px);
+  padding: 48px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-fleet-monitor .empty-icon {
+  color: var(--muted-foreground, #94a3b8);
+  margin-bottom: 6px;
+}
+
+.live-fleet-monitor .empty-fleet-state h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.live-fleet-monitor .empty-fleet-state p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted-foreground, #64748b);
+  max-width: 400px;
+}
+
+.live-fleet-monitor .reset-filters-btn {
+  margin-top: 10px;
+  background: var(--muted, #f1f5f9);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground, #0f172a);
+  cursor: pointer;
+}
+

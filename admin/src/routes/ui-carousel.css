@@ -1,0 +1,4 @@
+/* Carousel: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-carousel-page {
+  min-width: 0;
+}

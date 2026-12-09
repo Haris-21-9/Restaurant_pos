@@ -1,0 +1,41 @@
+{
+  "settings": [
+    { "label": "Restaurant Name", "value": "Admin" },
+    { "label": "Restaurant Owner Full Name", "value": "Randy P. Ralph" },
+    { "label": "Owner Phone number", "value": "+ 312-494-3321" },
+    { "label": "Owner Email", "value": "randypralph@jourrapide.com" },
+    { "label": "Full Address", "value": "" },
+    { "label": "Zip-Code", "value": "60610" },
+    { "label": "City", "value": "" },
+    { "label": "Country", "value": "" },
+    { "label": "Restaurant Opening Time", "value": "" },
+    { "label": "Restaurant Close Time", "value": "" },
+    { "label": "Meta Title", "value": "" },
+    { "label": "Meta Tag Keyword", "value": "" },
+    { "label": "Restaurant Themes", "value": "" },
+    { "label": "Description", "value": "" },
+    { "label": "Facebook URL", "value": "facebook.url" },
+    { "label": "Instagram URL", "value": "instagram.url" },
+    { "label": "Twitter URL", "value": "twitter.url" },
+    { "label": "Website URL", "value": "website.url" },
+    { "label": "Default Items Per Page", "value": "" }
+  ],
+  "product-add-edit": [
+    { "label": "Product Name", "value": "" },
+    { "label": "Categories Created By", "value": "" },
+    { "label": "Description", "value": "" },
+    { "label": "Ingredients", "value": "" },
+    { "label": "Price Range", "value": "" },
+    { "label": "Cuisine Type", "value": "" },
+    { "label": "Food Type", "value": "" },
+    { "label": "Rating", "value": "" }
+  ],
+  "categories-add-edit": [
+    { "label": "Categories Name", "value": "" },
+    { "label": "Categories Created By", "value": "" },
+    { "label": "Stock", "value": "" },
+    { "label": "Typical Ingredients", "value": "" },
+    { "label": "Price Range", "value": "" },
+    { "label": "Status", "value": "" }
+  ]
+}

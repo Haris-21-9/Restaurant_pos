@@ -1,0 +1,4 @@
+/* Google Maps: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-maps-google-page {
+  min-width: 0;
+}

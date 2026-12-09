@@ -1,0 +1,76 @@
+.pageRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* KPI Summary Cards Grid */
+.kpiMetricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1280px) {
+  .kpiMetricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .kpiMetricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Analytics Row: Revenue Chart + Market Locations */
+.analyticsRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  .analyticsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Notification / Export Feedback Banner */
+.feedbackToast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  color: #e0f2fe;
+  font-size: 0.825rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+.toastLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toastClose {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toastClose:hover {
+  color: #ffffff;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

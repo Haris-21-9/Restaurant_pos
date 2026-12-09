@@ -1,0 +1,4 @@
+/* Validation: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-forms-validation-page {
+  min-width: 0;
+}

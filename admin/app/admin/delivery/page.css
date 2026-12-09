@@ -1,0 +1,22 @@
+/* Permanently exclude any Next.js developer overlay badges or "N" logos */
+nextjs-portal,
+#__next-build-watcher,
+[data-nextjs-toast],
+[data-nextjs-dialog],
+.nextjs-toast-errors-parent,
+div[class*="nextjs-dev-overlay"],
+a[href*="nextjs.org"],
+svg[data-next-badge] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.admin-delivery-page-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background, #f8fafc);
+  color: var(--foreground, #0f172a);
+}
+

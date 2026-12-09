@@ -1,0 +1,248 @@
+.delivery-status-container {
+  padding: 16px;
+  background: var(--bg-surface, #f8fafc);
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Stepper tracker dots / progress line */
+.delivery-steps-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.delivery-steps-track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--border-subtle, #e2e8f0);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+[data-theme="dark"] .delivery-steps-track::before {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.delivery-step-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.delivery-step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  border: 2px solid #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+[data-theme="dark"] .delivery-step-dot {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.delivery-step-node.completed .delivery-step-dot {
+  background: #16a34a;
+  border-color: #16a34a;
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.4);
+}
+
+.delivery-step-node.current .delivery-step-dot {
+  background: #0284c7;
+  border-color: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.45);
+  transform: scale(1.15);
+}
+
+[data-theme="dark"] .delivery-step-node.completed .delivery-step-dot {
+  background: #10b981;
+  border-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+[data-theme="dark"] .delivery-step-node.current .delivery-step-dot {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+.delivery-step-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--text-secondary, #475569);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.delivery-step-node.completed .delivery-step-label {
+  color: #15803d;
+  font-weight: 800;
+}
+
+.delivery-step-node.current .delivery-step-label {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .delivery-step-node.completed .delivery-step-label {
+  color: #10b981;
+}
+
+[data-theme="dark"] .delivery-step-node.current .delivery-step-label {
+  color: #38bdf8;
+}
+
+/* Action button */
+.delivery-advance-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  border: none;
+  color: #ffffff !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.delivery-advance-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.delivery-advance-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* State-specific button themes */
+.delivery-advance-btn.stage-assigned {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+}
+
+.delivery-advance-btn.stage-assigned:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+}
+
+.delivery-advance-btn.stage-picked-up {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+}
+
+.delivery-advance-btn.stage-picked-up:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+}
+
+.delivery-advance-btn.stage-out-for-delivery {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+}
+
+.delivery-advance-btn.stage-out-for-delivery:hover:not(:disabled) {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+}
+
+.delivery-advance-btn.stage-delivered {
+  background: #f1f5f9;
+  color: #15803d !important;
+  border: 1.5px solid #86efac;
+  box-shadow: none;
+  cursor: default;
+}
+
+[data-theme="dark"] .delivery-advance-btn.stage-delivered {
+  background: #1e293b;
+  color: #10b981 !important;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Button Spinner */
+.delivery-btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: btn-spin 0.8s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tablet & Desktop Adjustments */
+@media (min-width: 1024px) {
+  .delivery-advance-btn {
+    min-height: 46px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Rider Cancel / Release Button */
+.delivery-cancel-order-trigger-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: transparent;
+  color: #dc2626;
+  border: 1px dashed rgba(220, 38, 38, 0.45);
+  transition: all 0.2s ease;
+  user-select: none;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.delivery-cancel-order-trigger-btn:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .delivery-cancel-order-trigger-btn {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+[data-theme="dark"] .delivery-cancel-order-trigger-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.delivery-cancel-order-trigger-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

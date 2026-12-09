@@ -1,0 +1,206 @@
+.card {
+  background-color: var(--bg-card, #0b1120);
+  background: var(--card-gradient, var(--bg-card, #0b1120));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--card-shadow, 0 4px 20px rgba(0, 0, 0, 0.35));
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.countBadge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  padding: 2px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: 0.74rem;
+  color: var(--text-secondary, #94a3b8);
+  margin: 0;
+}
+
+/* Staff List */
+.staffList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.staffRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--bg-badge, rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+  border-radius: 9px;
+  transition: all 0.15s ease;
+}
+
+.staffRow:hover {
+  background: var(--bg-card-hover, rgba(255, 255, 255, 0.05));
+  border-color: var(--border-color, rgba(255, 255, 255, 0.12));
+}
+
+.staffLeft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.avatarBox {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+}
+
+.statusDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-card, #0b1120);
+}
+
+.dotActive {
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.dotBreak {
+  background-color: #fbbf24;
+}
+
+.dotOvertime {
+  background-color: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+.staffMeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.staffName {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary, #f1f5f9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staffStation {
+  font-size: 0.66rem;
+  color: var(--text-secondary, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staffRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.shiftDuration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-secondary, #cbd5e1);
+  font-family: monospace;
+}
+
+.statusBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badgeActive {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.badgeBreak {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.badgeOvertime {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.viewRosterBtn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--bg-badge, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  color: var(--text-secondary, #94a3b8);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.viewRosterBtn:hover {
+  background: var(--bg-card-hover, rgba(255, 255, 255, 0.06));
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #0284c7;
+}

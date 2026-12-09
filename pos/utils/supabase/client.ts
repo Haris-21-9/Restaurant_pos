@@ -1,0 +1,130 @@
+import { createBrowserClient } from '@supabase/ssr';
+
+const OFFLINE_KEY = 'multani_supabase_offline_until';
+let inMemoryOfflineUntil = 0;
+
+function markSupabaseOffline(): void {
+  const until = Date.now() + 60 * 1000;
+  inMemoryOfflineUntil = until;
+  if (typeof window !== 'undefined') {
+    try {
+      sessionStorage.setItem(OFFLINE_KEY, String(until));
+    } catch {}
+  }
+}
+
+export function isSupabaseEnabled(): boolean {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  if (!supabaseUrl || !supabaseKey) return false;
+  if (inMemoryOfflineUntil > Date.now()) return false;
+  if (typeof window !== 'undefined') {
+    try {
+      const until = Number(sessionStorage.getItem(OFFLINE_KEY) || '0');
+      if (until > Date.now()) return false;
+    } catch {}
+  }
+  return true;
+}
+
+function createNoopQueryBuilder() {
+  let singleMode = false;
+  const builder: any = new Proxy(
+    {},
+    {
+      get(_target, prop: string) {
+        const result = {
+          data: singleMode ? null : [],
+          error: null,
+          count: 0,
+          status: 200,
+          statusText: 'OK',
+        };
+        if (prop === 'then') {
+          return (resolve: (val: unknown) => void, reject?: (err: unknown) => void) =>
+            Promise.resolve(result).then(resolve, reject);
+        }
+        if (prop === 'catch' || prop === 'finally') {
+          return (fn: any) => Promise.resolve(result)[prop](fn);
+        }
+        if (prop === 'single' || prop === 'maybeSingle') {
+          return () => {
+            singleMode = true;
+            return builder;
+          };
+        }
+        return () => builder;
+      },
+    }
+  );
+  return builder;
+}
+
+function createNoopChannel() {
+  const ch: any = {
+    on: () => ch,
+    subscribe: (cb?: (status: string) => void) => {
+      if (typeof cb === 'function') setTimeout(() => cb('CLOSED'), 0);
+      return ch;
+    },
+    unsubscribe: async () => 'ok',
+    send: async () => 'ok',
+    track: async () => 'ok',
+    untrack: async () => 'ok',
+  };
+  return ch;
+}
+
+export function createClient(): ReturnType<typeof createBrowserClient> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  let realClient: ReturnType<typeof createBrowserClient> | null = null;
+
+  return new Proxy({} as ReturnType<typeof createBrowserClient>, {
+    get(_target, prop: string) {
+      if (!isSupabaseEnabled()) {
+        if (prop === 'from') return () => createNoopQueryBuilder();
+        if (prop === 'channel') return () => createNoopChannel();
+        if (prop === 'removeChannel') return async () => 'ok';
+        if (prop === 'removeAllChannels') return async () => [];
+        if (prop === 'getChannels') return () => [];
+        if (prop === 'rpc') {
+          return async () => ({ data: null, error: null, count: 0, status: 200, statusText: 'OK' });
+        }
+        if (prop === 'auth') {
+          return {
+            getUser: async () => ({ data: { user: null }, error: null }),
+            getSession: async () => ({ data: { session: null }, error: null }),
+            signOut: async () => ({ error: null }),
+            onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+          };
+        }
+      }
+
+      if (!realClient) {
+        realClient = createBrowserClient(supabaseUrl, supabaseKey, {
+          global: {
+            fetch: async (input, init) => {
+              try {
+                return await fetch(input, init);
+              } catch (err) {
+                markSupabaseOffline();
+                throw err;
+              }
+            },
+          },
+        });
+      }
+      const val = (realClient as any)[prop];
+      return typeof val === 'function' ? val.bind(realClient) : val;
+    },
+  });
+}

@@ -1,0 +1,33 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  background-color: #080d1a; /* ultra-dark sleek ecommerce palette */
+  color: #f1f5f9;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.mainPanel {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.04) 0%, transparent 60%);
+}
+
+.content {
+  flex: 1;
+  padding: 20px 24px 36px;
+  width: 100%;
+  max-width: 100%; /* full width - no white spaces */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 16px 14px 28px;
+  }
+}

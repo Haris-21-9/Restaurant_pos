@@ -1,0 +1,4 @@
+/* POS: shared Metor page styling is defined in colocated AdminPages.css. */
+.pos-page {
+  min-width: 0;
+}

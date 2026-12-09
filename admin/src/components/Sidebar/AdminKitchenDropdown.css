@@ -1,0 +1,197 @@
+/* Kitchen Terminal Staff Dropdown */
+.adminKitchenDropdown {
+  margin: 0.25rem 0.5rem 0.5rem 1.25rem;
+  padding: 0.35rem 0.4rem;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  animation: dropdownSlideFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root:not(.dark) .adminKitchenDropdown {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes dropdownSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kitchenDropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 0.15rem;
+}
+
+:root:not(.dark) .kitchenDropdownHeader {
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.kitchenOnlineCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #10b981;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.kitchenDropdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kitchenChefRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: transparent;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.775rem;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+:root:not(.dark) .kitchenChefRow {
+  color: #1e293b;
+}
+
+.kitchenChefRow:hover {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.35);
+  transform: translateX(2px);
+}
+
+:root:not(.dark) .kitchenChefRow:hover {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.kitchenChefLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.kitchenStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kitchenStatusDot.online {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.kitchenStatusDot.offline {
+  background: #64748b;
+}
+
+.kitchenChefInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kitchenChefName {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kitchenChefStation {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root:not(.dark) .kitchenChefStation {
+  color: #64748b;
+}
+
+.kitchenChefRight {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.kitchenTicketsBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+:root:not(.dark) .kitchenTicketsBadge {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.kitchenArrowIcon {
+  color: #94a3b8;
+  opacity: 0.6;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.kitchenChefRow:hover .kitchenArrowIcon {
+  opacity: 1;
+  transform: translateX(1px);
+}
+
+.kitchenDropdownLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 0.5rem;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.kitchenDropdownEmpty {
+  padding: 0.85rem 0.6rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+:root:not(.dark) .kitchenDropdownEmpty {
+  color: #64748b;
+}
+

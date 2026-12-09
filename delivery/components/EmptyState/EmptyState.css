@@ -1,0 +1,362 @@
+/* ==========================================================================
+   DYNAMIC EMPTY STATE & LIVE RADAR PULSE (EMPTYSTATE.CSS)
+   ========================================================================== */
+
+.empty-state-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 20px;
+  max-width: 520px;
+  margin: 20px auto 40px auto;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Live Radar Animation
+   -------------------------------------------------------------------------- */
+.radar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(22, 163, 74, 0.4);
+  background: rgba(34, 197, 94, 0.05);
+  pointer-events: none;
+}
+
+.radar-ripple-1 {
+  width: 70px;
+  height: 70px;
+  animation: radarPulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.radar-ripple-2 {
+  width: 105px;
+  height: 105px;
+  animation: radarPulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 0.9s;
+}
+
+.radar-ripple-3 {
+  width: 140px;
+  height: 140px;
+  animation: radarPulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 1.8s;
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+    border-color: rgba(22, 163, 74, 0.7);
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+    border-color: rgba(22, 163, 74, 0);
+  }
+}
+
+.radar-sweep {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1px dashed rgba(34, 197, 94, 0.3);
+  animation: radarSpin 6s linear infinite;
+}
+
+.radar-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  background: conic-gradient(from 0deg at 0% 100%, rgba(34, 197, 94, 0.25) 0deg, transparent 60deg);
+  transform-origin: 0% 100%;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-center-beacon {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(22, 163, 74, 0.45), 0 4px 10px rgba(0, 0, 0, 0.15);
+  animation: beaconBob 2s ease-in-out infinite alternate;
+}
+
+@keyframes beaconBob {
+  0% {
+    transform: translateY(-2px) scale(1);
+  }
+  100% {
+    transform: translateY(2px) scale(1.04);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Radar Status Pill & Offline Status Pill
+   -------------------------------------------------------------------------- */
+.radar-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  color: #15803d;
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .radar-live-pill {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+}
+
+.radar-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseDot 1.4s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* --------------------------------------------------------------------------
+   Offline / Break Container
+   -------------------------------------------------------------------------- */
+.offline-container {
+  margin-bottom: 20px;
+}
+
+.offline-icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  margin: 0 auto;
+}
+
+[data-theme="dark"] .offline-icon-circle {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .offline-pill {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+.offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  max-width: 440px;
+}
+
+[data-theme="dark"] .empty-state-title {
+  color: #f8fafc;
+}
+
+.empty-state-description {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0 0 24px 0;
+  max-width: 460px;
+}
+
+[data-theme="dark"] .empty-state-description {
+  color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   Action Buttons
+   -------------------------------------------------------------------------- */
+.empty-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.empty-state-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.empty-state-btn.primary {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.empty-state-btn.primary:hover {
+  background: #f8fafc;
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+[data-theme="dark"] .empty-state-btn.primary {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .empty-state-btn.primary:hover {
+  background: #334155;
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.empty-state-btn.secondary {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.empty-state-btn.secondary:hover {
+  background: #f1f5f9;
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+[data-theme="dark"] .empty-state-btn.secondary {
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .empty-state-btn.secondary:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.empty-state-btn.online-cta {
+  background: #16a34a;
+  border: none;
+  color: #ffffff;
+  padding: 12px 28px;
+  font-size: 0.925rem;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+.empty-state-btn.online-cta:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
+}
+
+.empty-state-btn:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .empty-state-wrapper {
+    padding: 60px 24px;
+    margin: 40px auto 60px auto;
+  }
+  .radar-container {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 28px;
+  }
+  .radar-ripple-1 { width: 85px; height: 85px; }
+  .radar-ripple-2 { width: 130px; height: 130px; }
+  .radar-ripple-3 { width: 170px; height: 170px; }
+  .radar-sweep { width: 160px; height: 160px; }
+  .radar-center-beacon { width: 70px; height: 70px; }
+  .empty-state-title { font-size: 1.45rem; }
+}

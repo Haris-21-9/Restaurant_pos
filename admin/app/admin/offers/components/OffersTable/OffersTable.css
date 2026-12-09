@@ -1,0 +1,559 @@
+/* OffersTable.css - Strict Component Isolation */
+.offers-table-wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+:root.dark .offers-table-wrapper {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.offers-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.offers-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.offers-table thead {
+  background: #0b1329;
+}
+
+:root:not(.dark) .offers-table thead {
+  background: #0f172a;
+}
+
+.offers-table th {
+  padding: 14px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border: none;
+}
+
+.offers-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+}
+
+:root.dark .offers-table tbody tr {
+  border-bottom-color: #1e293b;
+}
+
+.offers-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+:root.dark .offers-table tbody tr:hover {
+  background: #152238;
+}
+
+.offers-table tbody tr.row-paused {
+  opacity: 0.72;
+  background: rgba(241, 245, 249, 0.4);
+}
+
+:root.dark .offers-table tbody tr.row-paused {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.offers-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  color: #334155;
+}
+
+:root.dark .offers-table td {
+  color: #cbd5e1;
+}
+
+/* 1. iOS Status Toggle */
+.ios-toggle-label {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.ios-toggle-label input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ios-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e1;
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 999px;
+}
+
+:root.dark .ios-toggle-slider {
+  background-color: #334155;
+}
+
+.ios-toggle-slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ios-toggle-label input:checked + .ios-toggle-slider {
+  background-color: #10b981;
+}
+
+.ios-toggle-label input:checked + .ios-toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* 2. Coupon & Name */
+.coupon-name-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 170px;
+}
+
+.offer-name-text {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 13.5px;
+}
+
+:root.dark .offer-name-text {
+  color: #f8fafc;
+}
+
+.coupon-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  border: 1px dashed #94a3b8;
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+  transition: all 0.15s ease;
+}
+
+:root.dark .coupon-badge-wrap {
+  background: #1e293b;
+  border-color: #475569;
+  color: #93c5fd;
+}
+
+.coupon-badge-wrap:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.connected-dish-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 7px;
+  border-radius: 5px;
+  width: fit-content;
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root.dark .connected-dish-badge {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: #93c5fd;
+}
+
+:root.dark .coupon-badge-wrap:hover {
+  background: #1e3a8a;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.copy-icon {
+  opacity: 0.7;
+}
+
+/* 3. Description & Type Badge */
+.desc-type-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.offer-desc-text {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0;
+}
+
+:root.dark .offer-desc-text {
+  color: #94a3b8;
+}
+
+.type-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  width: fit-content;
+  text-transform: uppercase;
+}
+
+.type-pill.percentage {
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+
+:root.dark .type-pill.percentage {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.type-pill.flat {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+:root.dark .type-pill.flat {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.type-pill.bogo {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+:root.dark .type-pill.bogo {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.type-pill.free_delivery {
+  background: rgba(168, 85, 247, 0.12);
+  color: #9333ea;
+}
+
+:root.dark .type-pill.free_delivery {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+}
+
+.type-pill.combo {
+  background: rgba(236, 72, 153, 0.12);
+  color: #db2777;
+}
+
+:root.dark .type-pill.combo {
+  background: rgba(236, 72, 153, 0.2);
+  color: #f472b6;
+}
+
+/* 4. Value / Discount Badge */
+.value-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+
+:root.dark .value-discount-badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.min-order-note {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 3px;
+  display: block;
+}
+
+:root.dark .min-order-note {
+  color: #94a3b8;
+}
+
+/* 5. Validity Hours */
+.validity-hours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  white-space: nowrap;
+}
+
+:root.dark .validity-hours-badge {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* 6. Applicable Channels */
+.channels-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 150px;
+}
+
+.channel-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  text-transform: capitalize;
+}
+
+:root.dark .channel-tag {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+/* 7. Expiry Date */
+.expiry-date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.expiry-date-text {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #334155;
+}
+
+:root.dark .expiry-date-text {
+  color: #e2e8f0;
+}
+
+.expiry-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.expiry-indicator.expiring-soon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+:root.dark .expiry-indicator.expiring-soon {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.expiry-indicator.expired {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+:root.dark .expiry-indicator.expired {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+/* 8. Action Buttons */
+.table-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+:root.dark .action-icon-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+.action-icon-btn.view:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+:root.dark .action-icon-btn.view:hover {
+  background: #1e3a8a;
+  color: #60a5fa;
+  border-color: #3b82f6;
+}
+
+.action-icon-btn.edit:hover {
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #86efac;
+}
+
+:root.dark .action-icon-btn.edit:hover {
+  background: #064e3b;
+  color: #4ade80;
+  border-color: #22c55e;
+}
+
+.action-icon-btn.delete:hover {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+:root.dark .action-icon-btn.delete:hover {
+  background: #7f1d1d;
+  color: #f87171;
+  border-color: #ef4444;
+}
+
+
+/* Table Dish Thumbnail & Live Preview Cell */
+.table-dish-preview-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+  max-width: 250px;
+}
+
+.table-dish-thumbnail-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+:root.dark .table-dish-thumbnail-wrap {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.table-dish-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.table-dish-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.table-dish-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root.dark .table-dish-name {
+  color: #f1f5f9;
+}
+
+.table-dish-prices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.table-dish-orig {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.table-dish-disc {
+  color: #059669;
+  font-weight: 700;
+}
+
+:root.dark .table-dish-disc {
+  color: #34d399;
+}

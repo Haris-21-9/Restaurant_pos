@@ -1,0 +1,4 @@
+/* Scrollspy: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-scrollspy-page {
+  min-width: 0;
+}

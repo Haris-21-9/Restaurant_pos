@@ -1,0 +1,2319 @@
+{
+  "orders": {
+    "tables": [
+      {
+        "headers": [
+          "Order No.",
+          "Customer",
+          "Items Name",
+          "Quantity",
+          "Price Per Item",
+          "Total Price",
+          "Payment Method",
+          "Order Date & Time",
+          "Address",
+          "Delivery Status",
+          "Action"
+        ],
+        "rows": [
+          [
+            "#ORD-001",
+            "Erma D. Rumph",
+            "1. Margherita Pizza 2. Cheeseburger",
+            "1 2",
+            "PKR 16.00 PKR 10.00",
+            "PKR 36.00",
+            "Online UPI",
+            "15-02-2024, 04:27 pm",
+            "44 Hide A Way Orlando.",
+            "Ready To Pick",
+            ""
+          ],
+          [
+            "#ORD-002",
+            "Craig E. Morg",
+            "1. Caesar Salad 2. Veggie Wrap 3. BBQ Chicken Wings",
+            "2 2 3",
+            "PKR 13.00 PKR 9.00 PKR 18.00",
+            "PKR 98.00",
+            "COD",
+            "19-11-2024, 03:45 pm",
+            "Denver Avenue Edgemt, CA 92",
+            "Out Of Delivery",
+            ""
+          ],
+          [
+            "#ORD-003",
+            "Laura W. Gibb",
+            "1. Caesar Salad",
+            "1",
+            "PKR 13.00",
+            "PKR 13.00",
+            "Online UPI",
+            "12-03-2026, 11:15 am",
+            "Goldie Lane Cincinnati, OH",
+            "Delivered",
+            ""
+          ],
+          [
+            "#ORD-004",
+            "Angela Henry",
+            "1. Greek Gyro 2. Grilled Salmon 3. Shrimp Tacos",
+            "1 1 1",
+            "PKR 14.00 PKR 12.00 PKR 10.00",
+            "PKR 36.00",
+            "Online UPI",
+            "23-01-2027, 02:00 pm",
+            "1452 Koontz Lane San Fernando",
+            "Cancel",
+            ""
+          ],
+          [
+            "#ORD-005",
+            "Danny E. Peyton",
+            "1. Mushroom Risotto 2. Veggie Wrap 3. Shrimp Tacos 4. Cheeseburger",
+            "1 4 2 1",
+            "PKR 17.00 PKR 9.00 PKR 12.00 PKR 10.00",
+            "PKR 86.00",
+            "COD",
+            "17-10-2024, 12:30 pm",
+            "519 Hill Haven Drive Waco",
+            "Progress",
+            ""
+          ],
+          [
+            "#ORD-006",
+            "Joyce R. Boone",
+            "1. Spaghetti Carbonara",
+            "3",
+            "PKR 57.00",
+            "PKR 57.00",
+            "COD",
+            "22-07-2025, 08:45 am",
+            "14 Newton Street Saint Cloud",
+            "Delivered",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "product-listing": {
+    "tables": [
+      {
+        "headers": [
+          "Photo",
+          "Product Name",
+          "Description",
+          "Ingredients",
+          "Price",
+          "Rating",
+          "Cuisine Type",
+          "Food Type",
+          "Action"
+        ],
+        "rows": [
+          [
+            "",
+            "Italian Burata Pizza 12-Inch",
+            "Pizza is a traditional Italian dish typically consisting of a flat base of...",
+            "Mushrooms , Bell Peppers , Onions , Italian Sausage , Olives , Fresh Basil , Fresh Mozzarella...",
+            "PKR 12.00",
+            "4.3/5",
+            "Italian",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Shanghai Noodles Large bowl",
+            "Shanghai noodles are a specific type of noodle that are a wheat flour...",
+            "Green Onions , Sesame Seeds , Soy Sauce , Sesame Oil , Cilantro , Chili Oil or Sriracha , Bean Sprouts...",
+            "PKR 13.00",
+            "4.1/5",
+            "Thai",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Gourmet Burger -",
+            "A burger is a patty of ground meat grilled and placed between two...",
+            "Lettuce , Tomato , Onion , Avocado , Roasted Bell Peppers , Mushrooms , Sprouts or Micrograms , Coleslaw...",
+            "PKR 14.00",
+            "4.5/5",
+            "Hamburger",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Meat Tacos 3 tacos",
+            "Tacos, an popular hand-sized food item of Mexican origin combining...",
+            "Ground Meat , Shredded Lettuce , Diced Tomatoes , Shredded Cheese , Vegetables...",
+            "PKR 15.00",
+            "4.3/5",
+            "Mexican",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Spaghetti Large bowl",
+            "Spaghetti is a long, thin, solid, cylindrical pasta. It is a staple food ...",
+            "Spaghetti , Garlic , Onion , Zucchini , Mushrooms , Italian Seasoning , Cheddar cheese...",
+            "PKR 13.00",
+            "4.2/5",
+            "Italian",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Chocolate Lava Cake Single",
+            "Spaghetti is a long, thin, solid, cylindrical pasta. It is a staple food ...",
+            "Chocolate, Flour, Eggs , Milk...",
+            "PKR 10.00",
+            "4.2/5",
+            "Global",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Cocktail 300 ML",
+            "A cocktail is any beverage that mixes one or more alcoholic drinks and other flavors ...",
+            "White Rum , Fresh Lime Juice , Fresh Mint Leaves , Ice ...",
+            "PKR 21.00",
+            "4.5/5",
+            "Global",
+            "",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "product-add-edit": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Add Product Photo",
+      "Drop your images here, or click to browse",
+      "&",
+      "General Information"
+    ]
+  },
+  "categories-listing": {
+    "tables": [
+      {
+        "headers": [
+          "Categories ID",
+          "Categories Photo",
+          "Categories Name",
+          "Price Range",
+          "Typical Ingredients",
+          "Status",
+          "Action"
+        ],
+        "rows": [
+          ["#CAT-001", "", "Burger", "PKR 13.00 to PKR 30.00", "Cheese, Vegetables", "Active", ""],
+          [
+            "#CAT-002",
+            "",
+            "Green Salads",
+            "PKR 9.00 to PKR 18.00",
+            "Lettuce, Tomatoes",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-003",
+            "",
+            "Dimsums",
+            "PKR 13.00 to PKR 20.00",
+            "Lettuce, Onion , Tofu",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-004",
+            "",
+            "Pasta & Spaghetti",
+            "PKR 14.00 to PKR 25.00",
+            "Cheese, Tomatoes , Souse",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-005",
+            "",
+            "Veg Meals",
+            "PKR 11.00 to PKR 30.00",
+            "Tangy Curry , Tofu Or Panner",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-006",
+            "",
+            "Rice Bowl",
+            "PKR 8.00 to PKR 16.00",
+            "Tangy Curry , Rice",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-007",
+            "",
+            "Tangy Meals",
+            "PKR 10.00 to PKR 20.00",
+            "Tomatoes , Lemonade Flavour",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-008",
+            "",
+            "Stater Meals",
+            "PKR 14.00 to PKR 30.00",
+            "Mlk , Tomatoes Flavour",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-009",
+            "",
+            "Italian Pizza",
+            "PKR 12.00 to PKR 21.00",
+            "Cheese , Souse , Olive Oil",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-010",
+            "",
+            "Sweet Dessert",
+            "PKR 11.00 to PKR 28.00",
+            "Honey , Chocolate , Milk",
+            "Active",
+            ""
+          ],
+          [
+            "#CAT-011",
+            "",
+            "Beverages Section",
+            "PKR 20.00 to PKR 40.00",
+            "Coffee beans, Alcohol",
+            "Active",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "categories-add-edit": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Add Categories Photo",
+      "Drop your images here, or click to browse",
+      "&",
+      "General Information"
+    ]
+  },
+  "customers": {
+    "tables": [
+      {
+        "headers": [
+          "ID",
+          "Customer Name",
+          "Contact No.",
+          "Address",
+          "Date",
+          "Total Spent",
+          "Action"
+        ],
+        "rows": [
+          [
+            "#CUS-001",
+            "Mike S. Witt",
+            "+ 717-744-2352",
+            "44 Hide A Way Orlando.",
+            "04/5/2024",
+            "PKR 390.00",
+            ""
+          ],
+          [
+            "#CUS-002",
+            "Amy G. Coggins",
+            "+ 336-409-9443",
+            "4668 Havanna Street Winston Salem, NC 27107",
+            "02/5/2024",
+            "PKR 230.00",
+            ""
+          ],
+          [
+            "#CUS-003",
+            "Bennie S. Littlefi",
+            "+ 574-773-8792",
+            "657 Sand Fork Road Nappanee, IN 4655",
+            "29/4/2024",
+            "PKR 340.00",
+            ""
+          ],
+          [
+            "#CUS-004",
+            "Juliana Strickland",
+            "+ 619-204-6604",
+            "27 Holden Street San Diego, CA 92117",
+            "28/4/2024",
+            "PKR 483.00",
+            ""
+          ],
+          [
+            "#CUS-005",
+            "Imelda M. Metcalf",
+            "+ 785-650-9186",
+            "691 Sigley Road Hays, KS 67601",
+            "25/4/2024",
+            "PKR 286.00",
+            ""
+          ],
+          [
+            "#CUS-006",
+            "Arturo M. Forrest",
+            "+ 719-651-0296",
+            "Berry Street Colorado Springs, CO 80",
+            "23/4/2024",
+            "PKR 594.00",
+            ""
+          ],
+          [
+            "#CUS-007",
+            "Derek K. Reyer",
+            "+ 803-306-7753",
+            "Wexford Way Columbia, SC 29",
+            "20/4/2024",
+            "PKR 423.00",
+            ""
+          ],
+          [
+            "#CUS-008",
+            "Martha Peiffer",
+            "+ 914-469-0980",
+            "1 Mount Tabor Elmsford, NY 10",
+            "14/4/2024",
+            "PKR 239.00",
+            ""
+          ],
+          [
+            "#CUS-009",
+            "Lucia C. McAnu",
+            "+ 218-766-6544",
+            "44 Eagle Lane Bemidji, MN 566",
+            "11/4/2024",
+            "PKR 530.00",
+            ""
+          ],
+          [
+            "#CUS-0010",
+            "Eufemia M. Lee",
+            "+ 410-309-6920",
+            "Blue Spruce Lane Columbia, MD",
+            "05/4/2024",
+            "PKR 476.00",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "menu-cards": { "tables": [], "headings": ["Notifications", "Doris Lietz"] },
+  "pos": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Healthy Food is the key to your good mood",
+      "Explore Our Best Menu",
+      "Spacial Discount Today",
+      "Order Summary",
+      "Total Items (04)",
+      "Payment Method",
+      "Cash",
+      "Card",
+      "UPI"
+    ]
+  },
+  "reports": {
+    "tables": [
+      {
+        "headers": [
+          "Item Name",
+          "Category",
+          "Quantity in Stock",
+          "Reorder Level",
+          "Supplier",
+          "Last Restocked Date",
+          "Action"
+        ],
+        "rows": [
+          ["Chicken Breast", "Meat", "50 kg", "20 kg", "Fresh Farms Co.", "15-02-2024", ""],
+          ["Salmon Fillet", "Seafood", "30 kg", "10 kg", "Oceanic Supplies", "20-02-2024", ""],
+          ["Broccoli", "Vegetables", "40 kg", "15 kg", "Green Fields", "25-02-2024", ""],
+          [
+            "Olive Oil",
+            "Condiments",
+            "25 liters",
+            "10 liters",
+            "Mediterranean Oils",
+            "02-03-2024",
+            ""
+          ],
+          ["Flour", "Baking", "100 kg", "60 kg", "Baker's Delight", "05-03-2024", ""],
+          ["Cheddar Cheese", "Dairy", "20 kg", "10 kg", "Dairy Best", "10-03-2024", ""],
+          ["Tomatoes", "Vegetables", "60 kg", "30 kg", "Fresh Veggies Inc.", "15-03-2024", ""],
+          ["Meat Steak", "Meat", "65 kg", "27 kg", "Prime Meats", "20-03-2024", ""],
+          ["Shrimp", "Seafood", "35 kg", "20 kg", "Oceanic Supplies", "25-03-2024", ""],
+          ["Basil Leaves", "Herbs", "6 kg", "3 kg", "Herb Masters", "28-03-2024", ""],
+          ["Spaghetti", "Pasta", "80 kg", "50 kg", "Italian Goods", "05-02-2024", ""],
+          ["Butter", "Dairy", "25 kg", "14 kg", "Dairy Best", "12-02-2024", ""],
+          ["Brown Rice", "Grains", "40 kg", "25 kg", "Grain Suppliers", "18-02-2024", ""]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "riders": {
+    "tables": [
+      {
+        "headers": [
+          "Rider ID",
+          "Rider Name",
+          "Contact No.",
+          "Vehicle Type",
+          "Delivery Area",
+          "Status",
+          "Shift Time",
+          "Ratings",
+          "Action"
+        ],
+        "rows": [
+          [
+            "#R-001",
+            "James Vanhorne",
+            "+ 234-567-8901",
+            "Bicycle",
+            "Downtown",
+            "Available",
+            "9 AM - 5 PM",
+            "4.2/5",
+            ""
+          ],
+          [
+            "#R-002",
+            "Andrea Nelson",
+            "+ 334-355-2756",
+            "Scooter",
+            "Uptown",
+            "On Delivery",
+            "10 AM - 6 PM",
+            "4.3/5",
+            ""
+          ],
+          [
+            "#R-003",
+            "Lester C. Dicrs",
+            "+ 574-773-8792",
+            "Car",
+            "Suburbs",
+            "Available",
+            "11 AM - 7 PM",
+            "3.7/5",
+            ""
+          ],
+          [
+            "#R-004",
+            "Anne S. Molina",
+            "+ 619-204-6604",
+            "Motorcycle",
+            "Eastside",
+            "On Break",
+            "12 PM - 8 PM",
+            "4.1/5",
+            ""
+          ],
+          [
+            "#R-005",
+            "Ruth J. McCloud",
+            "+ 785-650-9186",
+            "Motorcycle",
+            "Westside",
+            "On Delivery",
+            "1 PM - 9 PM",
+            "4.3/5",
+            ""
+          ],
+          [
+            "#R-006",
+            "Antonio A. Youn",
+            "+ 719-651-0296",
+            "Bicycle",
+            "Midtown",
+            "On Leave",
+            "2 PM - 10 PM",
+            "4.5/5",
+            ""
+          ],
+          [
+            "#R-007",
+            "Robert J. Mc",
+            "+ 803-306-7753",
+            "Scooter",
+            "Downtown",
+            "Available",
+            "3 PM - 11 PM",
+            "4.2/5",
+            ""
+          ],
+          [
+            "#R-008",
+            "Jill R. Smith",
+            "+ 914-469-0980",
+            "Car",
+            "Uptown",
+            "On Break",
+            "4 PM - 12 AM",
+            "4.8/5",
+            ""
+          ],
+          [
+            "#R-009",
+            "Mary W. Hayes",
+            "+ 218-766-6544",
+            "Motorcycle",
+            "Eastside",
+            "On Delivery",
+            "9 AM - 5 PM",
+            "4.34/5",
+            ""
+          ],
+          [
+            "#R-0010",
+            "Tasha D. Mitch",
+            "+ 410-309-6920",
+            "Bicycle",
+            "Downtown",
+            "On Leave",
+            "1 PM - 9 PM",
+            "4.6/5",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "offers": {
+    "tables": [
+      {
+        "headers": [
+          "Offer Name",
+          "Description",
+          "Validity Period",
+          "Discount Percentage",
+          "Conditions",
+          "Expiry Date",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Happy Hour",
+            "50% off on all appetizers",
+            "3 PM - 5 PM daily",
+            "50%",
+            "Dine-in only",
+            "15-02-2024",
+            ""
+          ],
+          [
+            "Family Feast",
+            "Free dessert with family-sized orders",
+            "Every weekend",
+            "Free dessert",
+            "Min. order PKR 50",
+            "20-02-2024",
+            ""
+          ],
+          [
+            "Early Bird",
+            "20% off on breakfast items",
+            "7 AM - 9 AM daily",
+            "20%",
+            "Dine-in and Takeaway",
+            "25-02-2024",
+            ""
+          ],
+          [
+            "Seafood Special",
+            "30% off on all seafood dishes",
+            "Fridays",
+            "30%",
+            "Dine-in only",
+            "02-03-2024",
+            ""
+          ],
+          [
+            "Pasta Tuesday",
+            "Buy one, get one free on all pastas",
+            "Tuesdays",
+            "BOGO",
+            "Dine-in and takeaway",
+            "05-03-2024",
+            ""
+          ],
+          [
+            "Kids Eat Free",
+            "Free kids' meal with adult entree",
+            "Weekdays",
+            "Free kids' meal",
+            "For kids under 12",
+            "10-03-2024",
+            ""
+          ],
+          [
+            "Lunch Combo",
+            "Combo meal at PKR 10",
+            "12 PM - 2 PM daily",
+            "Fixed price",
+            "Dine-in only",
+            "15-03-2024",
+            ""
+          ],
+          [
+            "Weekend Brunch",
+            "25% off on brunch menu",
+            "Saturdays & Sundays",
+            "25%",
+            "Dine-in only",
+            "20-03-2024",
+            ""
+          ],
+          [
+            "Salad Days",
+            "Free drink with any salad order",
+            "Mondays",
+            "Free drink",
+            "Dine-in and takeaway",
+            "25-03-2024",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "locations": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Visit Us At Los Angeles Locations",
+      "Get Direction"
+    ]
+  },
+  "media": {
+    "tables": [
+      {
+        "headers": ["Photo", "Media Typee", "File Name", "Path", "Size", "Upload Date", "Action"],
+        "rows": [
+          ["", "favicon", "favicon.ico", "assets/images/favicon.ico", "101 KB", "01/07/2024", ""],
+          ["", "logo", "logo-dark.png", "assets/images/logo-dark.png", "5.53 KB", "04/07/2024", ""],
+          [
+            "",
+            "logo",
+            "logo-white.png",
+            "assets/images/logo-white.png",
+            "5.67 KB",
+            "05/07/2024",
+            ""
+          ],
+          ["", "image", "banner-1.jpg", "assets/images/banner-1.jpg", "2.24 MB", "06/07/2024", ""],
+          ["", "image", "banner-3.jpg", "assets/images/banner-3.jpg", "2.02 MB", "06/07/2024", ""],
+          [
+            "",
+            "image",
+            "offer-1.png",
+            "assets/images/food-icon/offer-1.png",
+            "3 MB",
+            "08/07/2024",
+            ""
+          ],
+          ["", "image", "r-2.jpg", "assets/images/r-2.jpg", "1.35 MB", "08/07/2024", ""]
+        ]
+      }
+    ],
+    "headings": ["Notifications", "Doris Lietz"]
+  },
+  "settings": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Restaurant Settings",
+      "General Settings",
+      "Social Settings",
+      "Customer Settings",
+      "Categories Settings",
+      "Reviews Settings"
+    ]
+  },
+  "todo": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Recently Assigned",
+      "In Progress",
+      "Upcoming",
+      "Application Design Urgent",
+      "Erma D. Rumph"
+    ]
+  },
+  "manage-apps": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Authorized Apps",
+      "Google Analytics analytics.google.com",
+      "Dropbox dropbox.com",
+      "Google Ads ads.google.com",
+      "Brows Library",
+      "Mailchimp mailchimp.com",
+      "MS Excel microsoft.com",
+      "MS Team microsoft.com",
+      "Bitbucket bitbucket.org",
+      "Dribbble dribble.com",
+      "Slack slack.com"
+    ]
+  },
+  "invoices": {
+    "tables": [
+      {
+        "headers": [
+          "Invoice ID",
+          "Customer",
+          "Created Date",
+          "Due Date",
+          "Amount",
+          "Payment Status",
+          "Via",
+          "Action"
+        ],
+        "rows": [
+          [
+            "#IN9023",
+            "Ethan Walker",
+            "15 Mar, 2025 10:30 AM",
+            "22 Mar, 2025",
+            "PKR 1,250.75",
+            "Unpaid",
+            "Credit Card",
+            ""
+          ],
+          [
+            "#IN3147",
+            "Sophia Adams",
+            "07 Feb, 2025 02:45 PM",
+            "15 Feb, 2025",
+            "PKR 980.00",
+            "Overdue",
+            "PayPal",
+            ""
+          ],
+          [
+            "#IN7654",
+            "Daniel Carter",
+            "28 Jan, 2025 11:10 AM",
+            "05 Feb, 2025",
+            "PKR 715.25",
+            "Paid",
+            "Wire Transfer",
+            ""
+          ],
+          [
+            "#IN5532",
+            "Mia Johnson",
+            "10 Apr, 2025 09:50 AM",
+            "18 Apr, 2025",
+            "PKR 560.90",
+            "Unpaid",
+            "Bank Transfer",
+            ""
+          ],
+          [
+            "#IN7823",
+            "James Anderson",
+            "20 Feb, 2025 02:15 PM",
+            "28 Feb, 2025",
+            "PKR 1230.50",
+            "Unpaid",
+            "Stripe",
+            ""
+          ],
+          [
+            "#IN9124",
+            "Charlotte Brown",
+            "18 Feb, 2025 11:45 AM",
+            "28 Mar, 2025",
+            "PKR 875.00",
+            "Paid",
+            "Payoneer",
+            ""
+          ],
+          [
+            "#IN2345",
+            "Benjamin Wilson",
+            "15 Feb, 2025 03:30 PM",
+            "25 Feb, 2025",
+            "PKR 650.75",
+            "Overdue",
+            "Bank Transfer",
+            ""
+          ],
+          [
+            "#IN5689",
+            "Amelia Clark",
+            "10 Feb, 2025 01:10 PM",
+            "20 Feb, 2025",
+            "PKR 350.00",
+            "Unpaid",
+            "Wise",
+            ""
+          ],
+          [
+            "#IN7482",
+            "Lucas Harris",
+            "08 Feb, 2025 09:20 AM",
+            "18 Feb, 2025",
+            "PKR 780.99",
+            "Paid",
+            "Stripe",
+            ""
+          ],
+          [
+            "#IN9823",
+            "Mia Robinson",
+            "05 Feb, 2025 05:45 PM",
+            "15 Feb, 2025",
+            "PKR 920.00",
+            "Overdue",
+            "PayPal",
+            ""
+          ]
+        ]
+      }
+    ],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "My Invoices",
+      "Ethan Walker",
+      "Sophia Adams",
+      "Daniel Carter",
+      "Mia Johnson",
+      "James Anderson",
+      "Charlotte Brown",
+      "Benjamin Wilson",
+      "Amelia Clark",
+      "Lucas Harris",
+      "Mia Robinson"
+    ]
+  },
+  "invoice-details": {
+    "tables": [
+      {
+        "headers": ["Product Name", "Quantity", "Price", "Total"],
+        "rows": [
+          ["Wireless Bluetooth Earbuds", "2", "PKR 79.99", "PKR 159.98"],
+          ["Smartwatch Series 7", "1", "PKR 299.99", "PKR 299.99"],
+          ["4K Ultra HD Smart TV - 55\"", "1", "PKR 699.99", "PKR 699.99"],
+          ["Gaming Keyboard RGB", "3", "PKR 49.99", "PKR 149.97"],
+          ["Wireless Charging Station", "2", "PKR 39.99", "PKR 79.98"]
+        ]
+      }
+    ],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Invoice: #EC20241234",
+      "Customer",
+      "Jessica Carter",
+      "Notes:",
+      "PKR 1320.41 USD"
+    ]
+  },
+  "pages-starter": { "tables": [], "headings": ["Notifications", "Doris Lietz"] },
+  "pages-profile": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Gaston Lapierre",
+      "80",
+      "3.6k",
+      "1.1k",
+      "6.7k",
+      "Personal Info",
+      "About Me :",
+      "Birth Date :",
+      "Phone Number :",
+      "Gender :",
+      "Country :",
+      "Occupation :",
+      "Joined :",
+      "Activity",
+      "Stories about you",
+      "Mentions",
+      "New",
+      "uiamjad started following you. 1m",
+      "mr.alidoost liked your\r\n                                                                                          photo 2m",
+      "afshint2y liked your\r\n                                                                                          photo 3m",
+      "Anna Rice started following you. 4m",
+      "sepide_moqadasi liked your\r\n                                                                                          photo 4m",
+      "People Associated",
+      "Gaston Lapierre",
+      "Jason P. Mona",
+      "Jerry R. Lee",
+      "Louise M. Jenkins",
+      "Friends 897"
+    ]
+  },
+  "pages-faqs": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "General",
+      "Can I use Dummy FAQs for my website or project?",
+      "Are Dummy FAQs suitable for customer support purposes?",
+      "Do Dummy FAQs require attribution?",
+      "Refunds",
+      "How do I request a refund?",
+      "What is the refund policy?",
+      "How long does it take to process a refund?",
+      "Payments",
+      "Can I test my website/app with Dummy Payments?",
+      "Are Dummy Payments secure?",
+      "How can I differentiate between a Dummy Payment and a real one?",
+      "Support",
+      "How do I contact customer support?",
+      "Is customer support available 24/7?",
+      "How long does it take to receive a response from customer support?",
+      "Can't find a questions?"
+    ]
+  },
+  "pages-gallery": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Example of inline content"]
+  },
+  "pages-comingsoon": {
+    "tables": [],
+    "headings": ["We Are Launching Soon...", "00", "00", "00", "00"]
+  },
+  "pages-timeline": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Today",
+      "Launched our new website design!",
+      "Completed a successful client meeting.",
+      "Yesterday",
+      "Reached 10k followers on our social media.",
+      "Published a new blog post on UX trends.",
+      "Last Week",
+      "Hosted a design workshop for startups.",
+      "Started development on our latest project."
+    ]
+  },
+  "pages-pricing": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Flexible Pricing Plans",
+      "Starter Pack",
+      "PKR 5 / Month",
+      "Growth Pack",
+      "PKR 15 / Month",
+      "Business Pack",
+      "PKR 30 / Month",
+      "Enterprise Pack",
+      "PKR 50 / Month",
+      "FAQ",
+      "Can I use Dummy FAQs for my website or project?",
+      "Are Dummy FAQs suitable for customer support purposes?",
+      "Do Dummy FAQs require attribution?",
+      "Can I test my website/app with Dummy Payments?",
+      "Are Dummy Payments secure?",
+      "How can I differentiate between a Dummy Payment and a real one?"
+    ]
+  },
+  "pages-maintenance": { "tables": [], "headings": ["We'll be back soon!"] },
+  "pages-404": { "tables": [], "headings": ["Page Not Found !"] },
+  "auth-signin": { "tables": [], "headings": ["Hi , Welcome Back \ud83d\udc4b"] },
+  "auth-signup": { "tables": [], "headings": ["Hi , Sign Up \ud83d\udc4b"] },
+  "auth-password": { "tables": [], "headings": ["Reset Password"] },
+  "auth-lock-screen": { "tables": [], "headings": ["Hi ! Gaston"] },
+  "ui-accordion": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Accordion Item #1",
+      "Accordion Item #2",
+      "Accordion Item #3",
+      "Flush Accordion",
+      "Accordion Item #1",
+      "Accordion Item #2",
+      "Accordion Item #3",
+      "Always Open Accordion",
+      "Accordion Item #1",
+      "Accordion Item #2",
+      "Accordion Item #3"
+    ]
+  },
+  "ui-alerts": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Dismissible Alerts Example",
+      "Alert Link Example",
+      "Additional Content Alert Example",
+      "Well done!",
+      "Well done!",
+      "Live example"
+    ]
+  },
+  "ui-avatar": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Basic Example", "Rounded Circle", "Images Shapes"]
+  },
+  "ui-badge": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Heading",
+      "h1.Example heading New",
+      "h2.Example heading New",
+      "h3.Example heading New",
+      "h4.Example heading New",
+      "h5.Example heading New",
+      "h6.Example heading New",
+      "Outline & Outline Pill Badges",
+      "Soft & Soft Pill Badges",
+      "Default & Pill Badges",
+      "Buttons & Position"
+    ]
+  },
+  "ui-breadcrumb": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Default Example", "Dividers Breadcrumb"]
+  },
+  "ui-buttons": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Buttons",
+      "Rounded Buttons",
+      "Outline Buttons",
+      "Outline Rounded Buttons",
+      "Soft Buttons",
+      "Soft Rounded Buttons",
+      "Button Width",
+      "Button Sizes",
+      "Disabled Button",
+      "Button Group",
+      "Block Button"
+    ]
+  },
+  "ui-card": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Special title treatment",
+      "Special title treatment",
+      "Special title treatment",
+      "Card title",
+      "Card title",
+      "Card title",
+      "Card Colored",
+      "Special title treatment",
+      "Card Bordered",
+      "Special title treatment",
+      "Special title treatment",
+      "Special title treatment",
+      "Horizontal Card",
+      "Card title",
+      "Card title",
+      "Stretched link",
+      "Card with stretched link",
+      "Card with stretched link",
+      "Card with stretched link",
+      "Card with stretched link",
+      "Card Group",
+      "Card title",
+      "Card title",
+      "Card title",
+      "Card Decks",
+      "Card title",
+      "Card title",
+      "Card title"
+    ]
+  },
+  "ui-carousel": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Slides Only",
+      "With Controls",
+      "With Indicators",
+      "With Captions",
+      "First slide label",
+      "Second slide label",
+      "Third slide label",
+      "Crossfade",
+      "Individual .carousel-item interval",
+      "Disable touch swiping .carousel-item interval",
+      "Dark Variant .carousel-item interval",
+      "First slide label",
+      "Second slide label",
+      "Third slide label"
+    ]
+  },
+  "ui-collapse": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Example",
+      "Multiple Targets",
+      "Horizontal"
+    ]
+  },
+  "ui-dropdown": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Single Button Dropdowns",
+      "Single Button Variant Dropdowns",
+      "Split Button Dropdowns",
+      "Dark Dropdowns",
+      "Dropdown Direction",
+      "Dropdown Menu Items",
+      "Dropdown options",
+      "Auto close behavior",
+      "Menu Content"
+    ]
+  },
+  "ui-list-group": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic",
+      "Active items",
+      "Disabled items #",
+      "Links and buttons",
+      "Flush",
+      "Numbered",
+      "Horizontal",
+      "Contextual classes",
+      "Custom content",
+      "List group item heading",
+      "List group item heading",
+      "List group item heading",
+      "Checkboxes and radios"
+    ]
+  },
+  "ui-modal": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Modals",
+      "Modal title",
+      "Static Backdrop",
+      "Modal title",
+      "Scrolling Long Content",
+      "Modal title",
+      "Modal title",
+      "Modal Position",
+      "Modal title",
+      "Modal title",
+      "Toggle Between Modals",
+      "Modal 1",
+      "Modal 2",
+      "Optional Sizes",
+      "Extra large modal",
+      "Large modal",
+      "Small modal",
+      "Fullscreen Modal",
+      "Full screen modal",
+      "Full screen below sm",
+      "Full screen below md",
+      "Full screen below lg",
+      "Full screen below xl",
+      "Full screen below xxl",
+      "Modal Based Alerts",
+      "Well Done!",
+      "Well Done!",
+      "Well Done!",
+      "Well Done!"
+    ]
+  },
+  "ui-tabs": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Nav Tabs",
+      "Tabs Justified",
+      "Nav Pills",
+      "Pills Justified",
+      "Tabs Vertical Left",
+      "Tabs Vertical Right"
+    ]
+  },
+  "ui-offcanvas": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Buttons",
+      "Offcanvas",
+      "Static Backdrop",
+      "Colored with scrolling",
+      "Offcanvas with backdrop",
+      "Backdroped with scrolling",
+      "Offcanvas Position",
+      "Offcanvas",
+      "Offcanvas",
+      "Offcanvas",
+      "Offcanvas"
+    ]
+  },
+  "ui-pagination": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Buttons",
+      "Rounded Pagination",
+      "Sizing",
+      "Alignment"
+    ]
+  },
+  "ui-placeholders": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default",
+      "Card title",
+      "How it works",
+      "Color",
+      "Width"
+    ]
+  },
+  "ui-popovers": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Live demo",
+      "Popover Directions",
+      "Dismiss on Next Click",
+      "Hover",
+      "Custom Popovers",
+      "Disabled Elements"
+    ]
+  },
+  "ui-progress": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "How it works",
+      "Backgrounds Color",
+      "Striped Progress Bar",
+      "Height"
+    ]
+  },
+  "ui-scrollspy": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "First heading",
+      "Second heading",
+      "Third heading",
+      "Fourth heading",
+      "Fifth heading"
+    ]
+  },
+  "ui-spinners": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Border Spinners",
+      "Color Spinners",
+      "Growing Spinners",
+      "Color Growing Spinners",
+      "Alignment",
+      "Size",
+      "Placement",
+      "Buttons Spinner"
+    ]
+  },
+  "ui-toasts": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Examples",
+      "Live example",
+      "Default Buttons",
+      "Custom Content",
+      "Transcluent",
+      "Placement"
+    ]
+  },
+  "ui-tooltips": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Tooltip Direction",
+      "Color Tooltip",
+      "Tooltips on links"
+    ]
+  },
+  "ui-extended-ratings": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Rater Example",
+      "Rater with Step Example",
+      "Custom Messages Example",
+      "ReadOnly Example",
+      "On Hover Event Example",
+      "Clear/Reset Rater Example"
+    ]
+  },
+  "ui-extended-sweetalert": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic",
+      "A Title with a Text Under",
+      "Message",
+      "Long content Images Message",
+      "Parameter"
+    ]
+  },
+  "ui-extended-scrollbar": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Default Scroll Example",
+      "Design it as you want",
+      "Lightweight and performant",
+      "Supported everywhere",
+      "RTL Position",
+      "Design it as you want",
+      "Lightweight and performant",
+      "Supported everywhere",
+      "Scroll Size",
+      "Design it as you want",
+      "Lightweight and performant",
+      "Supported everywhere",
+      "Scroll Color",
+      "Design it as you want",
+      "Lightweight and performant",
+      "Supported everywhere"
+    ]
+  },
+  "ui-extended-toastify": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Toastify JS Example",
+      "Display Position Example",
+      "Offset, Close Button & Duration Example"
+    ]
+  },
+  "ui-charts-apex-area": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Area Chart",
+      "Spline Area",
+      "Area Chart - Datetime X-axis",
+      "Area with Negative Values",
+      "Selection - Github Style",
+      "Stacked Area",
+      "Irregular TimeSeries",
+      "Area Chart with Null values"
+    ]
+  },
+  "ui-charts-apex-bar": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Bar Chart",
+      "Grouped Bar Chart",
+      "Stacked Bar Chart",
+      "100% Stacked Bar Chart",
+      "Bar with Negative Values",
+      "Reversed Bar Chart",
+      "Bar with Image Fill",
+      "Custom DataLabels Bar",
+      "Patterned Bar Chart",
+      "Bar with Markers"
+    ]
+  },
+  "ui-charts-apex-bubble": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Simple Bubble Chart", "3D Bubble Chart"]
+  },
+  "ui-charts-apex-candlestick": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Simple Candlestick Chart",
+      "Combo Candlestick Chart",
+      "Category X-Axis",
+      "Candlestick with Line"
+    ]
+  },
+  "ui-charts-apex-column": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Column Chart",
+      "Column Chart with Datalabels",
+      "Stacked Column Chart",
+      "100% Stacked Column Chart",
+      "Column with Markers",
+      "Column with Group Label",
+      "Column Chart with rotated labels & Annotations",
+      "Column Chart with negative values",
+      "Distributed Column Chart",
+      "Range Column Chart",
+      "Dynamic Loaded Chart"
+    ]
+  },
+  "ui-charts-apex-heatmap": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Heatmap - Single Series",
+      "Heatmap - Multiple Series",
+      "Heatmap - Color Range",
+      "Heatmap - Range without Shades"
+    ]
+  },
+  "ui-charts-apex-line": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Simple line chart",
+      "Line with Data Labels",
+      "Zoomable Timeseries",
+      "Line Chart with Annotations",
+      "Syncing charts",
+      "Gradient Line Chart",
+      "Missing / Null values",
+      "Dashed Line Chart",
+      "Stepline Chart",
+      "Brush Chart",
+      "Realtime Chart"
+    ]
+  },
+  "ui-charts-apex-mixed": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Line & Column Chart",
+      "Multiple Y-Axis Chart",
+      "Line & Area Chart",
+      "Line, Column & Area Chart"
+    ]
+  },
+  "ui-charts-apex-timeline": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Timeline",
+      "Distributed Timeline",
+      "Multi Series Timeline",
+      "Advanced Timeline",
+      "Multiple Series - Group Rows"
+    ]
+  },
+  "ui-charts-apex-boxplot": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Basic Boxplot", "Scatter Boxplot"]
+  },
+  "ui-charts-apex-treemap": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Treemap",
+      "Treemap Multiple Series",
+      "Distributed Treemap",
+      "Color Range Treemap"
+    ]
+  },
+  "ui-charts-apex-pie": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Simple Pie Chart",
+      "Simple Donut Chart",
+      "Monochrome Pie Chart",
+      "Gradient Donut Chart",
+      "Patterned Donut Chart",
+      "Pie Chart with Image fill",
+      "Donut Update"
+    ]
+  },
+  "ui-charts-apex-radar": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Radar Chart",
+      "Radar with Polygon-fill",
+      "Radar \u2013 Multiple Series"
+    ]
+  },
+  "ui-charts-apex-radialbar": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic RadialBar Chart",
+      "Multiple RadialBars",
+      "Circle Chart - Custom Angle",
+      "Circle Chart with Image",
+      "Stroked Circular Gauge",
+      "Gradient Circular Chart",
+      "Semi Circle Gauge"
+    ]
+  },
+  "ui-charts-apex-scatter": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Scatter (XY) Chart",
+      "Scatter Chart - Datetime",
+      "Scatter - Images"
+    ]
+  },
+  "ui-charts-apex-polar-area": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Basic Polar Area Chart", "Monochrome Polar Area"]
+  },
+  "ui-forms-basic": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Input Sizing",
+      "Disabled Input",
+      "Readonly Input",
+      "Datalists input",
+      "Select"
+    ]
+  },
+  "ui-forms-checkbox-radio": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Checkbox",
+      "Inline Checkbox",
+      "Disabled Checkbox",
+      "Radio",
+      "Colors Checkbox",
+      "Inline Radio",
+      "Disabled Radio",
+      "Colors Radio",
+      "Switch"
+    ]
+  },
+  "ui-forms-choices": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Option Groups Example",
+      "Options added via config with no search",
+      "Options added via config with no sorting",
+      "Multiple select input",
+      "Multiple select With remove button input",
+      "Multiple select With Option groups",
+      "Text inputs",
+      "Text inputs in Unique values only, no pasting",
+      "Disabled Text Inputs"
+    ]
+  },
+  "ui-forms-clipboard": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Cut text from another element",
+      "Copy text from another element",
+      "Copy text from attribute"
+    ]
+  },
+  "ui-forms-flatepicker": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic",
+      "DateTime",
+      "Human-friendly Dates",
+      "MinDate and MaxDate",
+      "Disabling dates",
+      "Selecting multiple dates",
+      "Selecting multiple dates - Conjunction",
+      "Inline Calendar",
+      "Range Calendar",
+      "Basic Timepicker",
+      "24-hour Time Picker",
+      "Preloading Time",
+      "Time Picker w/ Limits"
+    ]
+  },
+  "ui-forms-validation": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Browser Default",
+      "Custom styles",
+      "Server side",
+      "Tooltips",
+      "Supported elements"
+    ]
+  },
+  "ui-forms-fileuploads": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Dropzone File Upload",
+      "Drop files here or click to upload.",
+      ""
+    ]
+  },
+  "ui-forms-editors": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Snow Editor",
+      "Hello World!",
+      "This is a simple editable area.",
+      "Bubble Editor",
+      "Hello World!",
+      "This is a simple editable area."
+    ]
+  },
+  "ui-forms-input-mask": {
+    "tables": [],
+    "headings": ["Notifications", "Doris Lietz", "Input Masks"]
+  },
+  "ui-forms-range-slider": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Range Slider",
+      "Multi Elements Range",
+      "Vertical Range Slider",
+      "Colorpicker",
+      "Tooltip",
+      "Value Range Slider",
+      "Locking Sliders Together",
+      "Soft Limits"
+    ]
+  },
+  "ui-tables-basic": {
+    "tables": [
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["Class", "Heading", "Heading"],
+        "rows": [
+          ["Default", "Cell", "Cell"],
+          ["Primary", "Cell", "Cell"],
+          ["Secondary", "Cell", "Cell"],
+          ["Success", "Cell", "Cell"],
+          ["Danger", "Cell", "Cell"],
+          ["Warning", "Cell", "Cell"],
+          ["Info", "Cell", "Cell"],
+          ["Light", "Cell", "Cell"],
+          ["Dark", "Cell", "Cell"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["Heading 1", "Heading 2", "Heading 3", "Heading 4"],
+        "rows": [
+          [
+            "This cell inherits vertical-align: middle; from the table",
+            "This cell inherits vertical-align: middle; from the table",
+            "This cell inherits vertical-align: middle; from the table",
+            "This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells."
+          ],
+          [
+            "This cell inherits vertical-align: bottom; from the table row",
+            "This cell inherits vertical-align: bottom; from the table row",
+            "This cell inherits vertical-align: bottom; from the table row",
+            "This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells."
+          ],
+          [
+            "This cell inherits vertical-align: middle; from the table",
+            "This cell inherits vertical-align: middle; from the table",
+            "This cell is aligned to the top.",
+            "This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells."
+          ]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle", "Header", "Header", "Header"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          [
+            "Header Header Header A First Last B First Last C First Last",
+            "A",
+            "First",
+            "Last",
+            "B",
+            "First",
+            "Last",
+            "C",
+            "First",
+            "Last"
+          ],
+          [],
+          ["A", "First", "Last"],
+          ["B", "First", "Last"],
+          ["C", "First", "Last"],
+          ["3", "Larry", "the Bird", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["Header", "Header", "Header"],
+        "rows": [[], ["A", "First", "Last"], ["B", "First", "Last"], ["C", "First", "Last"]]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry", "the Bird", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry", "the Bird", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry", "the Bird", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry the Bird", "Simsons", "@twitter"]
+        ]
+      },
+      {
+        "headers": ["#", "First", "Last", "Handle"],
+        "rows": [
+          ["1", "Mark", "Otto", "@mdo"],
+          ["2", "Jacob", "Thornton", "@fat"],
+          ["3", "Larry", "the Bird", "@twitter"]
+        ]
+      },
+      {
+        "headers": [
+          "#",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading",
+          "Heading"
+        ],
+        "rows": [
+          ["1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell"],
+          ["2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell"],
+          ["3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell"]
+        ]
+      },
+      {
+        "headers": ["Name", "Title", "Email", "Role", "Action"],
+        "rows": [
+          ["Tony M. Carter", "Designer", "tonymcarter@jourrapide.com", "Member", "Edit"],
+          ["James E. Chamb", "UI/UX Designer", "jamesechambliss@teleworm.us", "Admin", "Edit"],
+          ["Charlotte J. Torres", "Copywriter", "charlotte@jourrapide.com", "Member", "Edit"],
+          ["Mary J. Germain", "Full Stack", "maryjgermain@jourrapide.com", "CEO", "Edit"],
+          ["Kevin C. Reyes", "Director of Product", "kevincreyes@jourrapide.com", "Member", "Edit"]
+        ]
+      },
+      {
+        "headers": ["", "Name", "Title", "Email", "Role", "Action"],
+        "rows": [
+          ["", "Tony M. Carter", "Designer", "tonymcarter@jourrapide.com", "Member", "Edit"],
+          ["", "James E. Chamb", "UI/UX Designer", "jamesechambliss@teleworm.us", "Admin", "Edit"],
+          ["", "Charlotte J. Torres", "Copywriter", "charlotte@jourrapide.com", "Member", "Edit"],
+          ["", "Mary J. Germain", "Full Stack", "maryjgermain@jourrapide.com", "CEO", "Edit"],
+          [
+            "",
+            "Kevin C. Reyes",
+            "Director of Product",
+            "kevincreyes@jourrapide.com",
+            "Member",
+            "Edit"
+          ]
+        ]
+      },
+      {
+        "headers": [
+          "Invoice Number",
+          "Invoice Amount",
+          "Confirmation by the client",
+          "Planned payment date",
+          "ERP number",
+          "Carrier legal entity",
+          "Responsible logistician",
+          "Status"
+        ],
+        "rows": [
+          ["F-011221/21", "PKR 879.500", "11/05/2023", "12/05/2023"],
+          [
+            "ERP number Carrier legal entity Responsible logistician Status 3-128-3 ToBrookfield Asset Management Kevin C. Reyes Verified 3-128-2 Brookfield Asset Management Mary J. Germain Pending 3-128-1 Westfield Asset Management Charlotte J. Torres Rejected",
+            "3-128-3",
+            "ToBrookfield Asset Management",
+            "Kevin C. Reyes",
+            "Verified",
+            "3-128-2",
+            "Brookfield Asset Management",
+            "Mary J. Germain",
+            "Pending",
+            "3-128-1",
+            "Westfield Asset Management",
+            "Charlotte J. Torres",
+            "Rejected"
+          ],
+          [],
+          ["3-128-3", "ToBrookfield Asset Management", "Kevin C. Reyes", "Verified"],
+          ["3-128-2", "Brookfield Asset Management", "Mary J. Germain", "Pending"],
+          ["3-128-1", "Westfield Asset Management", "Charlotte J. Torres", "Rejected"],
+          ["F-011221/19", "PKR 93.250", "9/05/2023", "10/05/2023"]
+        ]
+      },
+      {
+        "headers": ["ERP number", "Carrier legal entity", "Responsible logistician", "Status"],
+        "rows": [
+          [],
+          ["3-128-3", "ToBrookfield Asset Management", "Kevin C. Reyes", "Verified"],
+          ["3-128-2", "Brookfield Asset Management", "Mary J. Germain", "Pending"],
+          ["3-128-1", "Westfield Asset Management", "Charlotte J. Torres", "Rejected"]
+        ]
+      }
+    ],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Striped Rows Table",
+      "Variants",
+      "Striped Rows Table Dark",
+      "Striped Rows Table Success",
+      "Striped columns",
+      "Striped columns Dark",
+      "Striped columns success",
+      "Hoverable rows",
+      "Hoverable rows Dark #",
+      "Active Tables",
+      "Active Tables Dark",
+      "Bordered Table",
+      "Bordered color Table",
+      "Tables without borders",
+      "Tables without borders Dark",
+      "Small tables",
+      "Small Tables Dark",
+      "Table group dividers",
+      "Vertical alignment",
+      "Nesting Table",
+      "Table head Dark",
+      "Table head",
+      "Table footer",
+      "Captions",
+      "Captions",
+      "Always responsive",
+      "With avatars",
+      "Tony M. Carter",
+      "James E. Chamb",
+      "Charlotte J. Torres",
+      "Mary J. Germain",
+      "Kevin C. Reyes",
+      "With checkboxes",
+      "Nesting Table",
+      "Kevin C. Reyes",
+      "Mary J. Germain",
+      "Charlotte J. Torres"
+    ]
+  },
+  "ui-tables-gridjs": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic",
+      "Pagination",
+      "Search",
+      "Sorting",
+      "Loading State",
+      "Hidden Columns",
+      "Fixed Header"
+    ]
+  },
+  "ui-icons-boxicons": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Child",
+      "Balloon",
+      "Coffee Bean",
+      "Sushi",
+      "Shower",
+      "Typescript",
+      "Graphql",
+      "Rfid",
+      "Universal",
+      "Castle",
+      "Shield Minus",
+      "Shield Plus",
+      "ObjectsVertical",
+      "Vertical Top",
+      "Color",
+      "HorizontalLeft",
+      "ReflectVertical",
+      "Postgresql",
+      "Mongodb",
+      "Deezer",
+      "Xing",
+      "Cart Add",
+      "CartDownload",
+      "No Signal",
+      "Signal 5",
+      "Cheese",
+      "Hard Hat",
+      "Home Alt 2",
+      "Meta",
+      "Lemon",
+      "Cable Car",
+      "Cricket Ball",
+      "Tree Alt",
+      "Male Female",
+      "Invader",
+      "Baguette",
+      "Fork",
+      "Knife",
+      "Circle Half",
+      "Circle Quarter",
+      "Bowl Rice",
+      "Bowl Hot",
+      "Popsicle",
+      "Cross",
+      "Scatter Chart",
+      "MoneyWithdraw",
+      "Candles",
+      "Math",
+      "Party",
+      "Leaf",
+      "Injection",
+      "ExpandVertical",
+      "Dog",
+      "Cat",
+      "Upwork",
+      "Netlify",
+      "Java",
+      "Heroku",
+      "Go Lang",
+      "Gmail"
+    ]
+  },
+  "ui-icons-solar": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Leaf",
+      "Airbuds",
+      "Plaster",
+      "Bicycling",
+      "Bookmark",
+      "Crown",
+      "Asteroid",
+      "Bar Chair",
+      "Hole",
+      "Bookmark",
+      "Cart",
+      "Cart Large",
+      "Chat",
+      "Closet",
+      "Cloud",
+      "Command",
+      "Compass",
+      "Confetti",
+      "Corkscrew",
+      "Cup",
+      "Dollar",
+      "Dumbbell",
+      "Refueling",
+      "Earth",
+      "Figma",
+      "Flame",
+      "Lamp",
+      "Gallery",
+      "Ghost",
+      "Scooter"
+    ]
+  },
+  "ui-maps-google": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "Basic Example",
+      "Markers Google Map",
+      "Street View Panoramas Google Map",
+      "Google Map Types",
+      "Ultra Light With Labels",
+      "Dark"
+    ]
+  },
+  "ui-maps-vector": {
+    "tables": [],
+    "headings": [
+      "Notifications",
+      "Doris Lietz",
+      "World Vector Map",
+      "Canada Vector Map",
+      "Russia Vector Map",
+      "Iraq Vector Map",
+      "Spain Vector Map"
+    ]
+  }
+}

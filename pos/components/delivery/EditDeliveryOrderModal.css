@@ -1,0 +1,317 @@
+.edit-delivery-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  animation: editModalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-height: 720px) {
+  .edit-delivery-backdrop {
+    padding: 0.5rem;
+    align-items: center;
+  }
+}
+
+@keyframes editModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.edit-delivery-container {
+  width: 100%;
+  max-width: 48rem;
+  max-height: min(92vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  overflow: hidden;
+  animation: editModalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-height: 750px) {
+  .edit-delivery-container {
+    max-height: calc(100vh - 1.5rem);
+    border-radius: 1.25rem;
+  }
+}
+
+@media (max-height: 620px) {
+  .edit-delivery-container {
+    max-height: calc(100vh - 0.75rem);
+    border-radius: 1rem;
+  }
+}
+
+.dark .edit-delivery-container {
+  background-color: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes editModalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.edit-delivery-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Header styled matching DreamsPOS OrderSettlementModal */
+.edit-delivery-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: rgba(248, 250, 252, 0.85);
+}
+
+.dark .edit-delivery-header {
+  background-color: rgba(30, 41, 59, 0.6);
+  border-bottom-color: #334155;
+}
+
+.edit-delivery-header-info {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.edit-delivery-header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #1366D9 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  flex-shrink: 0;
+}
+
+.dark .edit-delivery-header-icon {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.edit-delivery-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.edit-delivery-title {
+  font-family: monospace;
+  font-size: 1.0625rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.dark .edit-delivery-title {
+  color: #f8fafc;
+}
+
+.edit-delivery-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #047857;
+}
+
+.dark .edit-delivery-status-badge {
+  background-color: rgba(6, 78, 59, 0.4);
+  border-color: rgba(5, 150, 105, 0.4);
+  color: #34d399;
+}
+
+.edit-delivery-status-pulse {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: #10b981;
+  animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.edit-delivery-subtitle {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.dark .edit-delivery-subtitle {
+  color: #94a3b8;
+}
+
+.edit-delivery-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.edit-delivery-close-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.dark .edit-delivery-close-btn:hover {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.edit-delivery-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Custom scrollbar for body */
+.edit-delivery-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.edit-delivery-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.edit-delivery-body::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark .edit-delivery-body::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+/* Modal Footer Bar: Styled matching DreamsPOS */
+.edit-delivery-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  background-color: rgba(248, 250, 252, 0.85);
+}
+
+.dark .edit-delivery-footer {
+  background-color: rgba(30, 41, 59, 0.7);
+  border-top-color: #334155;
+}
+
+.edit-delivery-cancel-btn {
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  border: none;
+  background-color: transparent;
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.edit-delivery-cancel-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.dark .edit-delivery-cancel-btn {
+  color: #94a3b8;
+}
+
+.dark .edit-delivery-cancel-btn:hover {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+/* DreamsPOS Signature Emerald Action Button */
+.edit-delivery-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #059669;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+  transition: all 0.15s ease;
+}
+
+.edit-delivery-submit-btn:hover:not(:disabled) {
+  background-color: #047857;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.4);
+}
+
+.edit-delivery-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.edit-delivery-submit-btn:disabled {
+  background-color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dark .edit-delivery-submit-btn:disabled {
+  background-color: #475569;
+}

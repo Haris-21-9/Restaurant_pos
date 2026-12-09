@@ -1,0 +1,4 @@
+/* File Upload: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-forms-fileuploads-page {
+  min-width: 0;
+}

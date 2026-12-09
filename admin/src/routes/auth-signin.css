@@ -1,0 +1,4 @@
+/* Sign In: shared Metor page styling is defined in colocated AdminPages.css. */
+.auth-signin-page {
+  min-width: 0;
+}

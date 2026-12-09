@@ -1,0 +1,4 @@
+/* Offcanvas: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-offcanvas-page {
+  min-width: 0;
+}

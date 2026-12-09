@@ -1,0 +1,4 @@
+/* Buttons: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-buttons-page {
+  min-width: 0;
+}

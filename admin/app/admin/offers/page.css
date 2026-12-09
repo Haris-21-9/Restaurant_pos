@@ -1,0 +1,239 @@
+/* app/admin/offers/page.css - Dedicated Page Layout Styling */
+.offers-admin-page-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 28px 48px 28px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .offers-admin-page-container {
+    padding: 16px 14px 36px 14px;
+  }
+}
+
+/* Stats Modal & Confirm Modals */
+.stats-modal-overlay {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.stats-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+  animation: scaleUp 0.2s ease-out;
+  position: relative;
+  z-index: 100000;
+}
+
+:root.dark .stats-modal-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.stats-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+:root.dark .stats-modal-header {
+  border-bottom-color: #1e293b;
+}
+
+.stats-modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+:root.dark .stats-modal-header h3 {
+  color: #f8fafc;
+}
+
+.stats-modal-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stats-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stats-summary-box {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:root.dark .stats-summary-box {
+  background: #111a2c;
+  border-color: #1e293b;
+}
+
+.stats-summary-box .stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.stats-summary-box .stat-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+:root.dark .stats-summary-box .stat-num {
+  color: #f8fafc;
+}
+
+.stats-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+:root.dark .stats-detail-list {
+  background: #111a2c;
+  border-color: #1e293b;
+}
+
+.stats-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.stats-detail-row .lbl {
+  color: #64748b;
+}
+
+.stats-detail-row .val {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+:root.dark .stats-detail-row .val {
+  color: #f8fafc;
+}
+
+.stats-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 22px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+:root.dark .stats-modal-footer {
+  border-top-color: #1e293b;
+  background: #0b1329;
+}
+
+/* Delete Confirm Modal */
+.delete-confirm-card {
+  max-width: 440px;
+}
+
+.delete-confirm-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.delete-warn-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+}
+
+:root.dark .delete-warn-icon {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+.delete-confirm-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+:root.dark .delete-confirm-title {
+  color: #f8fafc;
+}
+
+.delete-confirm-msg {
+  margin: 0;
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+:root.dark .delete-confirm-msg {
+  color: #94a3b8;
+}
+
+.btn-delete-confirm {
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #dc2626;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  transition: all 0.15s ease;
+}
+
+.btn-delete-confirm:hover {
+  background: #b91c1c;
+}
+

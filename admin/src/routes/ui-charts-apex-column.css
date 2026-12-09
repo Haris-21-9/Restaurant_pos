@@ -1,0 +1,4 @@
+/* Column: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-column-page {
+  min-width: 0;
+}

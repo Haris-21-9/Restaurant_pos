@@ -1,0 +1,4 @@
+/* Notifications: shared Metor page styling is defined in colocated NotificationsPage.css. */
+.notifications-page {
+  min-width: 0;
+}

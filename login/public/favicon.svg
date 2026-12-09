@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Outer brand circle -->
+  <circle cx="32" cy="32" r="27" stroke="#FF5500" stroke-width="4.5" fill="none"/>
+  <!-- Stylized inner restaurant swirl layers -->
+  <path d="M18 35.5 C19.5 24.5, 30 18.5, 42 19 C48.5 19.5, 50.5 24, 49.5 29 C48 35.5, 38 40.5, 28 42 C22 42.5, 18.5 40, 18 35.5 Z" 
+        stroke="#FF5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 25 C28 31, 38.5 34.5, 46.5 35" 
+        stroke="#FF5500" stroke-width="4" stroke-linecap="round"/>
+  <path d="M28 47 C36 47, 43 43.5, 47 39.5" 
+        stroke="#FF5500" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,4 @@
+/* Vector Maps: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-maps-vector-page {
+  min-width: 0;
+}

@@ -1,0 +1,4 @@
+/* Bar: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-bar-page {
+  min-width: 0;
+}

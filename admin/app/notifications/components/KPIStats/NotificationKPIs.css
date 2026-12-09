@@ -1,0 +1,128 @@
+.notif-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.notif-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(226, 232, 240, 0.8));
+  border-radius: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.18s ease;
+}
+
+.notif-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: #cbd5e1;
+}
+
+.notif-kpi-card.active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.04);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.dark .notif-kpi-card {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(51, 65, 85, 0.7);
+}
+
+.dark .notif-kpi-card.active {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.notif-kpi-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.kpi-rose {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.kpi-amber {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.kpi-indigo {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.kpi-emerald {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.dark .kpi-blue {
+  background: rgba(37, 99, 235, 0.16);
+  color: #60a5fa;
+}
+
+.dark .kpi-rose {
+  background: rgba(225, 29, 72, 0.16);
+  color: #fb7185;
+}
+
+.dark .kpi-amber {
+  background: rgba(217, 119, 6, 0.16);
+  color: #fbbf24;
+}
+
+.dark .kpi-indigo {
+  background: rgba(79, 70, 229, 0.16);
+  color: #818cf8;
+}
+
+.dark .kpi-emerald {
+  background: rgba(5, 150, 105, 0.16);
+  color: #34d399;
+}
+
+.notif-kpi-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.notif-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted-foreground, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.notif-kpi-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--foreground, #0f172a);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}

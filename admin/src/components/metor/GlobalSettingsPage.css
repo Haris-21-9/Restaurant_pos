@@ -1,0 +1,325 @@
+/* Global Settings Page Styling */
+.global-settings-container {
+  padding: 8px 0 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.global-settings-header {
+  margin-bottom: 24px;
+}
+
+.global-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .global-settings-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.global-settings-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.dark .global-settings-card {
+  background: #090d16;
+  border-color: #1e293b;
+}
+
+.card-header-bar {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  background: rgba(241, 245, 249, 0.5);
+}
+
+.dark .card-header-bar {
+  border-bottom-color: #1e293b;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.dark .form-label {
+  color: #f8fafc;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--background, #ffffff);
+  color: var(--foreground, #0f172a);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.dark .form-input {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.form-help-text {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+  margin-top: 2px;
+}
+
+.upload-box-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .upload-box-wrapper {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.upload-dropzone {
+  flex: 1;
+  border: 2px dashed var(--border, #cbd5e1);
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(248, 250, 252, 0.8);
+  transition: all 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.dark .upload-dropzone {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: #334155;
+}
+
+.logo-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+}
+
+.dark .logo-preview-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.logo-img-preview {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
+  border: 1px solid #e2e8f0;
+}
+
+.favicon-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+}
+
+.dark .favicon-preview-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.favicon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mock Browser Window Preview */
+.mock-browser-window {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--background, #ffffff);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.dark .mock-browser-window {
+  background: #020617;
+  border-color: #1e293b;
+}
+
+.mock-browser-topbar {
+  background: var(--muted, #f1f5f9);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.dark .mock-browser-topbar {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+}
+
+.mock-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #ef4444;
+}
+.dot-yellow {
+  background: #f59e0b;
+}
+.dot-green {
+  background: #10b981;
+}
+
+.mock-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card, #ffffff);
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #cbd5e1);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.15s ease-in-out;
+}
+
+.mock-tab.active {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #cbd5e1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .mock-tab {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .mock-tab.active {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.mock-tab.inactive {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted-foreground, #64748b);
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.mock-tab.inactive:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--foreground, #0f172a);
+  opacity: 1;
+}
+
+.dark .mock-tab.inactive:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.mock-browser-content {
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--card, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .mock-browser-content {
+  background: #020617;
+}
+
+/* Connected Frontends */
+.frontend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(248, 250, 252, 0.7);
+  border: 1px solid var(--border, #e2e8f0);
+}
+
+.dark .frontend-item {
+  background: rgba(15, 23, 42, 0.4);
+  border-color: #1e293b;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online {
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.badge-active {
+  font-size: 11px;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 2px 8px;
+  border-radius: 12px;
+}

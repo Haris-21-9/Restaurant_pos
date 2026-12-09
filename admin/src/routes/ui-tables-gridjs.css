@@ -1,0 +1,4 @@
+/* Grid Js: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-tables-gridjs-page {
+  min-width: 0;
+}

@@ -1,0 +1,197 @@
+/* Manager Dashboard Dropdown */
+.adminManagerDropdown {
+  margin: 0.25rem 0.5rem 0.5rem 1.25rem;
+  padding: 0.35rem 0.4rem;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  animation: dropdownSlideFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root:not(.dark) .adminManagerDropdown {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.managerDropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 0.15rem;
+}
+
+:root:not(.dark) .managerDropdownHeader {
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.managerOnlineCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #10b981;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.managerDropdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.managerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: transparent;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.775rem;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+:root:not(.dark) .managerRow {
+  color: #1e293b;
+}
+
+.managerRow:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateX(2px);
+}
+
+:root:not(.dark) .managerRow:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+}
+
+.managerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.managerStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.managerStatusDot.activeShift {
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: managerPulse 1.8s infinite;
+}
+
+.managerStatusDot.offline {
+  background-color: #64748b;
+}
+
+@keyframes managerPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+.managerInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.managerName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.775rem;
+}
+
+.managerShiftRole {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+:root:not(.dark) .managerShiftRole {
+  color: #64748b;
+}
+
+.managerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.managerRoleBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+:root:not(.dark) .managerRoleBadge {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.managerArrowIcon {
+  color: #64748b;
+  transition: transform 0.15s ease;
+}
+
+.managerRow:hover .managerArrowIcon {
+  color: #6366f1;
+  transform: translateX(1px);
+}
+
+.managerDropdownEmpty {
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  font-size: 0.725rem;
+  color: #94a3b8;
+}
+
+.managerDropdownLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  font-size: 0.725rem;
+  color: #94a3b8;
+}
+

@@ -1,0 +1,185 @@
+.card {
+  background-color: var(--bg-card, #0b1120);
+  background: var(--card-gradient, var(--bg-card, #0b1120));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--card-shadow, 0 4px 16px rgba(0, 0, 0, 0.3));
+  min-width: 0;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card[role="button"] {
+  cursor: pointer;
+}
+
+.card[role="button"]:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 8px 26px rgba(2, 132, 199, 0.22);
+}
+
+/* Accent Glow Variations */
+.accentSky {
+  background: radial-gradient(circle at 100% 0%, rgba(2, 132, 199, 0.12) 0%, var(--bg-card, #0b1120) 70%);
+}
+
+.accentEmerald {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.12) 0%, var(--bg-card, #0b1120) 70%);
+}
+
+.accentAmber {
+  background: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.12) 0%, var(--bg-card, #0b1120) 70%);
+}
+
+.accentIndigo {
+  background: radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.12) 0%, var(--bg-card, #0b1120) 70%);
+}
+
+/* Top Row */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titleInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary, #94a3b8);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iconBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg-badge, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #cbd5e1);
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Metric Row */
+.metricRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.valueGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.subValue {
+  font-size: 0.72rem;
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sparkline */
+.sparklineBox {
+  display: flex;
+  align-items: center;
+  padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.sparklineSvg {
+  overflow: visible;
+}
+
+/* Footer Row */
+.footerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+  overflow: hidden;
+}
+
+.trendPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trendArrow {
+  width: 12px;
+  height: 12px;
+}
+
+.trendPositive {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.trendNegative {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.trendLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

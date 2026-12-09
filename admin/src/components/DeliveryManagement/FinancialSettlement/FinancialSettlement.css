@@ -1,0 +1,347 @@
+.financial-settlement-module {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.financial-settlement-module .audit-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.financial-settlement-module .kpi-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease-in-out;
+}
+
+.financial-settlement-module .kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.financial-settlement-module .kpi-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.financial-settlement-module .cod-icon {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.financial-settlement-module .runs-icon {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--primary, #6366f1);
+}
+
+.financial-settlement-module .payout-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.financial-settlement-module .settled-icon {
+  background: rgba(6, 182, 212, 0.12);
+  color: #06b6d4;
+}
+
+.financial-settlement-module .kpi-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.financial-settlement-module .kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground, #64748b);
+}
+
+.financial-settlement-module .kpi-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.financial-settlement-module .cod-val {
+  color: #059669;
+}
+
+.financial-settlement-module .fee-val {
+  color: #d97706;
+}
+
+.financial-settlement-module .settled-val {
+  color: #0284c7;
+}
+
+.financial-settlement-module .kpi-sub {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.financial-settlement-module .rider-ledger-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.financial-settlement-module .ledger-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.financial-settlement-module .header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.financial-settlement-module .title-icon {
+  color: #10b981;
+}
+
+.financial-settlement-module h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.financial-settlement-module .subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.financial-settlement-module .header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.financial-settlement-module .search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--muted, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  min-width: 240px;
+  height: 38px;
+}
+
+.financial-settlement-module .search-wrap .search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground, #94a3b8);
+  pointer-events: none;
+  width: 15px;
+  height: 15px;
+}
+
+.financial-settlement-module .search-wrap input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--foreground, #0f172a);
+  width: 100%;
+  height: 100%;
+  padding-left: 34px;
+  padding-right: 28px;
+}
+
+.financial-settlement-module .clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: var(--muted-foreground, #94a3b8);
+  cursor: pointer;
+}
+
+.financial-settlement-module .sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.financial-settlement-module .sync-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.financial-settlement-module .spinning {
+  animation: spin 1s linear infinite;
+}
+
+.financial-settlement-module .table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+}
+
+.financial-settlement-module .ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.financial-settlement-module .ledger-table th {
+  background: var(--secondary, #f8fafc);
+  color: var(--muted-foreground, #64748b);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.financial-settlement-module .ledger-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border, #f1f5f9);
+  color: var(--foreground, #0f172a);
+}
+
+.financial-settlement-module .ledger-table tbody tr:hover {
+  background: var(--secondary, #f8fafc);
+}
+
+.financial-settlement-module .driver-name-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.financial-settlement-module .driver-meta {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.financial-settlement-module .status-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.financial-settlement-module .status-pill.idle {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.financial-settlement-module .status-pill.busy {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.financial-settlement-module .status-pill.offline {
+  background: rgba(100, 116, 139, 0.12);
+  color: #475569;
+}
+
+.financial-settlement-module .deliveries-badge {
+  background: var(--muted, #f1f5f9);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.financial-settlement-module .num-font {
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.financial-settlement-module .cod-held-cell strong {
+  color: #059669;
+}
+
+.financial-settlement-module .commission-cell {
+  color: #d97706;
+}
+
+.financial-settlement-module .balance-positive {
+  color: #059669;
+}
+
+.financial-settlement-module .balance-zero {
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.financial-settlement-module .text-center {
+  text-align: center;
+}
+
+.financial-settlement-module .text-right {
+  text-align: right;
+}
+
+.financial-settlement-module .action-col {
+  width: 170px;
+}
+
+.financial-settlement-module .settle-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.financial-settlement-module .settle-action-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.financial-settlement-module .empty-ledger-row {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.financial-settlement-module .empty-icon {
+  margin: 0 auto 6px auto;
+  display: block;
+}
+

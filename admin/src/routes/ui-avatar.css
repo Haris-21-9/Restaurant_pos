@@ -1,0 +1,4 @@
+/* Avatar: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-avatar-page {
+  min-width: 0;
+}

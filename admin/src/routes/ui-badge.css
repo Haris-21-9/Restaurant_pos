@@ -1,0 +1,4 @@
+/* Badge: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-badge-page {
+  min-width: 0;
+}

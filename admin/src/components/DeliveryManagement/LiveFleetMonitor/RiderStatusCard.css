@@ -1,0 +1,289 @@
+.rider-status-card {
+  background: var(--card, #ffffff);
+  color: var(--card-foreground, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.rider-status-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary, #6366f1);
+}
+
+.rider-status-card.status-idle {
+  border-left: 4px solid #10b981;
+}
+
+.rider-status-card.status-busy {
+  border-left: 4px solid #f59e0b;
+}
+
+.rider-status-card.status-offline {
+  border-left: 4px solid #64748b;
+  opacity: 0.85;
+}
+
+.rider-status-card .card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rider-status-card .rider-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rider-status-card .rider-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.rider-status-card .status-indicator-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--card, #ffffff);
+}
+
+.rider-status-card .status-indicator-dot.status-idle {
+  background-color: #10b981;
+}
+
+.rider-status-card .status-indicator-dot.status-busy {
+  background-color: #f59e0b;
+}
+
+.rider-status-card .status-indicator-dot.status-offline {
+  background-color: #64748b;
+}
+
+.rider-status-card .rider-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.rider-status-card .rider-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.rider-status-card .rider-phone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+  margin-top: 2px;
+}
+
+.rider-status-card .rider-phone a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rider-status-card .rider-phone a:hover {
+  color: var(--primary, #6366f1);
+  text-decoration: underline;
+}
+
+.rider-status-card .duty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.rider-status-card .duty-badge.status-idle {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.rider-status-card .duty-badge.status-busy {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.rider-status-card .duty-badge.status-offline {
+  background-color: rgba(100, 116, 139, 0.12);
+  color: #475569;
+}
+
+.rider-status-card .card-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rider-status-card .meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--muted, #f1f5f9);
+  color: var(--muted-foreground, #475569);
+}
+
+.rider-status-card .card-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--secondary, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.rider-status-card .metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rider-status-card .metric-box.clickable {
+  cursor: pointer;
+}
+
+.rider-status-card .metric-box.clickable:hover .metric-label span {
+  color: var(--primary, #6366f1);
+  text-decoration: underline;
+}
+
+.rider-status-card .metric-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted-foreground, #64748b);
+  font-weight: 500;
+}
+
+.rider-status-card .metric-val {
+  font-size: 14px;
+  color: var(--foreground, #0f172a);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.rider-status-card .metric-val .max-tag {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.rider-status-card .cod-amount strong {
+  color: #059669;
+}
+
+.rider-status-card .active-ticket-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.rider-status-card .tickets-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground, #64748b);
+}
+
+.rider-status-card .ticket-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary, #6366f1);
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.rider-status-card .ticket-pill:hover {
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+}
+
+.rider-status-card .card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--border, #e2e8f0);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+.rider-status-card .last-sync {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.rider-status-card .card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.rider-status-card .action-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+}
+
+.rider-status-card .action-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.rider-status-card .settle-btn {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+  font-weight: 600;
+}
+
+.rider-status-card .settle-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+}
+

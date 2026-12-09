@@ -1,0 +1,404 @@
+.fleet-config-module {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fleet-config-module .config-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.fleet-config-module .card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fleet-config-module .header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fleet-config-module .title-icon {
+  color: var(--primary, #6366f1);
+}
+
+.fleet-config-module h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.fleet-config-module .subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.fleet-config-module .sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .sync-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.fleet-config-module .register-driver-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .register-driver-btn:hover {
+  opacity: 0.92;
+}
+
+.fleet-config-module .settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.fleet-config-module .setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fleet-config-module .setting-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.fleet-config-module .input-prefix-box {
+  display: flex;
+  align-items: center;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.fleet-config-module .prefix {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground, #64748b);
+  margin-right: 6px;
+}
+
+.fleet-config-module .input-prefix-box input,
+.fleet-config-module .setting-field input,
+.fleet-config-module .setting-field select {
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+}
+
+.fleet-config-module .setting-field > input,
+.fleet-config-module .setting-field > select {
+  padding: 8px 12px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--card, #ffffff);
+}
+
+.fleet-config-module .field-hint {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.fleet-config-module .toggle-field {
+  justify-content: space-between;
+}
+
+.fleet-config-module .toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.fleet-config-module .toggle-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.fleet-config-module .slider {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  background-color: #cbd5e1;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fleet-config-module .slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.fleet-config-module .toggle-switch input:checked + .slider {
+  background-color: var(--primary, #6366f1);
+}
+
+.fleet-config-module .toggle-switch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+.fleet-config-module .toggle-label-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground, #0f172a);
+}
+
+.fleet-config-module .form-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, #e2e8f0);
+}
+
+.fleet-config-module .save-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #10b981;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fleet-config-module .save-settings-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .save-settings-btn:hover {
+  opacity: 0.92;
+}
+
+.fleet-config-module .save-settings-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fleet-config-module .table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+}
+
+.fleet-config-module .roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.fleet-config-module .roster-table th {
+  background: var(--secondary, #f8fafc);
+  color: var(--muted-foreground, #64748b);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.fleet-config-module .roster-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border, #f1f5f9);
+  color: var(--foreground, #0f172a);
+}
+
+.fleet-config-module .roster-table tbody tr:hover {
+  background: var(--secondary, #f8fafc);
+}
+
+.fleet-config-module .suspended-row {
+  opacity: 0.65;
+  background: #fbfbfb;
+}
+
+.fleet-config-module .driver-identity-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fleet-config-module .sub-info {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.fleet-config-module .vehicle-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fleet-config-module .vehicle-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fleet-config-module .plate-sub {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+  font-family: monospace;
+}
+
+.fleet-config-module .payout-col strong {
+  color: #059669;
+}
+
+.fleet-config-module .per-run {
+  font-size: 11px;
+  color: var(--muted-foreground, #94a3b8);
+  margin-left: 3px;
+}
+
+.fleet-config-module .capacity-col {
+  font-weight: 600;
+}
+
+.fleet-config-module .approval-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .approval-toggle-btn.approved {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.fleet-config-module .approval-toggle-btn.approved:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.fleet-config-module .approval-toggle-btn.suspended {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.fleet-config-module .approval-toggle-btn.suspended:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.fleet-config-module .edit-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground, #0f172a);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .edit-profile-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.fleet-config-module .actions-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fleet-config-module .delete-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fleet-config-module .delete-profile-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.fleet-config-module .text-right {
+  text-align: right;
+}
+

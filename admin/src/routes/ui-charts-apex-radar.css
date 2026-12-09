@@ -1,0 +1,4 @@
+/* Radar: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-radar-page {
+  min-width: 0;
+}

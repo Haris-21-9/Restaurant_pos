@@ -1,0 +1,121 @@
+.toastContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999998;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  width: calc(100vw - 48px);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background-color: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+  border-left: 5px solid #ef4444;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.2);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:global([data-theme='dark']) .toast,
+:global(.dark) .toast {
+  background-color: #0b1120;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+}
+
+.toastContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.toastHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toastTitle {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--text-primary, #0f172a);
+}
+
+.toastBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.toastMessage {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary, #475569);
+  margin: 0;
+}
+
+.toastActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.toastActionBtn {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+  border: none;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.toastActionBtn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.toastDismissBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.12s ease;
+}
+
+.toastDismissBtn:hover {
+  background: var(--bg-badge, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #0f172a);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+

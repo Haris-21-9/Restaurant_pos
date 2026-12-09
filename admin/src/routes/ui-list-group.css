@@ -1,0 +1,4 @@
+/* List Group: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-list-group-page {
+  min-width: 0;
+}

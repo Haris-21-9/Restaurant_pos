@@ -1,0 +1,4 @@
+/* Tabs: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-tabs-page {
+  min-width: 0;
+}

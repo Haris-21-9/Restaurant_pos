@@ -1,0 +1,4 @@
+/* Choice Select: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-forms-choices-page {
+  min-width: 0;
+}

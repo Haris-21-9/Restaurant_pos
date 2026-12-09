@@ -1,0 +1,208 @@
+/* POS Terminal Cashier Dropdown */
+.adminPosDropdown {
+  margin: 0.25rem 0.5rem 0.5rem 1.25rem;
+  padding: 0.35rem 0.4rem;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  animation: dropdownSlideFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root:not(.dark) .adminPosDropdown {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes dropdownSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.posDropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 0.15rem;
+}
+
+:root:not(.dark) .posDropdownHeader {
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.posOnlineCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #10b981;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.posDropdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.posCashierRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: transparent;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.775rem;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+:root:not(.dark) .posCashierRow {
+  color: #1e293b;
+}
+
+.posCashierRow:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.35);
+  transform: translateX(2px);
+}
+
+:root:not(.dark) .posCashierRow:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.posCashierLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.posStatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.posStatusDot.online {
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: posPulse 1.8s infinite;
+}
+
+.posStatusDot.offline {
+  background-color: #64748b;
+}
+
+@keyframes posPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+.posCashierInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.posCashierName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.775rem;
+}
+
+.posCashierStation {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+:root:not(.dark) .posCashierStation {
+  color: #64748b;
+}
+
+.posCashierRight {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.posSalesBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+:root:not(.dark) .posSalesBadge {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.posArrowIcon {
+  color: #64748b;
+  transition: transform 0.15s ease;
+}
+
+.posCashierRow:hover .posArrowIcon {
+  color: #3b82f6;
+  transform: translateX(1px);
+}
+
+.posDropdownEmpty {
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  font-size: 0.725rem;
+  color: #94a3b8;
+}
+
+.posDropdownLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  font-size: 0.725rem;
+  color: #94a3b8;
+}
+

@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/* Permanently hide Next.js development overlay "N" badge */
+nextjs-portal,
+[data-nextjs-dev-tools],
+[data-nextjs-toast],
+div[data-nextjs-portal],
+#next-logo,
+#__next-build-watcher,
+[data-nextjs-dev-indicator],
+div[class*="nextjs-portal"],
+button[data-nextjs-dev-tools-button] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --primary-orange: #FF5500;
+  --primary-orange-hover: #e64d00;
+  --text-dark: #111827;
+  --text-muted: #6b7280;
+  --text-placeholder: #9ca3af;
+  --border-light: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f5f7;
+  color: #111827;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* Page Container: Perfectly fitted to full viewport with no scrollbar */
+.pos-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #e5e7eb;
+  background-image: url('/restaurant-dish.jpg');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  padding: clamp(0.75rem, 2vh, 1.5rem) clamp(1.25rem, 4vw, 3rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .pos-page {
+    padding-left: clamp(2.5rem, 7vw, 6.5rem);
+    padding-right: 2.5rem;
+  }
+}
+
+/* On very short viewports, allow smooth scrolling if necessary */
+@media (max-height: 560px) {
+  html, body {
+    overflow-y: auto;
+  }
+  .pos-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Ambient subtle light wash on the left to maximize contrast */
+.pos-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 35%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The Crisp White Login Card */
+.pos-card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 410px;
+}
+
+@media (max-width: 1023px) {
+  .pos-card-wrapper {
+    margin: 0 auto;
+  }
+}
+
+.pos-card {
+  width: 100%;
+  min-height: 530px;
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 
+    0 24px 60px -12px rgba(0, 0, 0, 0.18),
+    0 4px 16px -2px rgba(0, 0, 0, 0.06),
+    0 0 1px 1px rgba(0, 0, 0, 0.04);
+  padding: 2.5rem 2.25rem 2rem 2.25rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  .pos-card {
+    min-height: 480px;
+    padding: 2rem 1.5rem 1.75rem 1.5rem;
+    border-radius: 22px;
+  }
+}
+
+/* Brand Logo */
+.pos-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.pos-logo-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 85, 0, 0.25);
+  box-shadow: 0 6px 18px -4px rgba(255, 85, 0, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.pos-logo-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+  background: #ffffff;
+}
+
+/* Typography */
+.pos-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.35rem;
+}
+
+.pos-subtitle {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.45;
+  max-width: 310px;
+  margin: 0 auto 1.5rem auto;
+}
+
+/* Form Styles */
+.pos-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.pos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pos-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  text-align: left;
+  user-select: none;
+}
+
+.pos-label-hint {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.pos-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pos-input-icon {
+  position: absolute;
+  left: 1.05rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.pos-input-field {
+  width: 100%;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding-left: 2.85rem;
+  padding-right: 2.85rem;
+  font-size: 13.5px;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pos-input-field::placeholder {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.pos-input-field:hover {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.pos-input-field:focus {
+  background-color: #ffffff;
+  border-color: #FF5500;
+  box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.14);
+}
+
+.pos-input-wrapper:focus-within .pos-input-icon {
+  color: #FF5500;
+}
+
+/* Password Toggle Eye Button */
+.pos-input-toggle {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 9999px;
+  transition: all 0.15s ease;
+}
+
+.pos-input-toggle:hover {
+  color: #334155;
+  background-color: #f1f5f9;
+}
+
+/* Options Row (Remember Me & Forgot Password) */
+.pos-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 0 0.2rem;
+  margin-top: 0.1rem;
+}
+
+.pos-remember-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+  color: #475569;
+  font-weight: 500;
+}
+
+.pos-remember-checkbox {
+  width: 15px;
+  height: 15px;
+  accent-color: #FF5500;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pos-forgot-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF5500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.pos-forgot-link:hover {
+  color: #c2410c;
+  text-decoration: underline;
+}
+
+/* Submit Button: Professional Login to POS */
+.pos-submit-button {
+  width: 100%;
+  height: 48px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF5500 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -3px rgba(255, 85, 0, 0.42);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0.4rem;
+  user-select: none;
+}
+
+.pos-submit-button:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  box-shadow: 0 10px 24px -2px rgba(255, 85, 0, 0.52);
+  transform: translateY(-1.5px);
+}
+
+.pos-submit-button:active {
+  transform: translateY(0px) scale(0.99);
+  box-shadow: 0 4px 12px 0 rgba(255, 85, 0, 0.35);
+}
+
+.pos-submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Footer: End user agreement */
+.pos-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.pos-footer-link {
+  font-size: 12px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.pos-footer-link:hover {
+  color: #475569;
+}
+
+/* Error message styling */
+.pos-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  background-color: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  font-size: 11.5px;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+/* Completely suppress any Next.js floating dev icon/badges */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-route-announcer],
+[data-nextjs-dialog-overlay],
+#__next-build-watcher,
+div[style*="z-index: 9999"][style*="bottom: 20px"],
+div[data-next-badge] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

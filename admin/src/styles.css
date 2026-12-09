@@ -1,0 +1,294 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Vibrant Multi-Color Primary Gradient System */
+  --primary: #6366f1;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f5f3ff;
+  --accent-foreground: #6366f1;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #6366f1;
+
+  /* Multi-Color Gradient Palette for Stat Cards & Visualizations */
+  --grad-violet: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --grad-emerald: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --grad-amber: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --grad-rose: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --grad-cyan: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+  --chart-1: #6366f1;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ec4899;
+  --chart-5: #06b6d4;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #6366f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f3ff;
+  --sidebar-accent-foreground: #6366f1;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #6366f1;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --header: #ffffff;
+  --header-foreground: #0f172a;
+  --slate: #475569;
+  --heat-1: #f8fafc;
+  --heat-2: #e0e7ff;
+  --heat-3: #c7d2fe;
+  --heat-4: #818cf8;
+  --heat-5: #6366f1;
+  --food-surface: #f1f5f9;
+  --font-sans: "Nunito Sans", system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+
+  --primary: #818cf8;
+  --primary-gradient: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+  --primary-foreground: #0f172a;
+
+  --secondary: #1f2937;
+  --secondary-foreground: #f8fafc;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --accent: #1f2937;
+  --accent-foreground: #818cf8;
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #818cf8;
+
+  --grad-violet: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  --grad-emerald: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
+  --grad-amber: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  --grad-rose: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+  --grad-cyan: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+
+  --chart-1: #818cf8;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #38bdf8;
+
+  --sidebar: #111827;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #818cf8;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #1f2937;
+  --sidebar-accent-foreground: #818cf8;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #818cf8;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --header: #111827;
+  --header-foreground: #f8fafc;
+  --slate: #94a3b8;
+  --heat-1: #1f2937;
+  --heat-2: #1e1b4b;
+  --heat-3: #312e81;
+  --heat-4: #4338ca;
+  --heat-5: #6366f1;
+  --food-surface: #1f2937;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@theme inline {
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-slate: var(--slate);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Nunito Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 13.5px;
+  letter-spacing: -0.15px;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+select,
+textarea {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  padding: 9px 14px;
+  outline: none;
+  min-width: 0;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--primary);
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 25%, transparent);
+}
+
+/* Unified Enterprise SaaS Data Table Header Styling */
+.table-dark-header thead,
+thead.bg-slate-900 {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+thead.bg-slate-900 th,
+.table-dark-header thead th {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #1e293b;
+}
+
+thead.bg-slate-900 th:first-child,
+.table-dark-header thead th:first-child {
+  border-top-left-radius: 0.5rem;
+}
+
+thead.bg-slate-900 th:last-child,
+.table-dark-header thead th:last-child {
+  border-top-right-radius: 0.5rem;
+}
+
+/* Suppress Next.js & Dev Overlay Badges ("N" logo & error overlays) */
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+.nextjs-toast-errors,
+next-route-announcer,
+#nextjs__container,
+[data-nextjs-dev-overlay],
+div[data-nextjs-dev-overlay-container] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+

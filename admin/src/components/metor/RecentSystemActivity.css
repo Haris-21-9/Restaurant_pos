@@ -1,0 +1,368 @@
+/* ==========================================================================
+   RECENT SYSTEM ACTIVITY FEED STYLES
+   Pixel-perfect match to screenshot with strict isolation
+   ========================================================================== */
+
+.rsa-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+:root[class~="dark"] .rsa-container {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Header */
+.rsa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rsa-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rsa-pulse-icon {
+  color: #10b981;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.rsa-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin: 0;
+}
+
+:root[class~="dark"] .rsa-title {
+  color: #f8fafc;
+}
+
+.rsa-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rsa-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: rsaPulse 1.8s infinite;
+}
+
+@keyframes rsaPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.rsa-divider {
+  height: 1px;
+  background: var(--border-color, #f1f5f9);
+  margin: 2px 0;
+}
+
+:root[class~="dark"] .rsa-divider {
+  background: #334155;
+}
+
+.rsa-subtitle {
+  font-size: 11.5px;
+  color: #64748b;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+:root[class~="dark"] .rsa-subtitle {
+  color: #94a3b8;
+}
+
+/* Filter Pills */
+.rsa-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.rsa-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.rsa-filter-pill {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+:root[class~="dark"] .rsa-filter-pill {
+  background: #0f172a;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+.rsa-filter-pill:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+:root[class~="dark"] .rsa-filter-pill:hover {
+  border-color: #64748b;
+  color: #f8fafc;
+}
+
+.rsa-filter-pill.active {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+
+:root[class~="dark"] .rsa-filter-pill.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+/* Activity List */
+.rsa-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.rsa-activity-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+:root[class~="dark"] .rsa-activity-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.rsa-activity-card:hover {
+  transform: translateY(-1px);
+  border-color: #3b82f6;
+  background: #ffffff;
+}
+
+:root[class~="dark"] .rsa-activity-card:hover {
+  border-color: #60a5fa;
+  background: #1e293b;
+}
+
+.rsa-card-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rsa-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rsa-card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rsa-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+/* Role-specific badge styles */
+.rsa-badge-pos {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0284c7;
+  border-color: rgba(14, 165, 233, 0.35);
+}
+:root[class~="dark"] .rsa-badge-pos {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.rsa-badge-kitchen {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+:root[class~="dark"] .rsa-badge-kitchen {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.rsa-badge-admin {
+  background: rgba(139, 92, 246, 0.15);
+  color: #7c3aed;
+  border-color: rgba(139, 92, 246, 0.35);
+}
+:root[class~="dark"] .rsa-badge-admin {
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.rsa-badge-delivery {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+:root[class~="dark"] .rsa-badge-delivery {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.rsa-badge-inventory {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4f46e5;
+  border-color: rgba(99, 102, 241, 0.35);
+}
+:root[class~="dark"] .rsa-badge-inventory {
+  background: rgba(129, 140, 248, 0.15);
+  color: #818cf8;
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.rsa-card-page {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[class~="dark"] .rsa-card-page {
+  color: #f8fafc;
+}
+
+.rsa-card-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rsa-card-time {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+:root[class~="dark"] .rsa-card-time {
+  color: #94a3b8;
+}
+
+.rsa-card-arrow {
+  color: #94a3b8;
+  width: 12px;
+  height: 12px;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.rsa-activity-card:hover .rsa-card-arrow {
+  color: #3b82f6;
+  transform: translate(1px, -1px);
+}
+
+.rsa-card-action {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #475569;
+  margin: 0;
+}
+
+:root[class~="dark"] .rsa-card-action {
+  color: #cbd5e1;
+}
+
+.rsa-card-actor {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+:root[class~="dark"] .rsa-card-actor {
+  color: #64748b;
+}
+
+.rsa-empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+:root[class~="dark"] .rsa-empty {
+  border-color: #334155;
+}
+

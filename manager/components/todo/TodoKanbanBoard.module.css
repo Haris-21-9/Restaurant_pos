@@ -1,0 +1,14 @@
+.kanbanGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .kanbanGrid {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,4 @@
+/* Polar Area: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-polar-area-page {
+  min-width: 0;
+}

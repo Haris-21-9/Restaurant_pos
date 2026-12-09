@@ -1,0 +1,4 @@
+/* Card: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-card-page {
+  min-width: 0;
+}

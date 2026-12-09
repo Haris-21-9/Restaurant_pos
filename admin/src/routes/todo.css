@@ -1,0 +1,9 @@
+/* Todo Tasks Kanban: enterprise clean styling with solid bg-slate-50 background and crisp readable cards */
+.todo-page {
+  min-width: 0;
+  background-color: #f8fafc;
+}
+
+.dark .todo-page {
+  background-color: #090d16;
+}

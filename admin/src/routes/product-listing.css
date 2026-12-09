@@ -1,0 +1,4 @@
+/* Product Listing: shared Metor page styling is defined in colocated AdminPages.css. */
+.product-listing-page {
+  min-width: 0;
+}

@@ -1,0 +1,4 @@
+/* Sweet Alert: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-extended-sweetalert-page {
+  min-width: 0;
+}

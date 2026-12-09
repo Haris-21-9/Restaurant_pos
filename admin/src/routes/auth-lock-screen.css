@@ -1,0 +1,4 @@
+/* Lock Screen: shared Metor page styling is defined in colocated AdminPages.css. */
+.auth-lock-screen-page {
+  min-width: 0;
+}

@@ -1,0 +1,4 @@
+/* Treemap: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-treemap-page {
+  min-width: 0;
+}

@@ -1,0 +1,275 @@
+.settle-cash-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.settle-cash-dialog {
+  background: var(--card, #ffffff);
+  color: var(--card-foreground, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settle-cash-dialog .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.settle-cash-dialog .header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settle-cash-dialog .header-icon {
+  color: #10b981;
+}
+
+.settle-cash-dialog h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.settle-cash-dialog .subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.settle-cash-dialog .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground, #94a3b8);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.settle-cash-dialog .close-btn:hover {
+  background: var(--muted, #f1f5f9);
+  color: var(--foreground, #0f172a);
+}
+
+.settle-cash-dialog .modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settle-cash-dialog .settlement-type-tabs {
+  display: flex;
+  background: var(--muted, #f1f5f9);
+  padding: 4px;
+  border-radius: 8px;
+  gap: 4px;
+}
+
+.settle-cash-dialog .type-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground, #64748b);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.settle-cash-dialog .type-tab.active {
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.settle-cash-dialog .audit-calculation-card {
+  background: var(--secondary, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settle-cash-dialog .calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.settle-cash-dialog .calc-row .label {
+  font-size: 13px;
+  color: var(--foreground, #0f172a);
+  font-weight: 500;
+}
+
+.settle-cash-dialog .input-group {
+  display: flex;
+  align-items: center;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 6px;
+  padding: 4px 8px;
+  width: 140px;
+}
+
+.settle-cash-dialog .currency-prefix {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground, #64748b);
+  margin-right: 4px;
+}
+
+.settle-cash-dialog .input-group input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+  width: 100%;
+  text-align: right;
+}
+
+.settle-cash-dialog .calc-divider {
+  height: 1px;
+  background: var(--border, #e2e8f0);
+}
+
+.settle-cash-dialog .net-row {
+  align-items: flex-start;
+}
+
+.settle-cash-dialog .net-label-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.settle-cash-dialog .net-label-col strong {
+  font-size: 14px;
+  color: var(--foreground, #0f172a);
+}
+
+.settle-cash-dialog .hint-text {
+  font-size: 11px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.settle-cash-dialog .net-amount {
+  font-size: 18px;
+  color: #059669;
+  font-weight: 700;
+}
+
+.settle-cash-dialog .notes-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settle-cash-dialog .notes-field-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.settle-cash-dialog .notes-field-group textarea {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+}
+
+.settle-cash-dialog .notes-field-group textarea:focus {
+  border-color: var(--primary, #6366f1);
+}
+
+.settle-cash-dialog .security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--foreground, #0f172a);
+}
+
+.settle-cash-dialog .notice-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.settle-cash-dialog .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border, #e2e8f0);
+  background: var(--secondary, #f8fafc);
+}
+
+.settle-cash-dialog .cancel-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settle-cash-dialog .confirm-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.settle-cash-dialog .confirm-btn:hover {
+  background: #059669;
+}
+
+.settle-cash-dialog .confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

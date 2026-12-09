@@ -1,0 +1,4 @@
+/* Checkbox & Radio: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-forms-checkbox-radio-page {
+  min-width: 0;
+}

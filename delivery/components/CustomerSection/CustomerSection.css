@@ -1,0 +1,154 @@
+.customer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card-bg, #ffffff);
+  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.customer-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.customer-ticket-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="dark"] .customer-ticket-pill {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.customer-payment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.775rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Light Mode Badges (High Contrast) */
+.customer-payment-badge.cod {
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #b45309;
+}
+
+.customer-payment-badge.prepaid {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
+}
+
+/* Dark Mode Badges */
+[data-theme="dark"] .customer-payment-badge.cod {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .customer-payment-badge.prepaid {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.customer-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.customer-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.customer-grand-total {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  white-space: nowrap;
+}
+
+.customer-address-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary, #334155);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.customer-address-icon {
+  flex-shrink: 0;
+  color: var(--accent-cyan, #0284c7);
+  margin-top: 2px;
+}
+
+.customer-address-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.customer-instructions-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fefce8;
+  border-left: 3px solid #d97706;
+  padding: 8px 12px;
+  border-radius: 4px 6px 6px 4px;
+  font-size: 0.8125rem;
+  color: #92400e;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .customer-instructions-box {
+  background: rgba(30, 41, 59, 0.6);
+  border-left-color: #f59e0b;
+  color: #fde68a;
+}
+
+.customer-instructions-icon {
+  flex-shrink: 0;
+  color: #d97706;
+  margin-top: 2px;
+}
+
+[data-theme="dark"] .customer-instructions-icon {
+  color: #f59e0b;
+}
+
+/* Tablet & Desktop Adjustments */
+@media (min-width: 768px) {
+  .customer-section {
+    padding: 18px;
+    gap: 14px;
+  }
+  .customer-name {
+    font-size: 1.25rem;
+  }
+}

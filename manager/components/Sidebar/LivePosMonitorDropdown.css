@@ -1,0 +1,217 @@
+.posDropdownContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.posDropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.posDropdownHeader:hover {
+  background: var(--bg-card-hover, rgba(0, 0, 0, 0.04));
+}
+
+.posDropdownHeaderOpen {
+  background: var(--bg-card-hover, rgba(0, 0, 0, 0.04));
+}
+
+.posHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.posHeaderIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.posHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminalBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background-color 0.12s ease;
+}
+
+.terminalBadge:hover {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.chevronIcon {
+  color: var(--text-muted);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.posDropdownHeader:hover .chevronIcon {
+  color: var(--text-primary);
+}
+
+.chevronExpanded {
+  transform: rotate(180deg);
+}
+
+.cashierList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.35rem 0 0.35rem 1.15rem;
+  margin-left: 0.6rem;
+  border-left: 2px solid var(--border-color, rgba(0, 0, 0, 0.08));
+  animation: slideDown 0.18s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cashierRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.cashierRow:hover {
+  background: var(--bg-card-hover, rgba(0, 0, 0, 0.05));
+  border-color: var(--border-subtle, rgba(0, 0, 0, 0.06));
+}
+
+.cashierRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusDotOnline {
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulseDot 2s infinite;
+}
+
+.statusDotOffline {
+  background-color: #64748b;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.cashierInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cashierTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.cashierStation {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cashierRowRight {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.registerBalance {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.08);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-feature-settings: "tnum";
+}
+
+.externalLinkIcon {
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.cashierRow:hover .externalLinkIcon {
+  opacity: 1;
+}
+
+.emptyCashiers {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0.5rem;
+  font-style: italic;
+}
+

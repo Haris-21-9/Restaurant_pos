@@ -1,0 +1,587 @@
+/* ==================== KDS TERMINAL STYLES ==================== */
+.kds-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: calc(100vh - 140px);
+  padding-bottom: 30px;
+}
+
+/* Banner */
+.kds-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(135deg, #ea580c 0%, #dc2626 50%, #b91c1c 100%);
+  color: #ffffff;
+  padding: 22px 26px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .kds-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kds-banner::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.kds-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kds-banner-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kds-banner-title-row h1 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.kds-banner-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 620px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.kds-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Controls Toolbar */
+.kds-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 1024px) {
+  .kds-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kds-stations-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.kds-station-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.kds-station-pill:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.kds-station-pill.active {
+  background: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+}
+
+.kds-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kds-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  min-width: 200px;
+}
+
+.kds-search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--foreground);
+  width: 100%;
+}
+
+/* Status Stats Ribbon */
+.kds-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.kds-stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.kds-stat-card.pending {
+  border-left: 4px solid #ef4444;
+}
+
+.kds-stat-card.preparing {
+  border-left: 4px solid #f59e0b;
+}
+
+.kds-stat-card.ready {
+  border-left: 4px solid #10b981;
+}
+
+.kds-stat-card.served {
+  border-left: 4px solid #64748b;
+}
+
+.kds-stat-info strong {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.kds-stat-info span {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--foreground);
+  line-height: 1.1;
+  font-family: ui-monospace, monospace;
+}
+
+/* Kanban Columns Grid */
+.kds-kanban-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .kds-kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .kds-kanban-board {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.kds-column {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.kds-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+:root.dark .kds-column-header {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.kds-column-header.pending {
+  background: rgba(239, 68, 68, 0.08);
+  border-bottom-color: rgba(239, 68, 68, 0.25);
+}
+
+.kds-column-header.preparing {
+  background: rgba(245, 158, 11, 0.08);
+  border-bottom-color: rgba(245, 158, 11, 0.25);
+}
+
+.kds-column-header.ready {
+  background: rgba(16, 185, 129, 0.08);
+  border-bottom-color: rgba(16, 185, 129, 0.25);
+}
+
+.kds-column-header.served {
+  background: rgba(100, 116, 139, 0.08);
+  border-bottom-color: rgba(100, 116, 139, 0.25);
+}
+
+.kds-column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.kds-column-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: ui-monospace, monospace;
+}
+
+.kds-column-badge.pending {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+:root.dark .kds-column-badge.pending {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.kds-column-badge.preparing {
+  background: #fef3c7;
+  color: #b45309;
+}
+:root.dark .kds-column-badge.preparing {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.kds-column-badge.ready {
+  background: #d1fae5;
+  color: #047857;
+}
+:root.dark .kds-column-badge.ready {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.kds-column-badge.served {
+  background: #f1f5f9;
+  color: #475569;
+}
+:root.dark .kds-column-badge.served {
+  background: rgba(100, 116, 139, 0.2);
+  color: #94a3b8;
+}
+
+.kds-column-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 720px;
+  overflow-y: auto;
+}
+
+/* Ticket Card */
+.kds-ticket-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.kds-ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.kds-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid var(--border);
+}
+
+:root.dark .kds-ticket-top {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kds-ticket-id {
+  font-family: ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--foreground);
+}
+
+.kds-timer-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-family: ui-monospace, monospace;
+}
+
+.kds-timer-badge.green {
+  background: #dcfce7;
+  color: #15803d;
+}
+:root.dark .kds-timer-badge.green {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.kds-timer-badge.yellow {
+  background: #fef9c3;
+  color: #a16207;
+}
+:root.dark .kds-timer-badge.yellow {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.kds-timer-badge.red {
+  background: #fee2e2;
+  color: #b91c1c;
+  animation: pulseTicket 1.5s infinite;
+}
+:root.dark .kds-timer-badge.red {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+@keyframes pulseTicket {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.kds-ticket-meta {
+  padding: 8px 12px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px dashed var(--border);
+}
+
+.kds-table-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+:root.dark .kds-table-pill {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.kds-customer-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+/* Items List */
+.kds-items-list {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kds-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.kds-item-qty {
+  font-family: ui-monospace, monospace;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #ea580c;
+  color: #ffffff;
+  shrink: 0;
+}
+
+.kds-item-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.kds-item-name {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.kds-item-station {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.kds-item-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 3px;
+  display: inline-block;
+}
+:root.dark .kds-item-note {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.kds-ticket-notes {
+  margin: 0 12px 10px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+:root.dark .kds-ticket-notes {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Card Bottom Actions */
+.kds-ticket-footer {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kds-btn-action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.kds-btn-action.start-cooking {
+  background: #ea580c;
+  color: #ffffff;
+}
+.kds-btn-action.start-cooking:hover {
+  background: #c2410c;
+}
+
+.kds-btn-action.mark-ready {
+  background: #10b981;
+  color: #ffffff;
+}
+.kds-btn-action.mark-ready:hover {
+  background: #059669;
+}
+
+.kds-btn-action.complete-order {
+  background: #3b82f6;
+  color: #ffffff;
+}
+.kds-btn-action.complete-order:hover {
+  background: #2563eb;
+}
+
+.kds-empty-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 280px;
+  padding: 30px 20px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.kds-empty-column svg {
+  margin-bottom: 10px;
+  opacity: 0.4;
+}

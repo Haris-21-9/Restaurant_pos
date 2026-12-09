@@ -1,0 +1,312 @@
+.reassign-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reassign-modal-dialog {
+  background: var(--card, #ffffff);
+  color: var(--card-foreground, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.reassign-modal-dialog .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+}
+
+.reassign-modal-dialog .header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reassign-modal-dialog .modal-title-icon {
+  color: var(--primary, #6366f1);
+}
+
+.reassign-modal-dialog h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground, #0f172a);
+}
+
+.reassign-modal-dialog .subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.reassign-modal-dialog .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground, #94a3b8);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.reassign-modal-dialog .close-btn:hover {
+  background: var(--muted, #f1f5f9);
+  color: var(--foreground, #0f172a);
+}
+
+.reassign-modal-dialog .modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.reassign-modal-dialog .ticket-summary-box {
+  background: var(--secondary, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.reassign-modal-dialog .summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reassign-modal-dialog .summary-row .label {
+  color: var(--muted-foreground, #64748b);
+}
+
+.reassign-modal-dialog .summary-row .val {
+  color: var(--foreground, #0f172a);
+  text-align: right;
+}
+
+.reassign-modal-dialog .summary-row .val.bold {
+  font-weight: 600;
+}
+
+.reassign-modal-dialog .current-rider-badge {
+  background: var(--muted, #e2e8f0);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.reassign-modal-dialog .selection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reassign-modal-dialog .section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.reassign-modal-dialog .riders-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.reassign-modal-dialog .rider-option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.reassign-modal-dialog .rider-option-row:hover {
+  background: var(--secondary, #f8fafc);
+}
+
+.reassign-modal-dialog .rider-option-row.selected {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--primary, #6366f1);
+}
+
+.reassign-modal-dialog .rider-option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.reassign-modal-dialog .name-and-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--foreground, #0f172a);
+}
+
+.reassign-modal-dialog .mini-duty-tag {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reassign-modal-dialog .mini-duty-tag.idle {
+  color: #10b981;
+}
+
+.reassign-modal-dialog .mini-duty-tag.busy {
+  color: #f59e0b;
+}
+
+.reassign-modal-dialog .mini-duty-tag.offline {
+  color: #64748b;
+}
+
+.reassign-modal-dialog .rider-option-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted-foreground, #64748b);
+}
+
+.reassign-modal-dialog .reason-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reassign-modal-dialog .reason-field-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground, #0f172a);
+}
+
+.reassign-modal-dialog .reason-field-group select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  outline: none;
+}
+
+.reassign-modal-dialog .reason-field-group select:focus {
+  border-color: var(--primary, #6366f1);
+}
+
+.reassign-modal-dialog .no-riders-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.reassign-modal-dialog .modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border, #e2e8f0);
+  background: var(--secondary, #f8fafc);
+  gap: 10px;
+}
+
+.reassign-modal-dialog .recall-pool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  transition: all 0.15s ease;
+}
+
+.reassign-modal-dialog .recall-pool-btn:hover {
+  background: #fef2f2;
+}
+
+.reassign-modal-dialog .right-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.reassign-modal-dialog .cancel-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--foreground, #0f172a);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reassign-modal-dialog .cancel-btn:hover {
+  background: var(--muted, #f1f5f9);
+}
+
+.reassign-modal-dialog .confirm-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reassign-modal-dialog .confirm-btn:hover {
+  opacity: 0.92;
+}
+
+.reassign-modal-dialog .confirm-btn:disabled,
+.reassign-modal-dialog .recall-pool-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

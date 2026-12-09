@@ -1,0 +1,140 @@
+/* TodoKanbanBoard.css - Dedicated Kanban Board Styles */
+.todo-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .todo-kanban-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kanban-column {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 480px;
+}
+
+:root.dark .kanban-column {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.kanban-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.kanban-column.pending .kanban-column-header {
+  border-bottom-color: #f59e0b;
+}
+
+.kanban-column.in_progress .kanban-column-header {
+  border-bottom-color: #3b82f6;
+}
+
+.kanban-column.completed .kanban-column-header {
+  border-bottom-color: #10b981;
+}
+
+.column-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-title-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+:root.dark .column-title-text {
+  color: #f8fafc;
+}
+
+.column-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+:root.dark .column-count-badge {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.kanban-column.pending .column-count-badge {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+:root.dark .kanban-column.pending .column-count-badge {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.kanban-column.in_progress .column-count-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+:root.dark .kanban-column.in_progress .column-count-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.kanban-column.completed .column-count-badge {
+  background: #d1fae5;
+  color: #047857;
+}
+
+:root.dark .kanban-column.completed .column-count-badge {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.kanban-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.column-empty-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 16px;
+  color: #94a3b8;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+:root.dark .column-empty-placeholder {
+  border-color: #334155;
+  color: #64748b;
+}
+

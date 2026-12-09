@@ -1,0 +1,4 @@
+/* Tooltips: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-tooltips-page {
+  min-width: 0;
+}

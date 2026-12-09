@@ -1,0 +1,4 @@
+/* Boxplot: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-charts-apex-boxplot-page {
+  min-width: 0;
+}

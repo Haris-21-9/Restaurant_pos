@@ -1,0 +1,4 @@
+/* Sign Up: shared Metor page styling is defined in colocated AdminPages.css. */
+.auth-signup-page {
+  min-width: 0;
+}

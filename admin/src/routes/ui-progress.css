@@ -1,0 +1,4 @@
+/* Progress: shared Metor page styling is defined in colocated AdminPages.css. */
+.ui-progress-page {
+  min-width: 0;
+}

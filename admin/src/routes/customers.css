@@ -1,0 +1,4 @@
+/* Customers: shared Metor page styling is defined in colocated AdminPages.css. */
+.customers-page {
+  min-width: 0;
+}
