@@ -2,7 +2,17 @@ import { supabase, isSupabaseConfigured, subscribeToEmployees } from './supabase
 import { ManagerProfile } from './types';
 import { CURRENT_MANAGER } from './mockData';
 
-const BACKEND_API_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL || 'http://127.0.0.1:8000/api';
+const envMgrApi = process.env.NEXT_PUBLIC_BACKEND_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
+const isVercelMgr =
+  typeof window !== 'undefined'
+    ? window.location.hostname.endsWith('.vercel.app')
+    : Boolean(process.env.VERCEL);
+const BACKEND_API_URL =
+  envMgrApi && (!isVercelMgr || !envMgrApi.includes('127.0.0.1'))
+    ? envMgrApi
+    : isVercelMgr
+      ? 'https://restaurant-backend-iota.vercel.app/api'
+      : 'http://127.0.0.1:8000/api';
 
 /**
  * Format raw database/backend employee record into standard ManagerProfile

@@ -2,10 +2,17 @@
 
 import React, { useEffect } from "react";
 
+const envApiBase = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.VITE_API_BASE_URL;
+const isVercelHost =
+  typeof window !== "undefined"
+    ? window.location.hostname.endsWith(".vercel.app")
+    : Boolean(process.env.VERCEL);
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.VITE_API_BASE_URL ||
-  "http://127.0.0.1:8000/api";
+  envApiBase && (!isVercelHost || !envApiBase.includes("127.0.0.1"))
+    ? envApiBase
+    : isVercelHost
+      ? "https://restaurant-backend-iota.vercel.app/api"
+      : "http://127.0.0.1:8000/api";
 
 export function KitchenBrandingProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {

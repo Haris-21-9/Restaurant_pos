@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
+import { resolveTerminalUrl } from '@/lib/terminalUrls';
 
 // Mock staff database for immediate offline/local resilience
 const MOCK_STAFF_USERS = [
@@ -71,7 +72,7 @@ const MOCK_STAFF_USERS = [
   },
 ];
 
-const STANDARD_PINS = ['1234', '123456', 'password123', 'password', 'admin', 'admin123', 'rider123', 'delivery123', 'manager123', 'kds123', 'kitchen123'];
+const STANDARD_PINS = ['1234', '123456', 'password123', 'password', 'admin', 'admin123', 'rider123', 'delivery123', 'manager123', 'kds123', 'kitchen123', 'daniyal123', 'cashier123', 'haris123', 'asad123'];
 
 function checkPassword(plain: string, storedHashOrPlain?: string): boolean {
   if (!plain) return false;
@@ -163,7 +164,11 @@ export async function POST(req: NextRequest) {
       };
 
       const token = generateJwt(adminPayload);
-      const redirectUrl = process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:8080';
+      const redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_ADMIN_URL,
+        'admin',
+        'http://localhost:8080'
+      );
 
       const response = NextResponse.json({
         success: true,
@@ -197,11 +202,16 @@ export async function POST(req: NextRequest) {
     // -------------------------------------------------------------------------
     // 2. Attempt Backend API (Laravel 11 Multani POS Backend) if online
     // -------------------------------------------------------------------------
+    const backendBase = resolveTerminalUrl(
+      process.env.NEXT_PUBLIC_BACKEND_URL,
+      'backend',
+      'http://127.0.0.1:8000'
+    );
     const backendUrl =
-      process.env.BACKEND_LOGIN_API ||
-      (process.env.NEXT_PUBLIC_BACKEND_URL
-        ? `${process.env.NEXT_PUBLIC_BACKEND_URL.replace(/\/+$/, '')}/api/login`
-        : 'http://127.0.0.1:8000/api/login');
+      process.env.BACKEND_LOGIN_API &&
+      (!process.env.VERCEL || !process.env.BACKEND_LOGIN_API.includes('127.0.0.1'))
+        ? process.env.BACKEND_LOGIN_API
+        : `${backendBase}/api/login`;
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 1800);
@@ -386,7 +396,11 @@ export async function POST(req: NextRequest) {
     const lowerDept = empDept.toLowerCase();
 
     let resolvedRole: 'admin' | 'manager' | 'kitchen' | 'delivery' | 'cashier' = 'cashier';
-    let redirectUrl = process.env.NEXT_PUBLIC_POS_URL || 'http://localhost:3000';
+    let redirectUrl = resolveTerminalUrl(
+      process.env.NEXT_PUBLIC_POS_URL,
+      'pos',
+      'http://localhost:3000'
+    );
     let canAccessKitchen = false;
     let canAccessDelivery = false;
     let allowedTerminals: string[] = ['pos'];
@@ -406,7 +420,11 @@ export async function POST(req: NextRequest) {
       lowerUser.includes('@delivery')
     ) {
       resolvedRole = 'delivery';
-      redirectUrl = process.env.NEXT_PUBLIC_DELIVERY_URL || 'http://localhost:3002';
+      redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_DELIVERY_URL,
+        'delivery',
+        'http://localhost:3002'
+      );
       canAccessDelivery = true;
       allowedTerminals = ['delivery'];
     }
@@ -426,7 +444,11 @@ export async function POST(req: NextRequest) {
       lowerUser.includes('@kitchen')
     ) {
       resolvedRole = 'kitchen';
-      redirectUrl = process.env.NEXT_PUBLIC_KDS_URL || 'http://localhost:3001';
+      redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_KDS_URL,
+        'kitchen',
+        'http://localhost:3001'
+      );
       canAccessKitchen = true;
       allowedTerminals = ['kitchen'];
     }
@@ -437,14 +459,22 @@ export async function POST(req: NextRequest) {
       lowerUser.includes('manager')
     ) {
       resolvedRole = 'manager';
-      redirectUrl = process.env.NEXT_PUBLIC_MANAGER_URL || 'http://localhost:3010';
+      redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_MANAGER_URL,
+        'manager',
+        'http://localhost:3010'
+      );
       canAccessKitchen = true;
       allowedTerminals = ['kitchen', 'manager', 'pos'];
     }
     // Rule 4: System Admin
     else if (lowerRole.includes('admin') || lowerUser.includes('admin')) {
       resolvedRole = 'admin';
-      redirectUrl = process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:8080';
+      redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_ADMIN_URL,
+        'admin',
+        'http://localhost:8080'
+      );
       canAccessKitchen = true;
       canAccessDelivery = true;
       allowedTerminals = ['admin', 'manager', 'kitchen', 'delivery', 'pos'];
@@ -452,7 +482,11 @@ export async function POST(req: NextRequest) {
     // Rule 5: Cashier & ALL Other Future Staff (Waiters, Servers, Floor Captains, Baristas, etc.)
     else {
       resolvedRole = 'cashier';
-      redirectUrl = process.env.NEXT_PUBLIC_POS_URL || 'http://localhost:3000';
+      redirectUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_POS_URL,
+        'pos',
+        'http://localhost:3000'
+      );
       allowedTerminals = ['pos'];
     }
 

@@ -92,10 +92,16 @@ export default function KitchenSidebar({
   useEffect(() => {
     const fetchApiSettings = async () => {
       try {
-        const apiBase =
+        const envApiBase =
           process.env.NEXT_PUBLIC_API_BASE_URL ||
-          process.env.VITE_API_BASE_URL ||
-          'http://127.0.0.1:8000/api';
+          process.env.VITE_API_BASE_URL;
+        const isVercel = window.location.hostname.endsWith('.vercel.app');
+        const apiBase =
+          envApiBase && (!isVercel || !envApiBase.includes('127.0.0.1'))
+            ? envApiBase
+            : isVercel
+              ? 'https://restaurant-backend-iota.vercel.app/api'
+              : 'http://127.0.0.1:8000/api';
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2500);
         const res = await fetch(`${apiBase}/settings`, {

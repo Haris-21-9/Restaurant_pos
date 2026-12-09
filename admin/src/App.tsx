@@ -31,9 +31,15 @@ export const App: React.FC<AppProps> = ({ children }) => {
       const token = queryToken || cookieToken || localToken;
 
       if (!token) {
+        const envLogin = (import.meta as any).env?.VITE_LOGIN_URL;
+        const isVercel = window.location.hostname.endsWith(".vercel.app");
         const loginUrl =
-          (import.meta as any).env?.VITE_LOGIN_URL || "http://localhost:3005";
-        window.location.href = loginUrl;
+          envLogin && (!isVercel || !envLogin.includes("localhost"))
+            ? envLogin
+            : isVercel
+              ? "https://restaurant-login.vercel.app"
+              : "http://localhost:3005";
+        window.location.href = `${loginUrl}?redirect=${encodeURIComponent(window.location.origin)}`;
         return;
       }
 

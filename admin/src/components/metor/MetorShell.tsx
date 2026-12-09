@@ -91,18 +91,35 @@ function getInitials(name?: string): string {
   return (fChar + lChar).toUpperCase();
 }
 
-const POS_URL = (import.meta as any).env?.VITE_POS_URL || "http://localhost:3000";
-const KITCHEN_URL =
-  (import.meta as any).env?.VITE_KITCHEN_URL ||
-  (import.meta as any).env?.VITE_KDS_URL ||
-  "http://localhost:3001";
-const MANAGER_URL =
-  (import.meta as any).env?.VITE_MANAGER_TERMINAL_URL ||
-  (import.meta as any).env?.VITE_MANAGER_URL ||
-  "http://localhost:3010";
-const LOGIN_URL =
-  (import.meta as any).env?.VITE_LOGIN_URL ||
-  "http://localhost:3005";
+const isVercelEnv =
+  typeof window !== "undefined"
+    ? window.location.hostname.endsWith(".vercel.app")
+    : Boolean(typeof process !== "undefined" && process.env?.["VERCEL"]);
+
+function resolveAdminTerminalUrl(envVal: string | undefined, vercelDefault: string, localDefault: string): string {
+  if (isVercelEnv) {
+    if (envVal && !envVal.includes("localhost") && !envVal.includes("127.0.0.1")) return envVal;
+    return vercelDefault;
+  }
+  return envVal || localDefault;
+}
+
+const POS_URL = resolveAdminTerminalUrl((import.meta as any).env?.VITE_POS_URL, "https://restaurant-pos.vercel.app", "http://localhost:3000");
+const KITCHEN_URL = resolveAdminTerminalUrl(
+  (import.meta as any).env?.VITE_KITCHEN_URL || (import.meta as any).env?.VITE_KDS_URL,
+  "https://restaurant-kitchen-seven.vercel.app",
+  "http://localhost:3001",
+);
+const MANAGER_URL = resolveAdminTerminalUrl(
+  (import.meta as any).env?.VITE_MANAGER_TERMINAL_URL || (import.meta as any).env?.VITE_MANAGER_URL,
+  "https://restaurant-manager-azure-beta.vercel.app",
+  "http://localhost:3010",
+);
+const LOGIN_URL = resolveAdminTerminalUrl(
+  (import.meta as any).env?.VITE_LOGIN_URL,
+  "https://restaurant-login.vercel.app",
+  "http://localhost:3005",
+);
 
 const navigation: NavItem[] = [
   // OVERVIEW SECTION

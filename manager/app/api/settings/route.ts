@@ -16,7 +16,13 @@ export async function GET() {
     });
   }
 
-  const backendBase = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+  const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const backendBase =
+    envBackend && (!process.env.VERCEL || !envBackend.includes('127.0.0.1'))
+      ? envBackend
+      : process.env.VERCEL
+        ? 'https://restaurant-backend-iota.vercel.app'
+        : 'http://127.0.0.1:8000';
   const targetUrl = `${backendBase.replace(/\/$/, '')}/api/settings`;
 
   try {

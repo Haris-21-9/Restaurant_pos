@@ -411,7 +411,14 @@ export default function DeliveryTerminalPage() {
         .find((row) => row.startsWith('auth_token='))
         ?.split('=')[1];
 
-    const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
 
     // 1. If not authenticated, redirect directly to Login Portal
     if (!activeToken) {
@@ -546,7 +553,14 @@ export default function DeliveryTerminalPage() {
       localStorage.removeItem('user_role');
       document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Lax';
       document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
-      const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+          const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
       window.location.href = loginUrl;
     }
   }, [supabase]);
@@ -1017,7 +1031,14 @@ export default function DeliveryTerminalPage() {
 
   // If a non-rider account attempts to access this terminal:
   if (isUnauthorized) {
-    const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
     return (
       <div className="delivery-terminal-page" data-theme={theme} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '24px' }}>
         <div style={{

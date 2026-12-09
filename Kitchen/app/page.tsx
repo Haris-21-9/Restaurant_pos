@@ -49,10 +49,17 @@ import KitchenProfileWidget from '@/components/KitchenProfileWidget';
 import { useKitchenWorkspace } from '@/hooks/useKitchenWorkspace';
 import AdminKitchenBanner from '@/components/AdminAccessBanner/AdminKitchenBanner';
 
+const envKdsApi = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.VITE_API_BASE_URL;
+const isVercelKds =
+  typeof window !== 'undefined'
+    ? window.location.hostname.endsWith('.vercel.app')
+    : Boolean(process.env.VERCEL);
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.VITE_API_BASE_URL ||
-  'http://127.0.0.1:8000/api';
+  envKdsApi && (!isVercelKds || !envKdsApi.includes('127.0.0.1'))
+    ? envKdsApi
+    : isVercelKds
+      ? 'https://restaurant-backend-iota.vercel.app/api'
+      : 'http://127.0.0.1:8000/api';
 
 export interface OrderItem {
   id: number;
@@ -441,7 +448,14 @@ export default function KitchenDisplaySystemPage() {
         Boolean(params.get('kitchen_user_id'));
 
       if (!activeToken && !isAdminView) {
-        const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+        const isVercel = window.location.hostname.endsWith('.vercel.app');
+        const loginUrl =
+          envLogin && (!isVercel || !envLogin.includes('localhost'))
+            ? envLogin
+            : isVercel
+              ? 'https://restaurant-login.vercel.app'
+              : 'http://localhost:3005';
         window.location.href = `${loginUrl}?redirect=${encodeURIComponent(window.location.origin)}`;
       }
     }
@@ -454,10 +468,16 @@ export default function KitchenDisplaySystemPage() {
         typeof window !== 'undefined'
           ? localStorage.getItem('token') || localStorage.getItem('auth_token')
           : null;
-      const backendBase =
+      const envKdsApi =
         process.env.NEXT_PUBLIC_API_BASE_URL ||
-        process.env.VITE_API_BASE_URL ||
-        'http://127.0.0.1:8000/api';
+        process.env.VITE_API_BASE_URL;
+      const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+      const backendBase =
+        envKdsApi && (!isVercel || !envKdsApi.includes('127.0.0.1'))
+          ? envKdsApi
+          : isVercel
+            ? 'https://restaurant-backend-iota.vercel.app/api'
+            : 'http://127.0.0.1:8000/api';
 
       // Send non-blocking clock-out signal in background
       if (token && typeof window !== 'undefined') {
@@ -488,7 +508,14 @@ export default function KitchenDisplaySystemPage() {
         document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Lax';
         document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
 
-        const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+        const isVercel = window.location.hostname.endsWith('.vercel.app');
+        const loginUrl =
+          envLogin && (!isVercel || !envLogin.includes('localhost'))
+            ? envLogin
+            : isVercel
+              ? 'https://restaurant-login.vercel.app'
+              : 'http://localhost:3005';
         window.location.href = loginUrl;
       }
     }

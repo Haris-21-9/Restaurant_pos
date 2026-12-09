@@ -34,7 +34,9 @@ import {
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   process.env.VITE_API_BASE_URL ||
-  'http://127.0.0.1:8000/api';
+  (process.env.VERCEL
+    ? 'https://restaurant-backend-iota.vercel.app/api'
+    : 'http://127.0.0.1:8000/api');
 
 interface StaffProfile {
   id: string;
@@ -99,7 +101,14 @@ export default function LoginPage() {
 
   // Automatically redirect to the central Login Portal on port 3005
   useEffect(() => {
-    window.location.href = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || 'http://localhost:3005';
+    const envLogin = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = window.location.hostname.endsWith('.vercel.app');
+    window.location.href =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
   }, []);
 
   // Hydrate brand identity and bind to browser favicon & tab title

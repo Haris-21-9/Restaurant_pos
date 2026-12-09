@@ -4,7 +4,10 @@ import os from 'os';
 import path from 'path';
 
 const BACKEND_BASE = (
-  process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000'
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  (process.env.VERCEL
+    ? 'https://restaurant-backend-iota.vercel.app'
+    : 'http://127.0.0.1:8000')
 ).replace(/\/+$/, '');
 
 // Real branding defaults extracted from active database

@@ -81,7 +81,11 @@ export default function RootLayout({
                     }
                     const token = localStorage.getItem('auth_token') || localStorage.getItem('token');
                     if (!token) {
-                      window.location.href = 'http://localhost:3005';
+                      var envLogin = ${JSON.stringify(process.env.NEXT_PUBLIC_LOGIN_URL || process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || '')};
+                      var targetLogin = envLogin && (!window.location.hostname.endsWith('.vercel.app') || !envLogin.includes('localhost'))
+                        ? envLogin
+                        : (window.location.hostname.endsWith('.vercel.app') ? 'https://restaurant-login.vercel.app' : 'http://localhost:3005');
+                      window.location.href = targetLogin + '?redirect=' + encodeURIComponent(window.location.origin);
                     }
                   }
                 } catch (_) {}

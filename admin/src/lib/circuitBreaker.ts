@@ -1,5 +1,16 @@
 // Centralized backend availability and circuit-breaker coordinator
-export const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || "http://127.0.0.1:8000/api";
+const isVercelHost =
+  typeof window !== "undefined"
+    ? window.location.hostname.endsWith(".vercel.app")
+    : Boolean((typeof process !== "undefined" && process.env?.["VERCEL"]) || false);
+
+const envApiBase = (import.meta as any).env?.VITE_API_BASE_URL;
+export const API_BASE =
+  envApiBase && (!isVercelHost || (!envApiBase.includes("127.0.0.1") && !envApiBase.includes("localhost")))
+    ? envApiBase
+    : isVercelHost
+      ? "https://restaurant-backend-iota.vercel.app/api"
+      : "http://127.0.0.1:8000/api";
 
 const OFFLINE_COOLDOWN_KEY = "multani_backend_offline_until";
 const COOLDOWN_DURATION_MS = 60000; // 60 seconds

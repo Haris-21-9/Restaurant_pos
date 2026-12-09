@@ -18,10 +18,14 @@ interface DecodedTokenPayload {
   [key: string]: any;
 }
 
-const LOGIN_GATEWAY_URL =
-  process.env.NEXT_PUBLIC_LOGIN_URL ||
-  process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL ||
-  'http://localhost:3005';
+function getLoginGatewayUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_LOGIN_URL || process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+    if (envUrl && !envUrl.includes('localhost')) return envUrl;
+    return 'https://restaurant-login.vercel.app';
+  }
+  return envUrl || 'http://localhost:3005';
+}
 
 /**
  * Safely decodes a standard base64url-encoded JWT token without external dependencies.
@@ -78,7 +82,8 @@ export function AuthGuard({ children }: AuthGuardProps) {
     // 3. If token does NOT exist, immediately redirect to Login Gateway
     if (!token) {
       setAuthStatus('unauthorized');
-      window.location.href = LOGIN_GATEWAY_URL;
+      const loginUrl = getLoginGatewayUrl();
+      window.location.href = `${loginUrl}?redirect=${encodeURIComponent(window.location.origin)}`;
       return;
     }
 
@@ -89,7 +94,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       localStorage.removeItem('auth_token');
       localStorage.removeItem('token');
       setAuthStatus('unauthorized');
-      window.location.href = LOGIN_GATEWAY_URL;
+      window.location.href = getLoginGatewayUrl();
       return;
     }
 
@@ -101,7 +106,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
         localStorage.removeItem('auth_token');
         localStorage.removeItem('token');
         setAuthStatus('unauthorized');
-        window.location.href = LOGIN_GATEWAY_URL;
+        window.location.href = getLoginGatewayUrl();
         return;
       }
     }
@@ -237,7 +242,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
               onClick={() => {
                 localStorage.removeItem('auth_token');
                 localStorage.removeItem('token');
-                window.location.href = LOGIN_GATEWAY_URL;
+                window.location.href = getLoginGatewayUrl();
               }}
               className="flex-1 rounded-xl bg-rose-600 px-4 py-3 text-xs font-bold text-white hover:bg-rose-500 transition shadow-lg shadow-rose-600/20"
             >
@@ -246,7 +251,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
             <button
               type="button"
               onClick={() => {
-                window.location.href = LOGIN_GATEWAY_URL;
+                window.location.href = getLoginGatewayUrl();
               }}
               className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-xs font-bold text-slate-300 hover:bg-slate-700 transition"
             >

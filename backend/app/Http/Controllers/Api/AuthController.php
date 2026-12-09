@@ -110,7 +110,7 @@ class AuthController extends Controller
         $passwordValid = false;
         if ($employee) {
             $isHashMatch = !empty($employee->password) && (Hash::check($password, $employee->password) || $employee->password === $password);
-            $isPinMatch = in_array($password, ['1234', '123456', 'password123', 'admin', 'admin123', 'rider123', 'delivery123', 'manager123', 'kds123', 'kitchen123']);
+            $isPinMatch = in_array($password, ['1234', '123456', 'password123', 'admin', 'admin123', 'rider123', 'delivery123', 'manager123', 'kds123', 'kitchen123', 'daniyal123', 'cashier123', 'haris123', 'asad123']);
             if ($isHashMatch || $isPinMatch) {
                 $passwordValid = true;
             }

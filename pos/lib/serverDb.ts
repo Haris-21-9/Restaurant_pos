@@ -25,7 +25,9 @@ const LARAVEL_API = (
   (process.env.NEXT_PUBLIC_BACKEND_URL
     ? `${process.env.NEXT_PUBLIC_BACKEND_URL.replace(/\/+$/, '')}/api`
     : '') ||
-  'http://127.0.0.1:8000/api'
+  (process.env.VERCEL
+    ? 'https://restaurant-backend-iota.vercel.app/api'
+    : 'http://127.0.0.1:8000/api')
 ).replace(/\/+$/, '');
 
 export async function checkLaravelOnline(): Promise<boolean> {

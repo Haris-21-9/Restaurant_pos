@@ -80,7 +80,14 @@ export default function RiderProfilePage() {
         .find((row) => row.startsWith('auth_token='))
         ?.split('=')[1];
 
-    const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
 
     if (!activeToken) {
       window.location.href = `${loginUrl}?redirect=${encodeURIComponent(window.location.origin + '/profile')}`;
@@ -296,7 +303,14 @@ export default function RiderProfilePage() {
     localStorage.removeItem('user_role');
     document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Lax';
     document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
-    const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+        const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
     window.location.href = loginUrl;
   }, [supabase]);
 

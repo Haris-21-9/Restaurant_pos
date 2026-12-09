@@ -10,7 +10,17 @@ export function resolveBrandAssetUrl(url?: string | null): string {
   }
   const clean = url.startsWith('/') ? url : `/${url}`;
   if (clean.startsWith('/storage/')) {
-    const backendBase = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000';
+    const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const isVercel =
+      typeof window !== 'undefined'
+        ? window.location.hostname.endsWith('.vercel.app')
+        : Boolean(process.env.VERCEL);
+    const backendBase =
+      envBackend && (!isVercel || !envBackend.includes('127.0.0.1'))
+        ? envBackend
+        : isVercel
+          ? 'https://restaurant-backend-iota.vercel.app'
+          : 'http://127.0.0.1:8000';
     return `${backendBase.replace(/\/$/, '')}${clean}`;
   }
   return clean;

@@ -2,13 +2,22 @@ import { supabase, isSupabaseConfigured } from './supabaseClient';
 import { OrderTicketType, StaffMember, ManagerProfile } from './types';
 import { CURRENT_MANAGER } from './mockData';
 
-const BACKEND_API_URL = (
+const envApi =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   process.env.NEXT_PUBLIC_BACKEND_API_URL ||
   (process.env.NEXT_PUBLIC_BACKEND_URL
     ? `${process.env.NEXT_PUBLIC_BACKEND_URL.replace(/\/+$/, '')}/api`
-    : '') ||
-  'http://127.0.0.1:8000/api'
+    : '');
+const isVercelHost =
+  typeof window !== 'undefined'
+    ? window.location.hostname.endsWith('.vercel.app')
+    : Boolean(process.env.VERCEL);
+const BACKEND_API_URL = (
+  envApi && (!isVercelHost || !envApi.includes('127.0.0.1'))
+    ? envApi
+    : isVercelHost
+      ? 'https://restaurant-backend-iota.vercel.app/api'
+      : 'http://127.0.0.1:8000/api'
 ).replace(/\/+$/, '');
 
 /**

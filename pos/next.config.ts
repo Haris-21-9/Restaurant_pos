@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
 import path from "path";
 
-const backendOrigin = (
+const envBackend =
   process.env.NEXT_PUBLIC_BACKEND_URL ||
-  process.env.LARAVEL_API_BASE_URL?.replace(/\/api\/?$/, "") ||
-  "http://127.0.0.1:8000"
+  process.env.LARAVEL_API_BASE_URL?.replace(/\/api\/?$/, "");
+const backendOrigin = (
+  envBackend && (!process.env.VERCEL || !envBackend.includes("127.0.0.1"))
+    ? envBackend
+    : process.env.VERCEL
+      ? "https://restaurant-backend-iota.vercel.app"
+      : "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {

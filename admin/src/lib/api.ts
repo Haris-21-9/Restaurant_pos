@@ -1046,8 +1046,14 @@ export const api = {
   // --- Manager Terminal Endpoints ---
   getManagerTerminalStats: async () => {
     try {
+      const envMgrApi = (import.meta as any).env?.VITE_MANAGER_API_URL;
+      const isVercel = typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app");
       const managerApiUrl =
-        (import.meta as any).env?.VITE_MANAGER_API_URL || "http://localhost:3010/api";
+        envMgrApi && (!isVercel || !envMgrApi.includes("localhost"))
+          ? envMgrApi
+          : isVercel
+            ? "https://restaurant-manager-azure-beta.vercel.app/api"
+            : "http://localhost:3010/api";
       const res = await fetch(`${managerApiUrl}/manager/terminal/stats`, {
         headers: { Accept: "application/json" },
       });
@@ -1059,8 +1065,14 @@ export const api = {
   },
   getManagerFloorStatus: async () => {
     try {
+      const envMgrApi = (import.meta as any).env?.VITE_MANAGER_API_URL;
+      const isVercel = typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app");
       const managerApiUrl =
-        (import.meta as any).env?.VITE_MANAGER_API_URL || "http://localhost:3010/api";
+        envMgrApi && (!isVercel || !envMgrApi.includes("localhost"))
+          ? envMgrApi
+          : isVercel
+            ? "https://restaurant-manager-azure-beta.vercel.app/api"
+            : "http://localhost:3010/api";
       const res = await fetch(`${managerApiUrl}/manager/terminal/floor-status`, {
         headers: { Accept: "application/json" },
       });
@@ -1072,20 +1084,33 @@ export const api = {
   },
   getManagerAttendanceSummary: (date?: string) =>
     request<any>(`/manager/attendance-summary${date ? `?date=${date}` : ""}`),
-  getManagerTerminalUrl: () =>
-    (import.meta as any).env?.VITE_MANAGER_TERMINAL_URL ||
-    (import.meta as any).env?.VITE_MANAGER_URL ||
-    "http://localhost:3010",
+  getManagerTerminalUrl: () => {
+    const envMgr =
+      (import.meta as any).env?.VITE_MANAGER_TERMINAL_URL ||
+      (import.meta as any).env?.VITE_MANAGER_URL;
+    const isVercel = typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app");
+    if (isVercel) {
+      return envMgr && !envMgr.includes("localhost")
+        ? envMgr
+        : "https://restaurant-manager-azure-beta.vercel.app";
+    }
+    return envMgr || "http://localhost:3010";
+  },
   getManagerTerminalLaunchUrl: (options?: {
     token?: string;
     name?: string;
     role?: string;
     email?: string;
   }) => {
-    const rawUrl =
+    const envMgr =
       (import.meta as any).env?.VITE_MANAGER_TERMINAL_URL ||
-      (import.meta as any).env?.VITE_MANAGER_URL ||
-      "http://localhost:3010";
+      (import.meta as any).env?.VITE_MANAGER_URL;
+    const isVercel = typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app");
+    const rawUrl = isVercel
+      ? envMgr && !envMgr.includes("localhost")
+        ? envMgr
+        : "https://restaurant-manager-azure-beta.vercel.app"
+      : envMgr || "http://localhost:3010";
 
     try {
       const url = new URL(rawUrl);

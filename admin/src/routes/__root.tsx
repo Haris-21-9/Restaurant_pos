@@ -160,9 +160,15 @@ function RootComponent() {
       const token = queryToken || cookieToken || localToken;
 
       if (!token) {
+        const envLogin = (import.meta as any).env?.VITE_LOGIN_URL;
+        const isVercel = window.location.hostname.endsWith(".vercel.app");
         const loginGatewayUrl =
-          (import.meta as any).env?.VITE_LOGIN_URL || "http://localhost:3005";
-        window.location.href = loginGatewayUrl;
+          envLogin && (!isVercel || !envLogin.includes("localhost"))
+            ? envLogin
+            : isVercel
+              ? "https://restaurant-login.vercel.app"
+              : "http://localhost:3005";
+        window.location.href = `${loginGatewayUrl}?redirect=${encodeURIComponent(window.location.origin)}`;
         return;
       }
 
@@ -244,7 +250,14 @@ function RootComponent() {
   }, []);
 
   if (!isAuthenticated) {
-    return null;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-700 p-6">
+        <div className="rounded-xl border border-slate-200 bg-white px-6 py-5 text-center shadow-sm">
+          <p className="text-sm font-semibold">Admin Dashboard</p>
+          <p className="mt-1 text-xs text-slate-500">Verifying session &amp; connecting to Login Gateway...</p>
+        </div>
+      </div>
+    );
   }
 
   return (

@@ -895,7 +895,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const endShiftAndLogout = async () => {
     isLoggingOutRef.current = true;
-    const loginGatewayUrl = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || 'http://localhost:3005';
+    const envLogin = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    const loginGatewayUrl =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
     try {
       const uId = cashierId || (typeof window !== 'undefined' ? localStorage.getItem('pos_current_cashier_id') : '') || '1';
 
@@ -978,7 +985,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     // Clear session tokens and SWR cache before redirecting to Login Gateway
     await clearAuthSessionAndCache();
-    window.location.href = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || 'http://localhost:3005';
+    const envLogin = process.env.NEXT_PUBLIC_LOGIN_GATEWAY_URL || process.env.NEXT_PUBLIC_LOGIN_URL;
+    const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+    window.location.href =
+      envLogin && (!isVercel || !envLogin.includes('localhost'))
+        ? envLogin
+        : isVercel
+          ? 'https://restaurant-login.vercel.app'
+          : 'http://localhost:3005';
   };
 
   const [cashierAvatar, setCashierAvatar] = useState<string>('');

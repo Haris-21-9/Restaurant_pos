@@ -53,7 +53,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [newManagerNotification, setNewManagerNotification] = useState<ManagerNotification | null>(null);
 
-  const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || 'http://localhost:3005';
+  const envLogin = process.env.NEXT_PUBLIC_LOGIN_URL;
+  const isVercel = typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app');
+  const loginUrl =
+    envLogin && (!isVercel || !envLogin.includes('localhost'))
+      ? envLogin
+      : isVercel
+        ? 'https://restaurant-login.vercel.app'
+        : 'http://localhost:3005';
 
   const clearNewManagerNotification = useCallback(() => {
     setNewManagerNotification(null);

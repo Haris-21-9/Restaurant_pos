@@ -4,6 +4,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useBranding } from '@/hooks/useBranding';
 import { jwtDecode } from 'jwt-decode';
+import { resolveTerminalUrl } from '@/lib/terminalUrls';
 import {
   User,
   Lock,
@@ -257,12 +258,40 @@ export const LoginForm: React.FC = () => {
         new Promise((resolve) => setTimeout(resolve, 300)),
       ]);
       const redirectTokenParam = `auth_token=${encodeURIComponent(token)}`;
+      const redirectParam =
+        typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null;
 
-      const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:8080';
-      const posUrl = process.env.NEXT_PUBLIC_POS_URL || 'http://localhost:3000';
-      const kdsUrl = process.env.NEXT_PUBLIC_KDS_URL || 'http://localhost:3001';
-      const managerUrl = process.env.NEXT_PUBLIC_MANAGER_URL || 'http://localhost:3010';
-      const deliveryUrl = process.env.NEXT_PUBLIC_DELIVERY_URL || 'http://localhost:3002';
+      const adminUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_ADMIN_URL,
+        'admin',
+        'http://localhost:8080'
+      );
+      const posUrlFromRedirect =
+        redirectParam && redirectParam.startsWith('https://') && redirectParam.includes('pos')
+          ? redirectParam.replace(/\/+$/, '')
+          : undefined;
+      const posUrl =
+        posUrlFromRedirect ||
+        resolveTerminalUrl(
+          process.env.NEXT_PUBLIC_POS_URL,
+          'pos',
+          'http://localhost:3000'
+        );
+      const kdsUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_KDS_URL,
+        'kitchen',
+        'http://localhost:3001'
+      );
+      const managerUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_MANAGER_URL,
+        'manager',
+        'http://localhost:3010'
+      );
+      const deliveryUrl = resolveTerminalUrl(
+        process.env.NEXT_PUBLIC_DELIVERY_URL,
+        'delivery',
+        'http://localhost:3002'
+      );
 
       const isDelivery =
         rawUserRole.includes('delivery') ||
@@ -294,8 +323,6 @@ export const LoginForm: React.FC = () => {
       const mgrEmail = encodeURIComponent(String(userObj.email || decoded.email || 'kitchen@restaurant.pos'));
       const mgrCode = encodeURIComponent(String(userObj.employee_code || decoded.employee_code || 'EMP-KDS-001'));
 
-      // Check if user came from external terminal redirect
-      const redirectParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null;
       const isFromKitchen = Boolean(redirectParam && (redirectParam.includes('3001') || redirectParam.includes('kitchen')));
 
       // 1. Kitchen Supervisor & All Kitchen Staff -> Strictly connected to Kitchen Terminal (KDS on Port 3001)

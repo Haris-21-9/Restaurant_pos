@@ -8,8 +8,16 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category');
 
     // 1. Try Laravel backend first if connected
+    const backendBase = (
+      process.env.NEXT_PUBLIC_BACKEND_URL &&
+      (!process.env.VERCEL || !process.env.NEXT_PUBLIC_BACKEND_URL.includes('127.0.0.1'))
+        ? process.env.NEXT_PUBLIC_BACKEND_URL
+        : process.env.VERCEL
+          ? 'https://restaurant-backend-iota.vercel.app'
+          : 'http://127.0.0.1:8000'
+    ).replace(/\/+$/, '');
     try {
-      const backendRes = await fetch('http://127.0.0.1:8000/api/notifications', {
+      const backendRes = await fetch(`${backendBase}/api/notifications`, {
         headers: { Accept: 'application/json' },
         cache: 'no-store',
         signal: AbortSignal.timeout(1000),
@@ -189,8 +197,16 @@ export async function PATCH(request: NextRequest) {
     }
 
     // Also notify Laravel backend if connected
+    const backendBase = (
+      process.env.NEXT_PUBLIC_BACKEND_URL &&
+      (!process.env.VERCEL || !process.env.NEXT_PUBLIC_BACKEND_URL.includes('127.0.0.1'))
+        ? process.env.NEXT_PUBLIC_BACKEND_URL
+        : process.env.VERCEL
+          ? 'https://restaurant-backend-iota.vercel.app'
+          : 'http://127.0.0.1:8000'
+    ).replace(/\/+$/, '');
     try {
-      await fetch('http://127.0.0.1:8000/api/notifications/read-all', {
+      await fetch(`${backendBase}/api/notifications/read-all`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: AbortSignal.timeout(1000),
