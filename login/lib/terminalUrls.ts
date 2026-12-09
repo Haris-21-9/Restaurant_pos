@@ -5,7 +5,7 @@ const PRODUCTION_URLS = {
   delivery: 'https://restaurant-delivery-teal.vercel.app',
   kitchen: 'https://restaurant-kitchen-seven.vercel.app',
   manager: 'https://restaurant-manager-azure-beta.vercel.app',
-  pos: 'https://restaurant-pos.vercel.app',
+  pos: 'https://restaurant-pos-cashier.vercel.app',
 } as const;
 
 const PLACEHOLDER_DOMAINS = new Set([
@@ -13,6 +13,7 @@ const PLACEHOLDER_DOMAINS = new Set([
   'https://restaurant-delivery.vercel.app',
   'https://restaurant-kitchen.vercel.app',
   'https://restaurant-manager.vercel.app',
+  'https://restaurant-pos.vercel.app',
 ]);
 
 export function isVercelRuntime(): boolean {
@@ -23,7 +24,13 @@ export function isVercelRuntime(): boolean {
 }
 
 function cleanUrl(url?: string | null): string {
-  return (url || '').trim().replace(/\/+$/, '');
+  const trimmed = (url || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('localhost') || trimmed.startsWith('127.0.0.1')) {
+    return `http://${trimmed}`;
+  }
+  return `https://${trimmed}`;
 }
 
 export function resolveTerminalUrl(

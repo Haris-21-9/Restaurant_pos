@@ -97,14 +97,25 @@ const isVercelEnv =
     : Boolean(typeof process !== "undefined" && process.env?.["VERCEL"]);
 
 function resolveAdminTerminalUrl(envVal: string | undefined, vercelDefault: string, localDefault: string): string {
+  const normalized =
+    envVal && !/^https?:\/\//i.test(envVal.trim())
+      ? `https://${envVal.trim().replace(/\/+$/, "")}`
+      : (envVal || "").trim().replace(/\/+$/, "");
   if (isVercelEnv) {
-    if (envVal && !envVal.includes("localhost") && !envVal.includes("127.0.0.1")) return envVal;
+    if (
+      normalized &&
+      !normalized.includes("localhost") &&
+      !normalized.includes("127.0.0.1") &&
+      normalized !== "https://restaurant-pos.vercel.app"
+    ) {
+      return normalized;
+    }
     return vercelDefault;
   }
-  return envVal || localDefault;
+  return normalized || localDefault;
 }
 
-const POS_URL = resolveAdminTerminalUrl((import.meta as any).env?.VITE_POS_URL, "https://restaurant-pos.vercel.app", "http://localhost:3000");
+const POS_URL = resolveAdminTerminalUrl((import.meta as any).env?.VITE_POS_URL, "https://restaurant-pos-cashier.vercel.app", "http://localhost:3000");
 const KITCHEN_URL = resolveAdminTerminalUrl(
   (import.meta as any).env?.VITE_KITCHEN_URL || (import.meta as any).env?.VITE_KDS_URL,
   "https://restaurant-kitchen-seven.vercel.app",
