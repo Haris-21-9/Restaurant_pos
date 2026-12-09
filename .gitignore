@@ -32,6 +32,7 @@ backend/bootstrap/cache/*.php
 !.env.example
 
 # Runtime Caches & Logs
+scripts/test-data-manifest.json
 **/.settings_cache.json
 **/*.tsbuildinfo
 **/next-env.d.ts

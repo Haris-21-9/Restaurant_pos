@@ -30,6 +30,8 @@
     "build:manager": "npm --prefix manager run build",
     "build:pos": "npm --prefix pos run build",
     "env:sync": "node scripts/sync-env.mjs",
+    "test:seed": "node scripts/seed-test-data.mjs",
+    "test:clear": "node scripts/clear-test-data.mjs",
     "install:all": "node -e \"const {execSync}=require('child_process'); for(const d of ['admin','delivery','Kitchen','login','manager','pos']){console.log('Installing',d); execSync('npm install',{cwd:d,stdio:'inherit'});}\""
   }
 }
