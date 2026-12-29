@@ -40,6 +40,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { resolveBrandAssetUrl } from "@/lib/brandAsset";
+import { applyFavicon } from "@/lib/metor/theme";
 import { EmployeeAttendanceSection } from "./EmployeeAttendanceSection";
 import "./EmployeeManagementPage.css";
 
@@ -627,6 +629,35 @@ export function EmployeeManagementPage() {
   const [showAddPassword, setShowAddPassword] = useState(false);
   const [showEditPassword, setShowEditPassword] = useState(false);
   const [showViewPassword, setShowViewPassword] = useState(false);
+  const [brandFaviconUrl, setBrandFaviconUrl] = useState<string>(() =>
+    resolveBrandAssetUrl("/api/branding/favicon", "/favicon.ico") || "/favicon.ico",
+  );
+
+  useEffect(() => {
+    const syncBrand = () => {
+      try {
+        const savedLogo = localStorage.getItem("website-brand-logo");
+        const resolved =
+          resolveBrandAssetUrl(savedLogo || "/api/branding/favicon", "/favicon.ico") || "/favicon.ico";
+        setBrandFaviconUrl(resolved);
+      } catch {
+        // ignore
+      }
+    };
+    syncBrand();
+    window.addEventListener("website-branding-change", syncBrand);
+    return () => window.removeEventListener("website-branding-change", syncBrand);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    applyFavicon(brandFaviconUrl);
+    if (viewEmployee) {
+      document.title = `${viewEmployee.name} (${viewEmployee.employeeCode}) — Admin dashboard`;
+    } else {
+      document.title = "Employee Management — Admin dashboard";
+    }
+  }, [viewEmployee, brandFaviconUrl]);
 
   // Helpers to generate quick 4-digit POS PIN or 6-digit alphanumeric password
   const generatePin = () => {
@@ -1596,13 +1627,31 @@ export function EmployeeManagementPage() {
                       </div>
                     )}
                   </div>
-                  <div>
-                    <h3 className="modal-profile-name">{viewEmployee.name}</h3>
-                    <span className="modal-profile-role">{viewEmployee.designatedPosition}</span>
-                    <span className="modal-profile-code">{viewEmployee.employeeCode}</span>
+                  <div className="modal-header-text-stack">
+                    <div className="modal-header-name-row">
+                      <h3 className="modal-profile-name">{viewEmployee.name}</h3>
+                      <span className="modal-profile-code">{viewEmployee.employeeCode}</span>
+                    </div>
+                    <div className="modal-header-meta-row">
+                      <span className="modal-profile-role">{viewEmployee.designatedPosition}</span>
+                      <span className="modal-profile-dept">
+                        <Briefcase size={12} />
+                        <span>{viewEmployee.department || "Front Desk"}</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <div className="modal-header-right-actions">
+                  <div className="modal-brand-favicon-pill" title="Active Terminal Brand">
+                    <img
+                      src={brandFaviconUrl}
+                      alt="Brand Favicon"
+                      className="w-4 h-4 rounded-sm object-cover"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = "/favicon.ico";
+                      }}
+                    />
+                  </div>
                   {viewEmployee.status === "On Duty" ? (
                     <span className="employee-status-badge status-on-duty">
                       <span className="status-indicator-dot" />
@@ -1614,7 +1663,8 @@ export function EmployeeManagementPage() {
                       On Leave
                     </span>
                   ) : (
-                    <span className="employee-status-off-duty">
+                    <span className="modal-status-off-duty">
+                      <span className="modal-off-duty-dot" />
                       Off Duty
                     </span>
                   )}
@@ -1633,6 +1683,9 @@ export function EmployeeManagementPage() {
               <div className="modal-profile-body">
                 <div className="modal-stats-row">
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-sky">
+                      <Calendar size={14} />
+                    </span>
                     <span className="stat-box-label">Tenure</span>
                     <strong className="stat-box-val text-sky-600">
                       {viewEmployee.hasSchedule && viewEmployee.days > 0
@@ -1641,18 +1694,27 @@ export function EmployeeManagementPage() {
                     </strong>
                   </div>
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-indigo">
+                      <DollarSign size={14} />
+                    </span>
                     <span className="stat-box-label">Least Price (Assigned)</span>
                     <strong className="stat-box-val text-indigo-600">
                       {formatPKR(viewEmployee.leastPriceAssigned)}
                     </strong>
                   </div>
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-slate">
+                      <Receipt size={14} />
+                    </span>
                     <span className="stat-box-label">Total Invoices</span>
                     <strong className="stat-box-val">
                       {viewEmployee.isSalesRole ? viewEmployee.totalInvoices.toLocaleString() : "— (Management)"}
                     </strong>
                   </div>
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-amber">
+                      <Clock size={14} />
+                    </span>
                     <span className="stat-box-label">Shift Time</span>
                     <strong className="stat-box-val text-amber-500">
                       {viewEmployee.hasSchedule && (viewEmployee.shiftMinutes || 0) > 0
@@ -1661,12 +1723,18 @@ export function EmployeeManagementPage() {
                     </strong>
                   </div>
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-emerald">
+                      <ShoppingBag size={14} />
+                    </span>
                     <span className="stat-box-label">Products Sold</span>
                     <strong className="stat-box-val text-emerald-600">
                       {viewEmployee.isSalesRole ? viewEmployee.productsSold.toLocaleString() : "— (Management)"}
                     </strong>
                   </div>
                   <div className="modal-stat-box">
+                    <span className="stat-box-icon stat-icon-blue">
+                      <TrendingUp size={14} />
+                    </span>
                     <span className="stat-box-label">Sales Revenue</span>
                     <strong className="stat-box-val text-blue-600">
                       {viewEmployee.isSalesRole ? formatPKR(viewEmployee.totalRevenue || 0) : "—"}
