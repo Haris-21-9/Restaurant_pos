@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\Employee;
+use App\Models\ShiftLog;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class AttendanceController extends Controller
 {
@@ -327,6 +330,13 @@ class AttendanceController extends Controller
         $employee = Employee::find($id);
         $user     = User::find($id);
 
+        if ($employee && !$user && $employee->email) {
+            $user = User::where('email', $employee->email)->first();
+        }
+        if (!$employee && $user && $user->email) {
+            $employee = Employee::where('email', $user->email)->first();
+        }
+
         if (!$employee && !$user) {
             return response()->json([
                 'success' => false,
@@ -338,43 +348,83 @@ class AttendanceController extends Controller
         $year  = (int) ($request->query('year', Carbon::now()->year));
         $month = (int) ($request->query('month', Carbon::now()->month));
 
-        // 1. Query Attendance table records for the month
-        $attendances = Attendance::whereYear('date', $year)
-            ->whereMonth('date', $month)
-            ->where(function ($q) use ($employee, $user) {
-                if ($employee) $q->where('employee_id', $employee->id);
-                if ($user) $q->orWhere('user_id', $user->id);
-            })
-            ->orderBy('date', 'desc')
-            ->get();
+        [$schedStart, $schedEnd, $schedDuration] = $this->parseShiftTimings($employee?->shift_timing);
 
-        // 2. Query EmployeeShift table records for the month
-        $shifts = ($employee && \Illuminate\Support\Facades\Schema::hasTable('employee_shifts'))
-            ? \App\Models\EmployeeShift::where('employee_id', $employee->id)
-            ->whereYear('clock_in', $year)
-            ->whereMonth('clock_in', $month)
-            ->orderBy('clock_in', 'desc')
-            ->get()
+        // 1. Query Attendance table records for the month
+        $attendances = Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'date')
+            ? Attendance::whereYear('date', $year)
+                ->whereMonth('date', $month)
+                ->where(function ($q) use ($employee, $user) {
+                    if ($employee) $q->where('employee_id', $employee->id);
+                    if ($user) $q->orWhere('user_id', $user->id);
+                })
+                ->orderBy('date', 'desc')
+                ->get()
             : collect();
 
-        // Merge records keyed by date
+        // 2. Query EmployeeShift table records for the month
+        $shifts = ($employee && Schema::hasTable('employee_shifts'))
+            ? \App\Models\EmployeeShift::where('employee_id', $employee->id)
+                ->whereYear('clock_in', $year)
+                ->whereMonth('clock_in', $month)
+                ->orderBy('clock_in', 'desc')
+                ->get()
+            : collect();
+
+        // 3. Query ShiftLog table records for the month (fallback/sync for POS/Login punches)
+        $shiftLogs = ($user && Schema::hasTable('shift_logs'))
+            ? ShiftLog::where('user_id', $user->id)
+                ->whereYear('clock_in', $year)
+                ->whereMonth('clock_in', $month)
+                ->orderBy('clock_in', 'desc')
+                ->get()
+            : collect();
+
+        $now = Carbon::now();
+
+        // Merge records keyed by date (Attendance > EmployeeShift > ShiftLog)
         $mergedMap = [];
 
         foreach ($attendances as $att) {
             $dStr = $att->date->toDateString();
+            $isActiveNow = (bool) ($att->sign_in_time && !$att->sign_out_time);
+            $workedHrs = (float) ($att->total_worked_hours ?? 0);
+            if ($isActiveNow && $att->sign_in_time) {
+                $workedHrs = round(max(0, Carbon::parse($att->sign_in_time)->diffInMinutes($now)) / 60, 2);
+            }
+
+            $lateMins = 0;
+            if ($att->sign_in_time) {
+                $schedStartDt = Carbon::parse($dStr . ' ' . ($att->scheduled_start_time ?? $schedStart));
+                $diffMins = $schedStartDt->diffInMinutes(Carbon::parse($att->sign_in_time), false);
+                if ($diffMins > 15) {
+                    $lateMins = (int) $diffMins;
+                }
+            }
+
+            $overtimeHrs = $workedHrs > $schedDuration ? round($workedHrs - $schedDuration, 2) : 0.0;
+            $undertimeHrs = (!$isActiveNow && $workedHrs > 0 && $workedHrs < $schedDuration)
+                ? round($schedDuration - $workedHrs, 2)
+                : 0.0;
+
             $mergedMap[$dStr] = [
                 'id'                   => 'att-' . $att->id,
                 'date'                 => $dStr,
                 'day_name'             => $att->date->format('l'),
-                'scheduled_start_time' => $att->scheduled_start_time ?? '10:00:00',
-                'scheduled_end_time'   => $att->scheduled_end_time ?? '18:00:00',
+                'scheduled_start_time' => $att->scheduled_start_time ?? $schedStart,
+                'scheduled_end_time'   => $att->scheduled_end_time ?? $schedEnd,
                 'sign_in_time'         => $att->sign_in_time ? $att->sign_in_time->format('h:i A') : null,
                 'sign_out_time'        => $att->sign_out_time ? $att->sign_out_time->format('h:i A') : ($att->sign_in_time ? 'Active On Floor' : null),
+                'sign_in_iso'          => $att->sign_in_time ? $att->sign_in_time->toIso8601String() : null,
+                'sign_out_iso'         => $att->sign_out_time ? $att->sign_out_time->toIso8601String() : null,
                 'status'               => $att->status,
-                'total_worked_hours'   => (float) ($att->total_worked_hours ?? 0),
+                'total_worked_hours'   => $workedHrs,
                 'leave_hours'          => (float) ($att->leave_hours ?? 0),
+                'late_minutes'         => $lateMins,
+                'overtime_hours'       => $overtimeHrs,
+                'undertime_hours'      => $undertimeHrs,
                 'notes'                => $att->notes,
-                'is_active_now'        => (bool) ($att->sign_in_time && !$att->sign_out_time),
+                'is_active_now'        => $isActiveNow,
                 'source'               => 'attendance',
             ];
         }
@@ -383,35 +433,101 @@ class AttendanceController extends Controller
             $clockInObj = Carbon::parse($s->clock_in);
             $dStr = $clockInObj->toDateString();
 
-            // If not already in mergedMap or if shift has more details
             if (!isset($mergedMap[$dStr])) {
                 $clockOutObj = $s->clock_out ? Carbon::parse($s->clock_out) : null;
-                $hrs = (float) ($s->total_hours ?? ($clockOutObj ? round($clockInObj->diffInMinutes($clockOutObj) / 60, 2) : 0));
-                
-                // map status
+                $isActiveNow = !$clockOutObj;
+                $hrs = (float) ($s->total_hours ?: ($clockOutObj
+                    ? round($clockInObj->diffInMinutes($clockOutObj) / 60, 2)
+                    : ($clockInObj->isToday() ? round($clockInObj->diffInMinutes($now) / 60, 2) : 8.0)));
+
                 $status = 'Present';
-                if (!$clockOutObj) {
-                    $status = 'Active';
-                } elseif ($s->status === 'half_day' || ($hrs > 0 && $hrs < 4)) {
+                if ($isActiveNow) {
+                    $status = ($employee && strtolower((string) $employee->status) === 'on break') ? 'On Break' : 'Active';
+                } elseif ($s->status === 'few_hours' || ($hrs > 0 && $hrs < 2)) {
+                    $status = 'Half Day';
+                } elseif ($s->status === 'half_day' || ($hrs > 0 && $hrs < ($schedDuration * 0.5))) {
                     $status = 'Half Day';
                 } elseif ($s->status === 'late') {
                     $status = 'Late';
                 }
 
+                $schedStartDt = Carbon::parse($dStr . ' ' . $schedStart);
+                $diffMins = $schedStartDt->diffInMinutes($clockInObj, false);
+                $lateMins = $diffMins > 15 ? (int) $diffMins : 0;
+
+                $overtimeHrs = $hrs > $schedDuration ? round($hrs - $schedDuration, 2) : 0.0;
+                $undertimeHrs = (!$isActiveNow && $hrs > 0 && $hrs < $schedDuration)
+                    ? round($schedDuration - $hrs, 2)
+                    : 0.0;
+
                 $mergedMap[$dStr] = [
                     'id'                   => 'shift-' . $s->id,
                     'date'                 => $dStr,
                     'day_name'             => $clockInObj->format('l'),
-                    'scheduled_start_time' => '10:00:00',
-                    'scheduled_end_time'   => '18:00:00',
+                    'scheduled_start_time' => $schedStart,
+                    'scheduled_end_time'   => $schedEnd,
                     'sign_in_time'         => $clockInObj->format('h:i A'),
                     'sign_out_time'        => $clockOutObj ? $clockOutObj->format('h:i A') : 'Active On Floor',
+                    'sign_in_iso'          => $clockInObj->toIso8601String(),
+                    'sign_out_iso'         => $clockOutObj ? $clockOutObj->toIso8601String() : null,
                     'status'               => $status,
                     'total_worked_hours'   => $hrs,
-                    'leave_hours'          => $status === 'Half Day' ? max(0, 8.0 - $hrs) : 0.0,
+                    'leave_hours'          => $status === 'Half Day' ? round(max(0, $schedDuration - $hrs), 2) : 0.0,
+                    'late_minutes'         => $lateMins,
+                    'overtime_hours'       => $overtimeHrs,
+                    'undertime_hours'      => $undertimeHrs,
                     'notes'                => 'Operational POS / Floor Shift',
-                    'is_active_now'        => !$clockOutObj,
+                    'is_active_now'        => $isActiveNow,
                     'source'               => 'employee_shift',
+                ];
+            }
+        }
+
+        foreach ($shiftLogs as $sl) {
+            $clockInObj = Carbon::parse($sl->clock_in);
+            $dStr = $clockInObj->toDateString();
+
+            if (!isset($mergedMap[$dStr])) {
+                $clockOutObj = $sl->clock_out ? Carbon::parse($sl->clock_out) : null;
+                $isActiveNow = !$clockOutObj;
+                $hrs = $sl->duration_minutes
+                    ? round(((int) $sl->duration_minutes) / 60, 2)
+                    : ($clockOutObj
+                        ? round($clockInObj->diffInMinutes($clockOutObj) / 60, 2)
+                        : ($clockInObj->isToday() ? round($clockInObj->diffInMinutes($now) / 60, 2) : 8.0));
+
+                $schedStartDt = Carbon::parse($dStr . ' ' . $schedStart);
+                $diffMins = $schedStartDt->diffInMinutes($clockInObj, false);
+                $lateMins = $diffMins > 15 ? (int) $diffMins : 0;
+
+                $status = 'Present';
+                if ($isActiveNow) {
+                    $status = ($employee && strtolower((string) $employee->status) === 'on break') ? 'On Break' : 'Active';
+                } elseif ($hrs > 0 && $hrs < ($schedDuration * 0.5)) {
+                    $status = 'Half Day';
+                } elseif ($lateMins > 0) {
+                    $status = 'Late';
+                }
+
+                $mergedMap[$dStr] = [
+                    'id'                   => 'log-' . $sl->id,
+                    'date'                 => $dStr,
+                    'day_name'             => $clockInObj->format('l'),
+                    'scheduled_start_time' => $schedStart,
+                    'scheduled_end_time'   => $schedEnd,
+                    'sign_in_time'         => $clockInObj->format('h:i A'),
+                    'sign_out_time'        => $clockOutObj ? $clockOutObj->format('h:i A') : 'Active On Floor',
+                    'sign_in_iso'          => $clockInObj->toIso8601String(),
+                    'sign_out_iso'         => $clockOutObj ? $clockOutObj->toIso8601String() : null,
+                    'status'               => $status,
+                    'total_worked_hours'   => $hrs,
+                    'leave_hours'          => $status === 'Half Day' ? round(max(0, $schedDuration - $hrs), 2) : 0.0,
+                    'late_minutes'         => $lateMins,
+                    'overtime_hours'       => $hrs > $schedDuration ? round($hrs - $schedDuration, 2) : 0.0,
+                    'undertime_hours'      => (!$isActiveNow && $hrs > 0 && $hrs < $schedDuration) ? round($schedDuration - $hrs, 2) : 0.0,
+                    'notes'                => 'Terminal Shift Log',
+                    'is_active_now'        => $isActiveNow,
+                    'source'               => 'shift_log',
                 ];
             }
         }
@@ -431,15 +547,15 @@ class AttendanceController extends Controller
         $totalLeaveHrs   = 0.0;
 
         foreach ($records as $r) {
-            $totalWorkedHrs += $r['total_worked_hours'];
-            $totalLeaveHrs  += $r['leave_hours'];
+            $totalWorkedHrs += (float) $r['total_worked_hours'];
+            $totalLeaveHrs  += (float) $r['leave_hours'];
             match ($r['status']) {
-                'Present', 'Active' => $presentCount++,
-                'Late'              => $lateCount++,
-                'Half Day'          => $halfDayCount++,
-                'Full Day Leave'    => $fullDayLeaves++,
-                'Absent'            => $absentCount++,
-                default             => $presentCount++,
+                'Present', 'Active', 'On Break' => $presentCount++,
+                'Late'                          => $lateCount++,
+                'Half Day'                      => $halfDayCount++,
+                'Full Day Leave'                => $fullDayLeaves++,
+                'Absent'                        => $absentCount++,
+                default                         => $presentCount++,
             };
         }
 
@@ -450,7 +566,7 @@ class AttendanceController extends Controller
 
         $attendanceRate = $totalRecords > 0
             ? round((($presentCount + $lateCount + ($halfDayCount * 0.5)) / $totalRecords) * 100, 1)
-            : 96.8;
+            : 0.0;
 
         return response()->json([
             'success'  => true,
@@ -462,7 +578,7 @@ class AttendanceController extends Controller
                 'phone'         => $employee?->phone ?? 'N/A',
                 'role'          => $employee?->role ?? 'Staff Member',
                 'department'    => $employee?->department ?? 'Operations',
-                'shift_timing'  => $employee?->shift_timing ?? '10:00 AM - 06:00 PM',
+                'shift_timing'  => $employee?->shift_timing ?? 'Morning (09:00 AM - 05:00 PM)',
                 'status'        => $employee?->status ?? 'Off Duty',
             ],
             'period'   => [
@@ -483,6 +599,36 @@ class AttendanceController extends Controller
                 'attendance_rate'     => $attendanceRate,
             ],
             'records'  => $records,
+        ]);
+    }
+
+    /**
+     * Toggle meal break status for an employee and persist in employees table.
+     */
+    public function toggleBreak(Request $request): JsonResponse
+    {
+        [$employee] = $this->resolveEmployeeAndUser($request);
+        if (!$employee) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Employee not found.',
+            ], 404);
+        }
+
+        $requestedStatus = $request->input('status');
+        $currentlyBreak = strtolower((string) $employee->status) === 'on break' || strtolower((string) $employee->status) === 'break';
+        $nextStatus = $requestedStatus ?: ($currentlyBreak ? 'On Duty' : 'On Break');
+
+        $employee->update(['status' => $nextStatus]);
+        Cache::forget('api_employees_list');
+
+        return response()->json([
+            'success'  => true,
+            'is_break' => strtolower($nextStatus) === 'on break',
+            'status'   => $nextStatus,
+            'message'  => strtolower($nextStatus) === 'on break'
+                ? "Break logged: {$employee->name} is now On Break."
+                : "Break ended: {$employee->name} returned to On Duty.",
         ]);
     }
 
@@ -576,18 +722,37 @@ class AttendanceController extends Controller
     /**
      * STEP 4: GET /api/manager/attendance-summary
      * Aggregates overall attendance rates, punctuality metrics, daily staff punch statuses,
-     * and active leave hours for the manager's oversight panel (read-only).
+     * active leave hours, and current week coverage for the manager's oversight panel.
      */
     public function managerAttendanceSummary(Request $request): JsonResponse
     {
         $date = $request->query('date', Carbon::today()->toDateString());
+        $now = Carbon::now();
 
         // Operational staff (excluding admin/manager roles)
-        $staffMembers = Employee::whereNotIn('role', ['Admin', 'Manager', 'Store Manager'])
-            ->orderBy('name')
-            ->get();
+        $staffMembers = Employee::all()
+            ->filter(function ($e) {
+                $r = strtolower(trim($e->role ?? ''));
+                return !str_contains($r, 'admin') && !str_contains($r, 'manager') && !str_contains($r, 'owner');
+            })
+            ->sortBy('name')
+            ->values();
 
-        $attendanceRecords = Attendance::where('date', $date)->get()->keyBy('employee_id');
+        $attendanceRecords = (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'date'))
+            ? Attendance::where('date', $date)->get()->keyBy('employee_id')
+            : collect();
+
+        $employeeShiftsToday = Schema::hasTable('employee_shifts')
+            ? \App\Models\EmployeeShift::whereDate('clock_in', $date)->orderBy('clock_in', 'desc')->get()->groupBy('employee_id')
+            : collect();
+
+        $usersByEmail = User::whereIn('email', $staffMembers->pluck('email')->filter()->toArray())
+            ->get()
+            ->keyBy(fn($u) => strtolower(trim($u->email)));
+
+        $shiftLogsToday = Schema::hasTable('shift_logs')
+            ? ShiftLog::whereDate('clock_in', $date)->orderBy('clock_in', 'desc')->get()->groupBy('user_id')
+            : collect();
 
         $totalStaff    = $staffMembers->count();
         $presentCount  = 0;
@@ -596,44 +761,103 @@ class AttendanceController extends Controller
         $leaveCount    = 0;
         $absentCount   = 0;
         $activeNow     = 0;
+        $onBreakCount  = 0;
         $totalWorked   = 0.0;
         $totalLeaves   = 0.0;
 
         $staffRoster = $staffMembers->map(function ($emp) use (
             $attendanceRecords,
+            $employeeShiftsToday,
+            $usersByEmail,
+            $shiftLogsToday,
+            $now,
             &$presentCount,
             &$lateCount,
             &$halfDayCount,
             &$leaveCount,
             &$absentCount,
             &$activeNow,
+            &$onBreakCount,
             &$totalWorked,
             &$totalLeaves
         ) {
             $record = $attendanceRecords->get($emp->id);
+            $empShift = $employeeShiftsToday->get($emp->id)?->first();
+            $linkedUser = $emp->email ? $usersByEmail->get(strtolower(trim($emp->email))) : null;
+            $shiftLog = $linkedUser ? $shiftLogsToday->get($linkedUser->id)?->first() : null;
 
-            $signInStr  = $record?->sign_in_time ? $record->sign_in_time->format('h:i A') : 'Not signed in';
-            $signOutStr = $record?->sign_out_time ? $record->sign_out_time->format('h:i A') : ($record?->sign_in_time ? 'Active' : '-');
-            $isActive   = $record?->sign_in_time && !$record?->sign_out_time;
-            $status     = $record?->status ?? ($emp->status === 'On Duty' ? 'Present' : 'Scheduled');
+            $empStatusLower = strtolower(trim((string) $emp->status));
+            $isBreak = $empStatusLower === 'on break' || $empStatusLower === 'break';
+            $isOnDuty = $empStatusLower === 'on duty' || $empStatusLower === 'active';
 
-            if ($isActive) {
+            $signInStr  = 'Not signed in';
+            $signOutStr = '-';
+            $signInIso  = null;
+            $signOutIso = null;
+            $isActive   = false;
+            $workedHrs  = 0.0;
+            $leaveHrs   = 0.0;
+            $status     = $isBreak ? 'On Break' : ($isOnDuty ? 'Active' : 'Scheduled');
+            $notes      = null;
+
+            if ($record) {
+                $signInStr  = $record->sign_in_time ? $record->sign_in_time->format('h:i A') : 'Not signed in';
+                $signOutStr = $record->sign_out_time ? $record->sign_out_time->format('h:i A') : ($record->sign_in_time ? 'Active' : '-');
+                $signInIso  = $record->sign_in_time ? $record->sign_in_time->toIso8601String() : null;
+                $signOutIso = $record->sign_out_time ? $record->sign_out_time->toIso8601String() : null;
+                $isActive   = (bool) ($record->sign_in_time && !$record->sign_out_time);
+                $workedHrs  = $isActive && $record->sign_in_time
+                    ? round(max(0, Carbon::parse($record->sign_in_time)->diffInMinutes($now)) / 60, 2)
+                    : (float) ($record->total_worked_hours ?? 0);
+                $leaveHrs   = (float) ($record->leave_hours ?? 0);
+                $status     = $isBreak ? 'On Break' : ($record->status ?? 'Present');
+                $notes      = $record->notes;
+            } elseif ($empShift || $shiftLog) {
+                $src = $empShift ?? $shiftLog;
+                $clockInObj = Carbon::parse($src->clock_in);
+                $clockOutObj = $src->clock_out ? Carbon::parse($src->clock_out) : null;
+                $isActive = !$clockOutObj || $isOnDuty;
+                $signInStr = $clockInObj->format('h:i A');
+                $signOutStr = $clockOutObj ? $clockOutObj->format('h:i A') : 'Active';
+                $signInIso = $clockInObj->toIso8601String();
+                $signOutIso = $clockOutObj ? $clockOutObj->toIso8601String() : null;
+                $workedHrs = $clockOutObj
+                    ? (float) ($src->total_hours ?? round($clockInObj->diffInMinutes($clockOutObj) / 60, 2))
+                    : round(max(0, $clockInObj->diffInMinutes($now)) / 60, 2);
+
+                if ($isBreak) {
+                    $status = 'On Break';
+                } elseif (!$clockOutObj) {
+                    $status = ($empShift && $empShift->status === 'late') ? 'Late' : 'Present';
+                } else {
+                    $status = match ($empShift->status ?? 'present') {
+                        'half_day', 'few_hours' => 'Half Day',
+                        'late' => 'Late',
+                        default => 'Present',
+                    };
+                }
+            } elseif ($isOnDuty) {
+                $isActive = true;
+                $status = 'Present';
+            }
+
+            if ($isBreak) {
+                $onBreakCount++;
+            } elseif ($isActive || $isOnDuty) {
                 $activeNow++;
             }
 
-            if ($record) {
-                $totalWorked += (float) ($record->total_worked_hours ?? 0);
-                $totalLeaves += (float) ($record->leave_hours ?? 0);
+            $totalWorked += $workedHrs;
+            $totalLeaves += $leaveHrs;
 
-                match ($record->status) {
-                    'Present'        => $presentCount++,
-                    'Late'           => $lateCount++,
-                    'Half Day'       => $halfDayCount++,
-                    'Full Day Leave' => $leaveCount++,
-                    'Absent'         => $absentCount++,
-                    default          => null,
-                };
-            }
+            match ($status) {
+                'Present', 'Active', 'On Break' => $presentCount++,
+                'Late'                          => $lateCount++,
+                'Half Day'                      => $halfDayCount++,
+                'Full Day Leave'                => $leaveCount++,
+                'Absent'                        => $absentCount++,
+                default                         => null,
+            };
 
             return [
                 'employee_id'        => $emp->id,
@@ -646,10 +870,12 @@ class AttendanceController extends Controller
                 'attendance_status'  => $status,
                 'sign_in_time'       => $signInStr,
                 'sign_out_time'      => $signOutStr,
-                'total_worked_hours' => (float) ($record?->total_worked_hours ?? 0),
-                'leave_hours'        => (float) ($record?->leave_hours ?? 0),
+                'sign_in_iso'        => $signInIso,
+                'sign_out_iso'       => $signOutIso,
+                'total_worked_hours' => round($workedHrs, 2),
+                'leave_hours'        => round($leaveHrs, 2),
                 'is_active_now'      => $isActive,
-                'notes'              => $record?->notes,
+                'notes'              => $notes,
             ];
         });
 
@@ -660,25 +886,78 @@ class AttendanceController extends Controller
 
         $attendanceRate  = $totalStaff > 0
             ? round((($presentCount + $lateCount + ($halfDayCount * 0.5)) / $totalStaff) * 100, 1)
-            : 100.0;
+            : 0.0;
+
+        // Compute current week (Mon - Sun) real coverage
+        $weekStart = Carbon::parse($date)->startOfWeek(Carbon::MONDAY);
+        $weeklyCoverage = [];
+        for ($d = 0; $d < 7; $d++) {
+            $dayDt = $weekStart->copy()->addDays($d);
+            $dayIso = $dayDt->toDateString();
+            $isToday = $dayIso === $now->toDateString();
+            $isFuture = $dayDt->isAfter($now->copy()->endOfDay());
+
+            $dayEmpIds = collect();
+            if (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'date')) {
+                $dayEmpIds = $dayEmpIds->merge(
+                    Attendance::where('date', $dayIso)
+                        ->whereNotIn('status', ['Absent', 'Full Day Leave'])
+                        ->pluck('employee_id')
+                );
+            }
+            if (Schema::hasTable('employee_shifts')) {
+                $dayEmpIds = $dayEmpIds->merge(
+                    \App\Models\EmployeeShift::whereDate('clock_in', $dayIso)->pluck('employee_id')
+                );
+            }
+
+            $coveredCount = $dayEmpIds->filter()->unique()->count();
+            if ($isToday && $activeNow > $coveredCount) {
+                $coveredCount = $activeNow;
+            }
+            $presentPct = $totalStaff > 0 ? min(100, (int) round(($coveredCount / $totalStaff) * 100)) : 0;
+            $breakPct = ($isToday && $totalStaff > 0 && $onBreakCount > 0)
+                ? min(100 - $presentPct, (int) round(($onBreakCount / $totalStaff) * 100))
+                : 0;
+
+            $weeklyCoverage[] = [
+                'day'        => $dayDt->format('D'),
+                'date'       => $isToday ? 'Today' : $dayDt->format('M d'),
+                'iso'        => $dayIso,
+                'presentPct' => $isFuture ? 0 : $presentPct,
+                'breakPct'   => $breakPct,
+                'covered'    => $coveredCount,
+                'total'      => $totalStaff,
+                'statusText' => $isFuture
+                    ? ($dayDt->isWeekend() ? 'Weekend (Upcoming)' : 'Scheduled (Upcoming)')
+                    : "{$presentPct}% Coverage ({$coveredCount}/{$totalStaff} staff)",
+            ];
+        }
+
+        $avgShiftHours = ($presentCount + $lateCount + $halfDayCount) > 0
+            ? round($totalWorked / max(1, $presentCount + $lateCount + $halfDayCount), 1)
+            : 0.0;
 
         return response()->json([
             'success'   => true,
             'date'      => $date,
             'overview'  => [
-                'total_operational_staff' => $totalStaff,
-                'present_on_time'         => $presentCount,
-                'late_arrivals'           => $lateCount,
-                'half_day_leaves'         => $halfDayCount,
-                'full_day_leaves'         => $leaveCount,
-                'absent'                  => $absentCount,
-                'active_on_floor_now'     => $activeNow,
-                'total_worked_hours_today'=> round($totalWorked, 2),
-                'total_leave_hours_today' => round($totalLeaves, 2),
-                'punctuality_rate'        => $punctualityRate,
-                'attendance_rate'         => $attendanceRate,
+                'total_operational_staff'  => $totalStaff,
+                'present_on_time'          => $presentCount,
+                'late_arrivals'            => $lateCount,
+                'half_day_leaves'          => $halfDayCount,
+                'full_day_leaves'          => $leaveCount,
+                'absent'                   => $absentCount,
+                'active_on_floor_now'      => $activeNow,
+                'on_break_now'             => $onBreakCount,
+                'total_worked_hours_today' => round($totalWorked, 2),
+                'average_daily_shift_hrs'  => $avgShiftHours,
+                'total_leave_hours_today'  => round($totalLeaves, 2),
+                'punctuality_rate'         => $punctualityRate,
+                'attendance_rate'          => $attendanceRate,
             ],
-            'staff_roster' => $staffRoster,
+            'weekly_coverage' => $weeklyCoverage,
+            'staff_roster'    => $staffRoster,
         ]);
     }
 }

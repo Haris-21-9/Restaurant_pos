@@ -5,7 +5,14 @@ import ManagerLayoutShell from '@/components/ManagerLayoutShell';
 import StaffRosterModal from '@/components/StaffRosterModal';
 import EmployeeAttendanceModal from '@/components/EmployeeAttendanceModal';
 import GoogleCalendarModal from '@/components/GoogleCalendarModal';
-import { fetchStaffMembers, isManagerOrAdminRole, clockInEmployee, clockOutEmployee } from '@/lib/apiService';
+import {
+  fetchStaffMembers,
+  isManagerOrAdminRole,
+  clockInEmployee,
+  clockOutEmployee,
+  toggleEmployeeBreak,
+  fetchManagerAttendanceSummary,
+} from '@/lib/apiService';
 import { subscribeToEmployees } from '@/lib/supabaseClient';
 import { StaffMember } from '@/lib/types';
 import styles from './page.module.css';
@@ -40,7 +47,8 @@ export default function StaffShiftsPage() {
   const [upcomingEventsCount, setUpcomingEventsCount] = useState(7);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [calendarDay, setCalendarDay] = useState<number>(1);
-  const [liveAttendanceActiveCount, setLiveAttendanceActiveCount] = useState<number | null>(null);
+  const [attendanceSummary, setAttendanceSummary] = useState<any>(null);
+  const [modalRefreshKey, setModalRefreshKey] = useState<number>(0);
 
   useEffect(() => {
     setCalendarDay(new Date().getDate());
@@ -48,12 +56,9 @@ export default function StaffShiftsPage() {
 
   const loadActiveAttendance = useCallback(async () => {
     try {
-      const res = await fetch('/api/manager/attendance?status=active');
-      if (res.ok) {
-        const json = await res.json();
-        if (typeof json.active_count === 'number') {
-          setLiveAttendanceActiveCount(json.active_count);
-        }
+      const json = await fetchManagerAttendanceSummary();
+      if (json?.success) {
+        setAttendanceSummary(json);
       }
     } catch {
       // Ignore network hiccup
@@ -108,6 +113,9 @@ export default function StaffShiftsPage() {
     setStaffList((prev) =>
       prev.map((s) => (s.id === staff.id ? { ...s, status: nextStatus } : s))
     );
+    setSelectedEmployee((prev) =>
+      prev && prev.id === staff.id ? { ...prev, status: nextStatus } : prev
+    );
 
     if (isCurrentlyActive) {
       const res = await clockOutEmployee(staff.id);
@@ -116,34 +124,44 @@ export default function StaffShiftsPage() {
       showToast(`Clocked OUT: ${staff.name} — Condition: ${cond} ${hrs}`);
     } else {
       const res = await clockInEmployee(staff.id, staff.name);
-      const punchTime = res?.clock_in_time || '09:00 AM';
+      const punchTime = res?.clock_in_time || new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
       const punctuality = res?.is_late ? 'Late Arrival' : 'On-Time';
       showToast(`Clocked IN: ${staff.name} at ${punchTime} (${punctuality})`);
     }
+
+    setModalRefreshKey((k) => k + 1);
+    loadStaff();
+    loadActiveAttendance();
   };
 
   // Assign Break Action
-  const handleToggleBreak = (staff: StaffMember) => {
+  const handleToggleBreak = async (staff: StaffMember) => {
     const isCurrentlyBreak = staff.status === 'break';
     const nextStatus: 'active' | 'break' | 'off' = isCurrentlyBreak ? 'active' : 'break';
 
     setStaffList((prev) =>
       prev.map((s) => (s.id === staff.id ? { ...s, status: nextStatus } : s))
     );
+    setSelectedEmployee((prev) =>
+      prev && prev.id === staff.id ? { ...prev, status: nextStatus } : prev
+    );
+
+    await toggleEmployeeBreak(staff.id, isCurrentlyBreak ? 'On Duty' : 'On Break');
 
     showToast(
       isCurrentlyBreak
         ? `Break Ended: ${staff.name} returned to Active Shift.`
         : `Break Logged: ${staff.name} is on Meal Break (30m).`
     );
+
+    setModalRefreshKey((k) => k + 1);
+    loadStaff();
+    loadActiveAttendance();
   };
 
-  // Derived metrics (strictly operational staff with live active attendance count)
+  // Derived metrics (strictly operational staff synced with live roster)
   const totalStaffCount = staffList.length;
-  const activeStaffCount =
-    liveAttendanceActiveCount !== null
-      ? liveAttendanceActiveCount
-      : staffList.filter((s) => s.status === 'active').length;
+  const activeStaffCount = staffList.filter((s) => s.status === 'active').length;
   const onBreakCount = staffList.filter((s) => s.status === 'break').length;
   const offShiftCount = staffList.filter((s) => s.status === 'off').length;
 
@@ -185,23 +203,94 @@ export default function StaffShiftsPage() {
     });
   }, [staffList, searchQuery, filterDepartment, filterStatus]);
 
-  // Weekly attendance sheet chart data
+  // Weekly attendance sheet chart data (real current Mon-Sun week)
   const liveRate = totalStaffCount > 0 ? Math.round((activeStaffCount / totalStaffCount) * 100) : 0;
-  const weeklyAttendanceData = [
-    { day: 'Mon', date: 'Oct 26', presentPct: 100, breakPct: 0, statusText: '100% Shift Covered' },
-    { day: 'Tue', date: 'Oct 27', presentPct: 100, breakPct: 0, statusText: '100% Shift Covered' },
-    { day: 'Wed', date: 'Oct 28', presentPct: 95, breakPct: 5, statusText: '95% On-Time' },
-    {
-      day: 'Thu',
-      date: 'Today',
-      presentPct: liveRate,
-      breakPct: onBreakCount > 0 ? Math.round((onBreakCount / totalStaffCount) * 100) : 0,
-      statusText: liveRate > 0 ? `${liveRate}% Live Today (${activeStaffCount}/${totalStaffCount} on duty)` : '0% Live Today (Both Off Duty)',
-    },
-    { day: 'Fri', date: 'Oct 30', presentPct: 0, breakPct: 0, statusText: 'Scheduled (Upcoming)' },
-    { day: 'Sat', date: 'Oct 31', presentPct: 0, breakPct: 0, statusText: 'Weekend Peak' },
-    { day: 'Sun', date: 'Nov 01', presentPct: 0, breakPct: 0, statusText: 'Weekend' },
-  ];
+  const liveBreakPct =
+    totalStaffCount > 0 && onBreakCount > 0 ? Math.round((onBreakCount / totalStaffCount) * 100) : 0;
+
+  const weeklyAttendanceData = useMemo<
+    Array<{ day: string; date: string; presentPct: number; breakPct: number; statusText: string }>
+  >(() => {
+    if (Array.isArray(attendanceSummary?.weekly_coverage) && attendanceSummary.weekly_coverage.length === 7) {
+      return attendanceSummary.weekly_coverage.map((item: any) => {
+        if (item.date === 'Today') {
+          const pct = Math.max(Number(item.presentPct || 0), liveRate);
+          return {
+            day: String(item.day || ''),
+            date: String(item.date || ''),
+            presentPct: pct,
+            breakPct: liveBreakPct,
+            statusText: `${pct}% Live Today (${activeStaffCount}/${totalStaffCount} on duty)`,
+          };
+        }
+        return {
+          day: String(item.day || ''),
+          date: String(item.date || ''),
+          presentPct: Number(item.presentPct || 0),
+          breakPct: Number(item.breakPct || 0),
+          statusText: String(item.statusText || ''),
+        };
+      });
+    }
+
+    // Fallback dynamic current week (Mon - Sun)
+    const today = new Date();
+    const dayOfWeek = today.getDay(); // 0=Sun, 1=Mon
+    const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const monday = new Date(today);
+    monday.setDate(today.getDate() + diffToMon);
+    const todayIso = today.toISOString().slice(0, 10);
+
+    return Array.from({ length: 7 }, (_, idx) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + idx);
+      const iso = d.toISOString().slice(0, 10);
+      const isToday = iso === todayIso;
+      const isFuture = iso > todayIso;
+      const dayLabel = d.toLocaleDateString('en-US', { weekday: 'short' });
+      const dateLabel = isToday ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+
+      return {
+        day: dayLabel,
+        date: dateLabel,
+        presentPct: isToday ? liveRate : 0,
+        breakPct: isToday ? liveBreakPct : 0,
+        statusText: isToday
+          ? `${liveRate}% Live Today (${activeStaffCount}/${totalStaffCount} on duty)`
+          : isFuture
+          ? 'Scheduled (Upcoming)'
+          : 'No shifts logged',
+      };
+    });
+  }, [attendanceSummary, liveRate, liveBreakPct, activeStaffCount, totalStaffCount]);
+
+  const rosterPunchById = useMemo(() => {
+    const map: Record<string, any> = {};
+    if (Array.isArray(attendanceSummary?.staff_roster)) {
+      attendanceSummary.staff_roster.forEach((r: any) => {
+        if (r.employee_id !== undefined) map[String(r.employee_id)] = r;
+      });
+    }
+    return map;
+  }, [attendanceSummary]);
+
+  const overallAttendanceDisplay = useMemo(() => {
+    const rate = attendanceSummary?.overview?.attendance_rate;
+    if (typeof rate === 'number' && rate > 0) return `${rate}%`;
+    return `${liveRate}%`;
+  }, [attendanceSummary, liveRate]);
+
+  const avgDailyShiftDisplay = useMemo(() => {
+    const avg = attendanceSummary?.overview?.average_daily_shift_hrs;
+    if (typeof avg === 'number' && avg > 0) return `${avg} hrs`;
+    return '0.0 hrs';
+  }, [attendanceSummary]);
+
+  const punctualityDisplay = useMemo(() => {
+    const p = attendanceSummary?.overview?.punctuality_rate;
+    if (typeof p === 'number') return `${p}%`;
+    return '100%';
+  }, [attendanceSummary]);
 
   return (
     <ManagerLayoutShell
@@ -350,12 +439,12 @@ export default function StaffShiftsPage() {
           {/* Attendance Sheet KPIs */}
           <div className={styles.chartStatsRow}>
             <div className={styles.chartStatBox}>
-              <span className={styles.chartStatLabel}>Overall Attendance</span>
+              <span className={styles.chartStatLabel}>Today&apos;s Attendance</span>
               <div className={styles.chartStatValGroup}>
-                <span className={styles.chartStatVal}>96.4%</span>
+                <span className={styles.chartStatVal}>{overallAttendanceDisplay}</span>
                 <span className={styles.chartStatTrend}>
                   <TrendingUp className="w-3.5 h-3.5 inline mr-1" />
-                  +1.8%
+                  Live
                 </span>
               </div>
             </div>
@@ -363,15 +452,15 @@ export default function StaffShiftsPage() {
             <div className={styles.chartStatBox}>
               <span className={styles.chartStatLabel}>Average Daily Shift</span>
               <div className={styles.chartStatValGroup}>
-                <span className={styles.chartStatVal}>7.4 hrs</span>
-                <span className={styles.chartStatTrend}>On target</span>
+                <span className={styles.chartStatVal}>{avgDailyShiftDisplay}</span>
+                <span className={styles.chartStatTrend}>Logged today</span>
               </div>
             </div>
 
             <div className={styles.chartStatBox}>
               <span className={styles.chartStatLabel}>Punctuality Rate</span>
               <div className={styles.chartStatValGroup}>
-                <span className={styles.chartStatVal}>98.2%</span>
+                <span className={styles.chartStatVal}>{punctualityDisplay}</span>
                 <span className={styles.chartStatTrend}>On time</span>
               </div>
             </div>
@@ -382,7 +471,7 @@ export default function StaffShiftsPage() {
                 <span className={styles.chartStatVal}>
                   {totalStaffCount > 0
                     ? `${Math.round((activeStaffCount / totalStaffCount) * 100)}%`
-                    : '100%'}
+                    : '0%'}
                 </span>
                 <span className={styles.chartStatTrend}>
                   {activeStaffCount} / {totalStaffCount} on duty
@@ -618,11 +707,23 @@ export default function StaffShiftsPage() {
                                   : 'Not Signed In'}
                               </span>
                               <span className={styles.punchTime}>
-                                {isActive
-                                  ? staff.shiftStart || '09:00 AM punch'
-                                  : isBreak
-                                  ? 'Paused (Break)'
-                                  : 'Off duty today'}
+                                {(() => {
+                                  const rosterInfo = rosterPunchById[String(staff.id)];
+                                  const localPunch = rosterInfo?.sign_in_iso
+                                    ? new Date(rosterInfo.sign_in_iso).toLocaleTimeString('en-US', {
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        hour12: true,
+                                      })
+                                    : rosterInfo?.sign_in_time && rosterInfo.sign_in_time !== 'Not signed in'
+                                    ? rosterInfo.sign_in_time
+                                    : null;
+                                  if (isActive) {
+                                    return localPunch ? `${localPunch} punch` : `${staff.shiftStart || '09:00 AM'} punch`;
+                                  }
+                                  if (isBreak) return 'Paused (Break)';
+                                  return localPunch ? `Signed out (${localPunch})` : 'Off duty today';
+                                })()}
                               </span>
                             </div>
                           </div>
@@ -745,6 +846,7 @@ export default function StaffShiftsPage() {
         onClose={() => setSelectedEmployee(null)}
         onToggleAttendance={handleToggleAttendance}
         onToggleBreak={handleToggleBreak}
+        refreshKey={modalRefreshKey}
       />
 
       {/* Full Staff Roster Modal */}

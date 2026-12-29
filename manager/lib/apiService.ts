@@ -448,11 +448,12 @@ export async function fetchAttendanceRecords() {
 }
 
 /**
- * Fetch individual employee 31-day attendance calendar
+ * Fetch manager attendance summary & weekly coverage chart
  */
-export async function fetchEmployeeAttendance(employeeId: string | number) {
+export async function fetchManagerAttendanceSummary(date?: string) {
   try {
-    const res = await fetch(`/api/manager/attendance?user_id=${employeeId}`, {
+    const query = date ? `?mode=summary&date=${encodeURIComponent(date)}` : '?mode=summary';
+    const res = await fetch(`/api/manager/attendance${query}`, {
       headers: { Accept: 'application/json' },
       cache: 'no-store',
     });
@@ -466,27 +467,54 @@ export async function fetchEmployeeAttendance(employeeId: string | number) {
 }
 
 /**
+ * Fetch individual employee monthly attendance calendar
+ */
+export async function fetchEmployeeAttendance(
+  employeeId: string | number,
+  month?: number,
+  year?: number
+) {
+  try {
+    const now = new Date();
+    const m = month ?? now.getMonth() + 1;
+    const y = year ?? now.getFullYear();
+    const res = await fetch(
+      `/api/manager/attendance?user_id=${encodeURIComponent(String(employeeId))}&month=${m}&year=${y}`,
+      {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      }
+    );
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch {
+    // quiet fallback
+  }
+  return null;
+}
+
+/**
  * Trigger backend Clock-In for an employee
  */
 export async function clockInEmployee(employeeId: string | number, name?: string) {
-  if (typeof window === 'undefined') {
-    try {
-      const res = await fetch(`${BACKEND_API_URL}/shifts/clock-in`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          employee_id: employeeId,
-          user_id: employeeId,
-          name,
-        }),
-      });
-      if (res.ok) return await res.json();
-    } catch {
-      // quiet fallback
-    }
+  try {
+    const res = await fetch('/api/manager/attendance', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'clock-in',
+        employee_id: employeeId,
+        user_id: employeeId,
+        name,
+      }),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // quiet fallback
   }
   return null;
 }
@@ -495,23 +523,76 @@ export async function clockInEmployee(employeeId: string | number, name?: string
  * Trigger backend Clock-Out for an employee (evaluates Half Day, Few Hours, Overtime, Full Day)
  */
 export async function clockOutEmployee(employeeId: string | number) {
-  if (typeof window === 'undefined') {
-    try {
-      const res = await fetch(`${BACKEND_API_URL}/shifts/clock-out`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          employee_id: employeeId,
-          user_id: employeeId,
-        }),
-      });
-      if (res.ok) return await res.json();
-    } catch {
-      // quiet fallback
-    }
+  try {
+    const res = await fetch('/api/manager/attendance', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'clock-out',
+        employee_id: employeeId,
+        user_id: employeeId,
+      }),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // quiet fallback
+  }
+  return null;
+}
+
+/**
+ * Toggle meal break status for an employee
+ */
+export async function toggleEmployeeBreak(employeeId: string | number, nextStatus: 'On Break' | 'On Duty') {
+  try {
+    const res = await fetch('/api/manager/attendance', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'toggle-break',
+        employee_id: employeeId,
+        user_id: employeeId,
+        status: nextStatus,
+      }),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // quiet fallback
+  }
+  return null;
+}
+
+/**
+ * Record/update attendance or leave status for a specific date
+ */
+export async function recordEmployeeLeave(payload: {
+  employee_id: string | number;
+  date: string;
+  status: 'Present' | 'Half Day' | 'Full Day Leave' | 'Absent';
+  leave_hours?: number;
+  notes?: string;
+}) {
+  try {
+    const res = await fetch('/api/manager/attendance', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'record-leave',
+        ...payload,
+      }),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // quiet fallback
   }
   return null;
 }

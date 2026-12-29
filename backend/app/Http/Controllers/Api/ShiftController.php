@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller as BaseController;
+use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\EmployeeShift;
 use App\Models\ShiftLog;
@@ -284,6 +285,23 @@ class ShiftController extends \App\Http\Controllers\Controller
                     'status'      => $punctuality['status'],
                 ]);
             }
+
+            if (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'date')) {
+                Attendance::updateOrCreate(
+                    [
+                        'employee_id' => $emp->id,
+                        'date'        => $now->toDateString(),
+                    ],
+                    [
+                        'user_id'              => $user->id,
+                        'scheduled_start_time' => Carbon::parse($punctuality['scheduled_start'])->format('H:i:s'),
+                        'sign_in_time'         => $now,
+                        'sign_out_time'        => null,
+                        'status'               => $punctuality['is_late'] ? 'Late' : 'Present',
+                        'leave_hours'          => 0.00,
+                    ]
+                );
+            }
         }
 
         return response()->json([
@@ -374,6 +392,25 @@ class ShiftController extends \App\Http\Controllers\Controller
         if ($emp) {
             $emp->update(['status' => 'Off Duty']);
             \Illuminate\Support\Facades\Cache::forget('api_employees_list');
+
+            if (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'date')) {
+                $att = Attendance::where('employee_id', $emp->id)
+                    ->where('date', $clockInTime->toDateString())
+                    ->first();
+                if ($att) {
+                    $attStatus = match ($condition['status']) {
+                        'half_day', 'few_hours' => 'Half Day',
+                        'late'                  => 'Late',
+                        default                 => 'Present',
+                    };
+                    $att->update([
+                        'sign_out_time'      => $now,
+                        'total_worked_hours' => $totalHours,
+                        'status'             => $attStatus,
+                        'leave_hours'        => $attStatus === 'Half Day' ? max(0, round(8.0 - $totalHours, 2)) : 0.00,
+                    ]);
+                }
+            }
         }
 
         return response()->json([

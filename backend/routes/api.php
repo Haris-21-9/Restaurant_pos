@@ -74,6 +74,7 @@ Route::get('/shifts/employee/{id}', [ShiftController::class, 'employeeAttendance
 // --- Attendance & Leave Tracking System (Laravel 11 API) ---
 Route::post('/attendance/sign-in', [AttendanceController::class, 'signIn']);
 Route::post('/attendance/sign-out', [AttendanceController::class, 'signOut']);
+Route::post('/attendance/toggle-break', [AttendanceController::class, 'toggleBreak']);
 Route::get('/attendance/employee/{id}', [AttendanceController::class, 'employeeAttendanceSheet']);
 Route::post('/attendance/record-leave', [AttendanceController::class, 'recordLeave']);
 Route::post('/attendance/evaluate-missed-shifts', [AttendanceController::class, 'evaluateMissedShifts']);
