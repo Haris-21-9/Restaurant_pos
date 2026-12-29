@@ -1,3 +1,5 @@
+import { resolveBrandAssetUrl } from "../brandAsset";
+
 /**
  * Theme management for Sidebar, Navbar, Cards, Graphs, AI Color Schemes, and Dashboard Layout
  */
@@ -554,7 +556,7 @@ export function applyLandmarkBg(enabled: boolean) {
  */
 export function applyFavicon(logoUrl?: string) {
   if (typeof window === "undefined") return;
-  const href = logoUrl || "/favicon.ico";
+  const href = resolveBrandAssetUrl(logoUrl, "/favicon.ico") || "/favicon.ico";
   const type =
     href.startsWith("data:image/svg") || href.endsWith(".svg")
       ? "image/svg+xml"

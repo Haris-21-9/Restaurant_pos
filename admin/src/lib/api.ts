@@ -1,6 +1,7 @@
 // Centralized API client for Laravel 11 Multani POS Backend
 import { supabase } from "./supabase";
 import { API_BASE, isBackendOnline, markBackendOffline, markBackendOnline } from "./circuitBreaker";
+import { normalizeSettingsAssets } from "./brandAsset";
 
 export { API_BASE };
 
@@ -104,7 +105,7 @@ async function executeSupabaseFallback<T>(endpoint: string): Promise<T> {
           if (row.key) acc[row.key] = row.value;
           return acc;
         }, {});
-        return mapped as unknown as T;
+        return normalizeSettingsAssets(mapped) as unknown as T;
       }
       return {
         app_name: "Restaurant",
@@ -305,7 +306,11 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     }
 
     markBackendOnline();
-    return JSON.parse(cleanJson) as T;
+    const parsed = JSON.parse(cleanJson);
+    if (endpoint === "/settings" || endpoint.endsWith("/settings")) {
+      return normalizeSettingsAssets(parsed) as T;
+    }
+    return parsed as T;
   } catch (netErr: any) {
     if (options.method && options.method !== "GET") {
       throw netErr;

@@ -3,12 +3,52 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const BACKEND_BASE = (
-  process.env.NEXT_PUBLIC_BACKEND_URL ||
-  (process.env.VERCEL
+const BACKEND_BASE = (() => {
+  const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
+  if (envBackend && (!process.env.VERCEL || (!envBackend.includes('127.0.0.1') && !envBackend.includes('localhost')))) {
+    return envBackend.replace(/\/+$/, '');
+  }
+  return process.env.VERCEL
     ? 'https://restaurant-backend-iota.vercel.app'
-    : 'http://127.0.0.1:8000')
-).replace(/\/+$/, '');
+    : 'http://127.0.0.1:8000';
+})();
+
+function sanitizeAssetUrl(val: unknown, fallbackPath: string): string {
+  if (typeof val !== 'string' || !val.trim()) {
+    return `${BACKEND_BASE}${fallbackPath}`;
+  }
+  const trimmed = val.trim();
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return trimmed;
+  const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    return `${BACKEND_BASE}${localMatch[3] || fallbackPath}`;
+  }
+  if (trimmed.startsWith('/')) {
+    return `${BACKEND_BASE}${trimmed}`;
+  }
+  if (BACKEND_BASE.startsWith('https://') && trimmed.startsWith('http://')) {
+    return `https://${trimmed.slice(7)}`;
+  }
+  return trimmed;
+}
+
+function normalizeSettings(raw: Record<string, unknown>): Record<string, unknown> {
+  const copy = { ...raw };
+  delete copy.app_logo_data;
+  delete copy.app_favicon_data;
+  const logo = sanitizeAssetUrl(copy.app_logo || copy.logo_url || copy.logo, '/branding/logo.jfif');
+  const favicon = sanitizeAssetUrl(copy.app_favicon || copy.favicon_url || copy.favicon || logo, '/branding/favicon.jfif');
+  return {
+    ...copy,
+    app_logo: logo,
+    logo_url: logo,
+    logo,
+    restaurantLogo: logo,
+    app_favicon: favicon,
+    favicon_url: favicon,
+    favicon,
+  };
+}
 
 // Real branding defaults extracted from active database
 const INITIAL_SETTINGS = {
@@ -18,8 +58,8 @@ const INITIAL_SETTINGS = {
   kitchen_brand_name: 'KDS',
   kds_brand_name: 'KDS',
   login_brand_name: 'Login',
-  app_logo: `${BACKEND_BASE}/storage/branding/logo_1792872313_6add0f79b8e44.jfif`,
-  app_favicon: `${BACKEND_BASE}/storage/branding/favicon_1792872314_6add0f7ac0e33.jfif`,
+  app_logo: `${BACKEND_BASE}/branding/logo.jfif`,
+  app_favicon: `${BACKEND_BASE}/branding/favicon.jfif`,
   currency: 'Rs.',
   tax_rate: '5.0',
 };
@@ -34,7 +74,7 @@ function loadPersistentCache() {
       const content = fs.readFileSync(CACHE_FILE, 'utf-8');
       const data = JSON.parse(content);
       if (data && typeof data === 'object' && Object.keys(data).length > 0) {
-        return { ...INITIAL_SETTINGS, ...data };
+        return normalizeSettings({ ...INITIAL_SETTINGS, ...data });
       }
     }
   } catch {}
@@ -76,7 +116,7 @@ async function revalidateBackend() {
     if (res.ok) {
       const freshData = await res.json();
       if (freshData && typeof freshData === 'object' && Object.keys(freshData).length > 0) {
-        memoryCache = { ...INITIAL_SETTINGS, ...freshData };
+        memoryCache = normalizeSettings({ ...INITIAL_SETTINGS, ...freshData });
         lastFetchTime = Date.now();
         savePersistentCache(memoryCache);
       }
@@ -98,7 +138,7 @@ export async function GET() {
   }
 
   // Return cached settings instantly (< 1ms response time)
-  return NextResponse.json(memoryCache || INITIAL_SETTINGS, {
+  return NextResponse.json(normalizeSettings(memoryCache || INITIAL_SETTINGS), {
     headers: {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, OPTIONS',

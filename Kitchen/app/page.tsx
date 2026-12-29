@@ -48,6 +48,7 @@ import KdsSettingsView from '@/components/KdsSettingsView';
 import KitchenProfileWidget from '@/components/KitchenProfileWidget';
 import { useKitchenWorkspace } from '@/hooks/useKitchenWorkspace';
 import AdminKitchenBanner from '@/components/AdminAccessBanner/AdminKitchenBanner';
+import { resolveKitchenAssetUrl } from '@/components/KitchenBrandingProvider';
 
 const envKdsApi = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.VITE_API_BASE_URL;
 const isVercelKds =
@@ -55,7 +56,7 @@ const isVercelKds =
     ? window.location.hostname.endsWith('.vercel.app')
     : Boolean(process.env.VERCEL);
 const API_BASE =
-  envKdsApi && (!isVercelKds || !envKdsApi.includes('127.0.0.1'))
+  envKdsApi && (!isVercelKds || (!envKdsApi.includes('127.0.0.1') && !envKdsApi.includes('localhost')))
     ? envKdsApi
     : isVercelKds
       ? 'https://restaurant-backend-iota.vercel.app/api'
@@ -348,7 +349,7 @@ export default function KitchenDisplaySystemPage() {
     } catch {}
 
     try {
-      const savedLogo = localStorage.getItem('kds_brand_logo');
+      const savedLogo = resolveKitchenAssetUrl(localStorage.getItem('kds_brand_logo'));
       if (savedLogo) setBrandLogo(savedLogo);
       const savedName = localStorage.getItem('kds_brand_name');
       if (savedName) setBrandName(savedName);
@@ -714,7 +715,7 @@ export default function KitchenDisplaySystemPage() {
           (s.app_name ? `${s.app_name} Kitchen` : '') ||
           'Kitchen Display';
         const parent = s.restaurant_name || s.app_name || 'Restaurant POS';
-        const logo = s.app_logo || s.logo_url || s.logo || s.restaurantLogo || '';
+        const logo = resolveKitchenAssetUrl(s.app_logo || s.logo_url || s.logo || s.restaurantLogo || '');
         setBrandName(name);
         setParentAppName(parent);
         if (logo) setBrandLogo(logo);
@@ -729,7 +730,7 @@ export default function KitchenDisplaySystemPage() {
         document.title = s.kitchen_brand_name || name;
 
         // Update Browser Favicon directly
-        const fav = s.app_favicon || s.app_logo;
+        const fav = resolveKitchenAssetUrl(s.app_favicon || s.app_logo);
         if (fav) {
           try {
             let link = document.querySelector<HTMLLinkElement>("link[rel*='icon'], link[rel='shortcut icon']");

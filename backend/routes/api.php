@@ -121,6 +121,7 @@ Route::delete('/recipes/{id}', function ($id) {
 // --- Global White-Label Settings Endpoints ---
 Route::get('/settings', [SettingsController::class, 'index']);
 Route::post('/settings', [SettingsController::class, 'update']);
+Route::get('/branding/{type}', [SettingsController::class, 'brandingAsset'])->where('type', 'logo|favicon');
 // --- Manager System Alert Notifications Endpoints ---
 Route::get('/notifications', [NotificationController::class, 'index']);
 Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);

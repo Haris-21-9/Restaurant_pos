@@ -3,25 +3,42 @@
  * Dynamically propagates changes across Admin, POS, Kitchen, and Manager in real-time
  */
 
+function getManagerBackendOrigin(): string {
+  const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const isVercel =
+    typeof window !== 'undefined'
+      ? window.location.hostname.endsWith('.vercel.app')
+      : Boolean(process.env.VERCEL);
+  const base =
+    envBackend && (!isVercel || (!envBackend.includes('127.0.0.1') && !envBackend.includes('localhost')))
+      ? envBackend
+      : isVercel
+        ? 'https://restaurant-backend-iota.vercel.app'
+        : 'http://127.0.0.1:8000';
+  return base.replace(/\/$/, '');
+}
+
 export function resolveBrandAssetUrl(url?: string | null): string {
   if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
-    return url;
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+    return trimmed;
   }
-  const clean = url.startsWith('/') ? url : `/${url}`;
-  if (clean.startsWith('/storage/')) {
-    const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
-    const isVercel =
-      typeof window !== 'undefined'
-        ? window.location.hostname.endsWith('.vercel.app')
-        : Boolean(process.env.VERCEL);
-    const backendBase =
-      envBackend && (!isVercel || !envBackend.includes('127.0.0.1'))
-        ? envBackend
-        : isVercel
-          ? 'https://restaurant-backend-iota.vercel.app'
-          : 'http://127.0.0.1:8000';
-    return `${backendBase.replace(/\/$/, '')}${clean}`;
+  const backendBase = getManagerBackendOrigin();
+  const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    return `${backendBase}${localMatch[3] || ''}`;
+  }
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    if (typeof window !== 'undefined' && window.location.protocol === 'https:' && trimmed.startsWith('http://')) {
+      return `https://${trimmed.slice(7)}`;
+    }
+    return trimmed;
+  }
+  const clean = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  if (clean.startsWith('/storage/') || clean.startsWith('/api/branding/') || clean.startsWith('/branding/')) {
+    return `${backendBase}${clean}`;
   }
   return clean;
 }
@@ -32,7 +49,8 @@ export function resolveBrandAssetUrl(url?: string | null): string {
 export function updateBrowserFavicon(iconUrl: string) {
   if (typeof window === 'undefined' || !iconUrl) return;
   try {
-    const cleanUrl = iconUrl.includes('?') ? iconUrl : `${iconUrl}?v=${Date.now()}`;
+    const isInlineOrBlob = iconUrl.startsWith('data:') || iconUrl.startsWith('blob:');
+    const cleanUrl = isInlineOrBlob || iconUrl.includes('?') ? iconUrl : `${iconUrl}?v=${Date.now()}`;
     const lower = iconUrl.toLowerCase();
     let mimeType = 'image/png';
     if (lower.includes('.svg')) mimeType = 'image/svg+xml';

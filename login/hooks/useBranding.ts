@@ -31,18 +31,39 @@ export const DEFAULT_SETTINGS: GlobalSettings = {
 
 export const SETTINGS_API = '/api/settings';
 
+function getLoginBackendOrigin(): string {
+  const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const isVercel =
+    typeof window !== 'undefined'
+      ? window.location.hostname.endsWith('.vercel.app')
+      : Boolean(process.env.VERCEL);
+  if (envBackend && (!isVercel || (!envBackend.includes('127.0.0.1') && !envBackend.includes('localhost')))) {
+    return envBackend.replace(/\/+$/, '');
+  }
+  return isVercel
+    ? 'https://restaurant-backend-iota.vercel.app'
+    : 'http://127.0.0.1:8000';
+}
+
 /**
- * Resolves relative /storage asset paths to same-origin proxy or backend URL
+ * Resolves relative /storage or /api/branding paths and rewrites legacy localhost URLs to the active backend origin
  */
 export function resolveBrandAssetUrl(url?: unknown): string {
   if (typeof url !== 'string' || !url) return '';
   const trimmed = url.trim();
-  if (trimmed.includes('/storage/')) {
-    // Return relative storage path so it is proxied on the same origin via Next.js rewrites
-    return trimmed.substring(trimmed.indexOf('/storage/'));
+  if (!trimmed) return '';
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return trimmed;
+
+  const backendOrigin = getLoginBackendOrigin();
+  const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    return `${backendOrigin}${localMatch[3] || ''}`;
   }
-  if (trimmed.includes('localhost:8000')) {
-    return trimmed.replace('localhost:8000', '127.0.0.1:8000');
+  if (trimmed.startsWith('/storage/') || trimmed.startsWith('/api/branding/') || trimmed.startsWith('/branding/')) {
+    return `${backendOrigin}${trimmed}`;
+  }
+  if (typeof window !== 'undefined' && window.location.protocol === 'https:' && trimmed.startsWith('http://')) {
+    return `https://${trimmed.slice(7)}`;
   }
   return trimmed;
 }
@@ -154,8 +175,8 @@ function getCachedSettings(): GlobalSettings {
         app_name: cachedName || '',
         restaurant_name: cachedName || '',
         login_brand_name: cachedLoginBrand || cachedName || '',
-        app_logo: cachedLogo || DEFAULT_SETTINGS.app_logo,
-        app_favicon: cachedFav || DEFAULT_SETTINGS.app_favicon,
+        app_logo: resolveBrandAssetUrl(cachedLogo) || DEFAULT_SETTINGS.app_logo,
+        app_favicon: resolveBrandAssetUrl(cachedFav) || DEFAULT_SETTINGS.app_favicon,
       };
     }
   } catch (_) {}

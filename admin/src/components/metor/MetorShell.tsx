@@ -40,6 +40,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { pages } from "@/lib/metor/pages";
 import { api, AdminNotification } from "@/lib/api";
+import { resolveBrandAssetUrl } from "@/lib/brandAsset";
 import { NavbarNotificationBell } from "@/components/notifications/NavbarNotificationBell/NavbarNotificationBell";
 import { SidebarNotificationBadge } from "@/components/notifications/SidebarNotificationBadge/SidebarNotificationBadge";
 import { PageTransition } from "@/components/animations";
@@ -288,8 +289,16 @@ export function MetorShell({ children }: { children: ReactNode }) {
 
       const savedLogo = localStorage.getItem("website-brand-logo");
       if (savedLogo) {
-        setBrandLogo(savedLogo);
-        applyFavicon(savedLogo);
+        const sanitizedLogo = resolveBrandAssetUrl(savedLogo);
+        if (sanitizedLogo) {
+          if (sanitizedLogo !== savedLogo) {
+            localStorage.setItem("website-brand-logo", sanitizedLogo);
+          }
+          setBrandLogo(sanitizedLogo);
+          applyFavicon(sanitizedLogo);
+        } else {
+          localStorage.removeItem("website-brand-logo");
+        }
       }
 
       const savedProfile = localStorage.getItem("website-admin-profile");
@@ -402,8 +411,9 @@ export function MetorShell({ children }: { children: ReactNode }) {
     const handleBranding = (e: any) => {
       if (e.detail?.brandName) setBrandName(e.detail.brandName);
       if (e.detail?.logoUrl !== undefined) {
-        setBrandLogo(e.detail.logoUrl);
-        applyFavicon(e.detail.logoUrl);
+        const sanitizedLogo = resolveBrandAssetUrl(e.detail.logoUrl);
+        setBrandLogo(sanitizedLogo);
+        applyFavicon(sanitizedLogo);
       }
     };
     const handleDashboardColor = (e: any) => {
@@ -467,7 +477,7 @@ export function MetorShell({ children }: { children: ReactNode }) {
         } catch (err) { }
       }
       if (e.key === "website-brand-logo") {
-        const newLogo = e.newValue || "";
+        const newLogo = resolveBrandAssetUrl(e.newValue || "");
         setBrandLogo(newLogo);
         applyFavicon(newLogo);
       }

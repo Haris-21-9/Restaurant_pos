@@ -28,11 +28,30 @@ const isVercelHost =
     ? window.location.hostname.endsWith(".vercel.app")
     : Boolean(process.env.VERCEL);
 const API_BASE =
-  envApiBase && (!isVercelHost || !envApiBase.includes("127.0.0.1"))
+  envApiBase && (!isVercelHost || (!envApiBase.includes("127.0.0.1") && !envApiBase.includes("localhost")))
     ? envApiBase
     : isVercelHost
       ? "https://restaurant-backend-iota.vercel.app/api"
       : "http://127.0.0.1:8000/api";
+
+const BACKEND_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
+
+function resolveDeliveryAssetUrl(url?: unknown): string {
+  if (typeof url !== "string" || !url.trim()) return "";
+  const trimmed = url.trim();
+  if (trimmed.startsWith("data:") || trimmed.startsWith("blob:")) return trimmed;
+  const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    return `${BACKEND_ORIGIN}${localMatch[3] || ""}`;
+  }
+  if (trimmed.startsWith("/storage/") || trimmed.startsWith("/api/branding/") || trimmed.startsWith("/branding/")) {
+    return `${BACKEND_ORIGIN}${trimmed}`;
+  }
+  if (typeof window !== "undefined" && window.location.protocol === "https:" && trimmed.startsWith("http://")) {
+    return `https://${trimmed.slice(7)}`;
+  }
+  return trimmed;
+}
 
 export function DeliveryBrandingProvider({ children }: { children: React.ReactNode }) {
   const [branding, setBranding] = useState<DeliveryBrandingContextValue>(defaultBranding);
@@ -45,7 +64,12 @@ export function DeliveryBrandingProvider({ children }: { children: React.ReactNo
       const cached = localStorage.getItem("multani_delivery_branding");
       if (cached) {
         const parsed = JSON.parse(cached);
-        setBranding({ ...defaultBranding, ...parsed });
+        setBranding({
+          ...defaultBranding,
+          ...parsed,
+          brandLogo: resolveDeliveryAssetUrl(parsed.brandLogo),
+          brandFavicon: resolveDeliveryAssetUrl(parsed.brandFavicon),
+        });
       } else {
         const savedName = localStorage.getItem("delivery-brand-name");
         if (savedName) {
@@ -68,19 +92,21 @@ export function DeliveryBrandingProvider({ children }: { children: React.ReactNo
           data.delivery_brand_name ||
           (data.app_name ? `${data.app_name} Delivery` : "Delivery");
 
-        const resolvedLogo =
+        const resolvedLogo = resolveDeliveryAssetUrl(
           data.app_logo ||
-          data.logo_url ||
-          data.logo ||
-          data.restaurantLogo ||
-          "";
+            data.logo_url ||
+            data.logo ||
+            data.restaurantLogo ||
+            "",
+        );
 
-        const resolvedFavicon =
+        const resolvedFavicon = resolveDeliveryAssetUrl(
           data.app_favicon ||
-          data.favicon_url ||
-          data.favicon ||
-          resolvedLogo ||
-          "";
+            data.favicon_url ||
+            data.favicon ||
+            resolvedLogo ||
+            "",
+        );
 
         const newBranding: DeliveryBrandingContextValue = {
           deliveryBrandName: resolvedDeliveryBrandName,

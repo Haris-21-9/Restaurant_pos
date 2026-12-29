@@ -18,7 +18,7 @@ export async function GET() {
 
   const envBackend = process.env.NEXT_PUBLIC_BACKEND_URL;
   const backendBase =
-    envBackend && (!process.env.VERCEL || !envBackend.includes('127.0.0.1'))
+    envBackend && (!process.env.VERCEL || (!envBackend.includes('127.0.0.1') && !envBackend.includes('localhost')))
       ? envBackend
       : process.env.VERCEL
         ? 'https://restaurant-backend-iota.vercel.app'
@@ -39,12 +39,23 @@ export async function GET() {
       const data = await response.json();
       const resolveAsset = (url?: string) => {
         if (!url) return '';
-        if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
-          return url;
+        const trimmed = url.trim();
+        if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+          return trimmed;
         }
-        const clean = url.startsWith('/') ? url : `/${url}`;
-        if (clean.startsWith('/storage/')) {
-          return `${backendBase.replace(/\/$/, '')}${clean}`;
+        const normalizedBase = backendBase.replace(/\/$/, '');
+        const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+        if (localMatch) {
+          return `${normalizedBase}${localMatch[3] || ''}`;
+        }
+        if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+          return normalizedBase.startsWith('https://') && trimmed.startsWith('http://')
+            ? `https://${trimmed.slice(7)}`
+            : trimmed;
+        }
+        const clean = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+        if (clean.startsWith('/storage/') || clean.startsWith('/api/branding/') || clean.startsWith('/branding/')) {
+          return `${normalizedBase}${clean}`;
         }
         return clean;
       };

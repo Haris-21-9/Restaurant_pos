@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { fetcher, API_BASE } from "@/lib/fetcher";
+import { resolveBrandAssetUrl } from "@/lib/brandAsset";
 import { Button } from "@/components/ui/button";
 import { LiveBrowserPreview } from "./LiveBrowserPreview";
 import "./GlobalSettingsPage.css";
@@ -98,8 +99,10 @@ export function GlobalSettingsPage() {
         setDeliveryBrandName(`${settings.app_name} Delivery`);
       }
       if (settings.app_logo && !logoFile) {
-        setLogoPreview(settings.app_logo);
-        setFaviconPreview(settings.app_favicon || settings.app_logo);
+        const safeLogo = resolveBrandAssetUrl(settings.app_logo);
+        const safeFavicon = resolveBrandAssetUrl(settings.app_favicon || safeLogo);
+        setLogoPreview(safeLogo);
+        setFaviconPreview(safeFavicon);
       }
       if (settings.currency) setCurrency(settings.currency);
       if (settings.tax_rate !== undefined) setTaxRate(String(settings.tax_rate));
@@ -200,8 +203,8 @@ export function GlobalSettingsPage() {
 
       // Clear local file buffers since they are now persisted
       setLogoFile(null);
-      const activeLogo = result.settings?.app_logo || logoPreview;
-      const activeFavicon = result.settings?.app_favicon || activeLogo;
+      const activeLogo = resolveBrandAssetUrl(result.settings?.app_logo || result.app_logo) || logoPreview;
+      const activeFavicon = resolveBrandAssetUrl(result.settings?.app_favicon || result.app_favicon || activeLogo) || activeLogo;
       if (activeLogo) setLogoPreview(activeLogo);
       if (activeFavicon) setFaviconPreview(activeFavicon);
 
@@ -256,8 +259,8 @@ export function GlobalSettingsPage() {
       setManagerBrandName(settings.manager_brand_name || `${settings.app_name || "Multani POS"} Manager`);
       setDeliveryBrandName(settings.delivery_brand_name || `${settings.app_name || "Multani POS"} Delivery`);
       setLogoFile(null);
-      setLogoPreview(settings.app_logo || "");
-      setFaviconPreview(settings.app_favicon || settings.app_logo || "");
+      setLogoPreview(resolveBrandAssetUrl(settings.app_logo) || "");
+      setFaviconPreview(resolveBrandAssetUrl(settings.app_favicon || settings.app_logo) || "");
       setCurrency(settings.currency || "Rs. ");
       setTaxRate(String(settings.tax_rate ?? "5.0"));
       toast.info("Form reverted to current database values.");

@@ -11,16 +11,147 @@ use Illuminate\Support\Facades\Cache;
 class SettingsController extends Controller
 {
     /**
+     * Resolve the active public base URL of this backend service without leaking localhost in production.
+     */
+    protected function resolveAppUrl(Request $request): string
+    {
+        $forwardedHost = trim((string) $request->header('x-forwarded-host', ''));
+        $host = $forwardedHost !== '' ? $forwardedHost : $request->getHttpHost();
+
+        if ($host !== '' && !str_starts_with($host, ':')) {
+            $forwardedProto = strtolower(trim((string) $request->header('x-forwarded-proto', '')));
+            $scheme = $forwardedProto !== '' ? $forwardedProto : ($request->isSecure() ? 'https' : 'http');
+            if (str_ends_with($host, '.vercel.app') || getenv('VERCEL')) {
+                $scheme = 'https';
+            }
+            return rtrim("{$scheme}://{$host}", '/');
+        }
+
+        $configured = rtrim((string) config('app.url', 'http://127.0.0.1:8000'), '/');
+        if (getenv('VERCEL') && (str_contains($configured, 'localhost') || str_contains($configured, '127.0.0.1'))) {
+            return 'https://restaurant-backend-iota.vercel.app';
+        }
+        return $configured;
+    }
+
+    /**
+     * Rewrite legacy localhost/127.0.0.1 or relative asset URLs to the active backend origin.
+     */
+    protected function normalizeAssetUrl(?string $url, string $appUrl, string $fallbackPath): string
+    {
+        $trimmed = trim((string) ($url ?? ''));
+        if ($trimmed === '') {
+            return $appUrl . $fallbackPath;
+        }
+        if (str_starts_with($trimmed, 'data:') || str_starts_with($trimmed, 'blob:')) {
+            return $trimmed;
+        }
+        if (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?(/.*)?$#i', $trimmed, $matches)) {
+            $path = $matches[3] ?? $fallbackPath;
+            return $appUrl . ($path !== '' ? $path : $fallbackPath);
+        }
+        if (str_starts_with($trimmed, '/')) {
+            return $appUrl . $trimmed;
+        }
+        if (str_starts_with($appUrl, 'https://') && str_starts_with($trimmed, 'http://')) {
+            return 'https://' . substr($trimmed, 7);
+        }
+        return $trimmed;
+    }
+
+    /**
+     * Encode an uploaded image file as a base64 data URI for persistent DB storage across serverless invocations.
+     */
+    protected function encodeUploadedFileToDataUri(\Illuminate\Http\UploadedFile $file): ?string
+    {
+        $realPath = $file->getRealPath();
+        if (!$realPath || !is_readable($realPath)) {
+            return null;
+        }
+        $bytes = @file_get_contents($realPath);
+        if ($bytes === false || $bytes === '') {
+            return null;
+        }
+        $ext = strtolower($file->getClientOriginalExtension() ?: '');
+        $mimeMap = [
+            'jfif' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'jpg'  => 'image/jpeg',
+            'png'  => 'image/png',
+            'webp' => 'image/webp',
+            'gif'  => 'image/gif',
+            'svg'  => 'image/svg+xml',
+            'ico'  => 'image/x-icon',
+        ];
+        $mime = $mimeMap[$ext] ?? ($file->getMimeType() ?: 'image/png');
+        return 'data:' . $mime . ';base64,' . base64_encode($bytes);
+    }
+
+    /**
+     * Serve the current brand logo or favicon directly from DB-backed base64 data or committed static branding.
+     */
+    public function brandingAsset(string $type)
+    {
+        $isFavicon = $type === 'favicon';
+        $dataKey = $isFavicon ? 'app_favicon_data' : 'app_logo_data';
+
+        $corsHeaders = [
+            'Access-Control-Allow-Origin' => '*',
+            'Access-Control-Allow-Methods' => 'GET, HEAD, OPTIONS',
+            'Access-Control-Allow-Headers' => '*',
+            'Cache-Control' => 'public, max-age=3600',
+        ];
+
+        $dataUri = Cache::remember("branding_asset_{$type}", 60, function () use ($dataKey) {
+            return Setting::get($dataKey);
+        });
+
+        if (is_string($dataUri) && preg_match('/^data:([^;]+);base64,(.+)$/', $dataUri, $matches)) {
+            $binary = base64_decode($matches[2], true);
+            if ($binary !== false) {
+                return response($binary, 200, array_merge($corsHeaders, [
+                    'Content-Type' => $matches[1],
+                ]));
+            }
+        }
+
+        $fallbackCandidates = $isFavicon
+            ? [public_path('branding/favicon.jfif'), public_path('branding/favicon.ico'), public_path('favicon.ico')]
+            : [public_path('branding/logo.jfif'), public_path('branding/logo.svg'), public_path('favicon.ico')];
+
+        foreach ($fallbackCandidates as $filePath) {
+            if (file_exists($filePath)) {
+                $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+                $mime = match ($ext) {
+                    'svg' => 'image/svg+xml',
+                    'ico' => 'image/x-icon',
+                    'png' => 'image/png',
+                    'webp' => 'image/webp',
+                    default => 'image/jpeg',
+                };
+                return response()->file($filePath, array_merge($corsHeaders, [
+                    'Content-Type' => $mime,
+                ]));
+            }
+        }
+
+        abort(404);
+    }
+
+    /**
      * Return key-value object of all global settings.
      */
-    public function index()
+    public function index(Request $request)
     {
         // Cache for 30s to avoid repeated remote DB latency from multiple polling terminals
         $settings = Cache::remember('global_branding_settings', 30, function () {
             return Setting::getAllKeyValue();
         });
 
-        $appUrl = rtrim(config('app.url', 'http://127.0.0.1:8000'), '/');
+        // Strip large base64 blobs from JSON settings payload
+        unset($settings['app_logo_data'], $settings['app_favicon_data']);
+
+        $appUrl = $this->resolveAppUrl($request);
 
         // Apply defaults if not set in DB
         if (!isset($settings['app_name']) || $settings['app_name'] === '') {
@@ -47,32 +178,40 @@ class SettingsController extends Controller
         if (!isset($settings['delivery_brand_name']) || $settings['delivery_brand_name'] === '') {
             $settings['delivery_brand_name'] = ($settings['app_name'] ?? 'Multani POS') . ' Delivery';
         }
-        if (!isset($settings['manager_logo']) || $settings['manager_logo'] === '') {
-            $settings['manager_logo'] = $settings['app_logo'];
-        }
-        if (!isset($settings['app_logo']) || $settings['app_logo'] === '') {
-            $settings['app_logo'] = $appUrl . '/storage/branding/logo.svg';
-        }
-        if (!isset($settings['app_favicon']) || $settings['app_favicon'] === '') {
-            $settings['app_favicon'] = $settings['app_logo'];
-        }
+
+        $settings['app_logo'] = $this->normalizeAssetUrl(
+            $settings['app_logo'] ?? '',
+            $appUrl,
+            '/branding/logo.jfif'
+        );
+        $settings['app_favicon'] = $this->normalizeAssetUrl(
+            ($settings['app_favicon'] ?? '') !== '' ? $settings['app_favicon'] : $settings['app_logo'],
+            $appUrl,
+            '/branding/favicon.jfif'
+        );
+        $settings['manager_logo'] = $this->normalizeAssetUrl(
+            ($settings['manager_logo'] ?? '') !== '' ? $settings['manager_logo'] : $settings['app_logo'],
+            $appUrl,
+            '/branding/logo.jfif'
+        );
 
         // Full aliases so every frontend (POS, Kitchen, Login, Admin) receives matching keys
         $response = array_merge($settings, [
-            'pos_brand_name'     => $settings['pos_brand_name'],
-            'kitchen_brand_name' => $settings['kitchen_brand_name'],
-            'kds_brand_name'     => $settings['kitchen_brand_name'],
-            'login_brand_name'   => $settings['login_brand_name'],
-            'manager_brand_name' => $settings['manager_brand_name'],
-            'manager_logo'       => $settings['app_logo'],
-            'logo_url'        => $settings['app_logo'],
-            'logo'            => $settings['app_logo'],
-            'restaurantLogo'  => $settings['app_logo'],
-            'favicon_url'     => $settings['app_favicon'],
-            'favicon'         => $settings['app_favicon'],
-            'restaurant_name' => $settings['app_name'],
-            'restaurantName'  => $settings['app_name'],
-            'name'            => $settings['app_name'],
+            'pos_brand_name'      => $settings['pos_brand_name'],
+            'kitchen_brand_name'  => $settings['kitchen_brand_name'],
+            'kds_brand_name'      => $settings['kitchen_brand_name'],
+            'login_brand_name'    => $settings['login_brand_name'],
+            'manager_brand_name'  => $settings['manager_brand_name'],
+            'delivery_brand_name' => $settings['delivery_brand_name'],
+            'manager_logo'        => $settings['manager_logo'],
+            'logo_url'            => $settings['app_logo'],
+            'logo'                => $settings['app_logo'],
+            'restaurantLogo'      => $settings['app_logo'],
+            'favicon_url'         => $settings['app_favicon'],
+            'favicon'             => $settings['app_favicon'],
+            'restaurant_name'     => $settings['app_name'],
+            'restaurantName'      => $settings['app_name'],
+            'name'                => $settings['app_name'],
         ]);
 
         return response()->json($response);
@@ -84,22 +223,22 @@ class SettingsController extends Controller
     public function update(Request $request)
     {
         $request->validate([
-            'app_name'           => 'nullable|string|max:100',
-            'pos_brand_name'     => 'nullable|string|max:100',
-            'kitchen_brand_name' => 'nullable|string|max:100',
-            'login_brand_name'   => 'nullable|string|max:100',
-            'manager_brand_name' => 'nullable|string|max:100',
+            'app_name'            => 'nullable|string|max:100',
+            'pos_brand_name'      => 'nullable|string|max:100',
+            'kitchen_brand_name'  => 'nullable|string|max:100',
+            'login_brand_name'    => 'nullable|string|max:100',
+            'manager_brand_name'  => 'nullable|string|max:100',
             'delivery_brand_name' => 'nullable|string|max:100',
-            'manager_logo'       => 'nullable',
-            'kds_brand_name'     => 'nullable|string|max:100',
-            'app_logo'       => 'nullable',
-            'app_favicon'    => 'nullable',
-            'tax_rate'       => 'nullable|numeric|min:0|max:100',
-            'currency'       => 'nullable|string|max:10',
-            'restaurant_name'=> 'nullable|string|max:100',
+            'manager_logo'        => 'nullable',
+            'kds_brand_name'      => 'nullable|string|max:100',
+            'app_logo'            => 'nullable',
+            'app_favicon'         => 'nullable',
+            'tax_rate'            => 'nullable|numeric|min:0|max:100',
+            'currency'            => 'nullable|string|max:10',
+            'restaurant_name'     => 'nullable|string|max:100',
         ]);
 
-        $appUrl = rtrim(config('app.url', 'http://127.0.0.1:8000'), '/');
+        $appUrl = $this->resolveAppUrl($request);
 
         // Update Application Name & Restaurant Name
         if ($request->filled('app_name')) {
@@ -132,30 +271,46 @@ class SettingsController extends Controller
             Setting::set('delivery_brand_name', $request->input('delivery_brand_name') ?: ($request->input('app_name') ? $request->input('app_name') . ' Delivery' : 'Multani Delivery'));
         }
 
-        
+        $version = time();
 
         // Handle Main Logo File Upload or URL
-        // When logo is added, sync it to browser logo (favicon) as well!
+        // Store image bytes in DB + relative /api/branding/logo path so local and Vercel never diverge
         if ($request->hasFile('app_logo')) {
             $file = $request->file('app_logo');
             $extension = $file->getClientOriginalExtension() ?: 'png';
-            $filename = 'logo_' . time() . '_' . uniqid() . '.' . $extension;
-            $path = $file->storeAs('branding', $filename, 'public');
-            $logoUrl = $appUrl . '/storage/' . $path;
-            Setting::set('app_logo', $logoUrl);
-            Setting::set('manager_logo', $logoUrl);
+
+            $dataUri = $this->encodeUploadedFileToDataUri($file);
+            if ($dataUri !== null) {
+                Setting::set('app_logo_data', $dataUri);
+                if (!$request->hasFile('app_favicon')) {
+                    Setting::set('app_favicon_data', $dataUri);
+                }
+            }
+
+            try {
+                $filename = 'logo_' . $version . '_' . uniqid() . '.' . $extension;
+                $file->storeAs('branding', $filename, 'public');
+            } catch (\Throwable $e) {
+                // Ignore local filesystem write errors on read-only serverless environments
+            }
+
+            $relativeLogoPath = '/api/branding/logo?v=' . $version;
+            Setting::set('app_logo', $relativeLogoPath);
+            Setting::set('manager_logo', $relativeLogoPath);
 
             // Automatically sync logo as browser favicon unless user uploaded a separate favicon
             if (!$request->hasFile('app_favicon')) {
-                Setting::set('app_favicon', $logoUrl);
+                Setting::set('app_favicon', '/api/branding/favicon?v=' . $version);
             }
 
-            // Sync static files to POS and Login frontends directly
+            // Sync static files to POS and Login frontends directly on local dev
             $this->syncStaticBrandIcons($file->getRealPath(), $extension);
         } elseif ($request->filled('app_logo') && is_string($request->input('app_logo')) && filter_var($request->input('app_logo'), FILTER_VALIDATE_URL)) {
-            Setting::set('app_logo', $request->input('app_logo'));
+            $sanitizedLogo = $this->normalizeAssetUrl($request->input('app_logo'), $appUrl, '/branding/logo.jfif');
+            Setting::set('app_logo', $sanitizedLogo);
+            Setting::set('manager_logo', $sanitizedLogo);
             if (!$request->hasFile('app_favicon') && !$request->filled('app_favicon')) {
-                Setting::set('app_favicon', $request->input('app_logo'));
+                Setting::set('app_favicon', $sanitizedLogo);
             }
         }
 
@@ -163,13 +318,23 @@ class SettingsController extends Controller
         if ($request->hasFile('app_favicon')) {
             $file = $request->file('app_favicon');
             $extension = $file->getClientOriginalExtension() ?: 'ico';
-            $filename = 'favicon_' . time() . '_' . uniqid() . '.' . $extension;
-            $path = $file->storeAs('branding', $filename, 'public');
-            $faviconUrl = $appUrl . '/storage/' . $path;
-            Setting::set('app_favicon', $faviconUrl);
+
+            $dataUri = $this->encodeUploadedFileToDataUri($file);
+            if ($dataUri !== null) {
+                Setting::set('app_favicon_data', $dataUri);
+            }
+
+            try {
+                $filename = 'favicon_' . $version . '_' . uniqid() . '.' . $extension;
+                $file->storeAs('branding', $filename, 'public');
+            } catch (\Throwable $e) {
+                // Ignore local filesystem write errors on read-only serverless environments
+            }
+
+            Setting::set('app_favicon', '/api/branding/favicon?v=' . $version);
             $this->syncStaticBrandIcons($file->getRealPath(), $extension);
         } elseif ($request->filled('app_favicon') && is_string($request->input('app_favicon')) && filter_var($request->input('app_favicon'), FILTER_VALIDATE_URL)) {
-            Setting::set('app_favicon', $request->input('app_favicon'));
+            Setting::set('app_favicon', $this->normalizeAssetUrl($request->input('app_favicon'), $appUrl, '/branding/favicon.jfif'));
         }
 
         // Other supported settings
@@ -180,25 +345,32 @@ class SettingsController extends Controller
             Setting::set('currency', (string) $request->input('currency'));
         }
 
-        // Invalidate settings cache
+        // Invalidate settings & branding caches
         Cache::forget('global_branding_settings');
+        Cache::forget('branding_asset_logo');
+        Cache::forget('branding_asset_favicon');
 
         $allSettings = Setting::getAllKeyValue();
+        unset($allSettings['app_logo_data'], $allSettings['app_favicon_data']);
+
+        $allSettings['app_logo'] = $this->normalizeAssetUrl($allSettings['app_logo'] ?? '', $appUrl, '/branding/logo.jfif');
+        $allSettings['app_favicon'] = $this->normalizeAssetUrl($allSettings['app_favicon'] ?? $allSettings['app_logo'], $appUrl, '/branding/favicon.jfif');
+        $allSettings['manager_logo'] = $this->normalizeAssetUrl($allSettings['manager_logo'] ?? $allSettings['app_logo'], $appUrl, '/branding/logo.jfif');
 
         return response()->json([
-            'message'         => 'Brand settings updated successfully',
-            'settings'        => $allSettings,
-            'app_logo'        => $allSettings['app_logo'] ?? '',
-            'app_favicon'     => $allSettings['app_favicon'] ?? '',
-            'logo_url'        => $allSettings['app_logo'] ?? '',
-            'favicon_url'     => $allSettings['app_favicon'] ?? '',
+            'message'             => 'Brand settings updated successfully',
+            'settings'            => $allSettings,
+            'app_logo'            => $allSettings['app_logo'],
+            'app_favicon'         => $allSettings['app_favicon'],
+            'logo_url'            => $allSettings['app_logo'],
+            'favicon_url'         => $allSettings['app_favicon'],
             'pos_brand_name'      => $allSettings['pos_brand_name'] ?? '',
             'kitchen_brand_name'  => $allSettings['kitchen_brand_name'] ?? ($allSettings['kds_brand_name'] ?? ''),
             'kds_brand_name'      => $allSettings['kitchen_brand_name'] ?? ($allSettings['kds_brand_name'] ?? ''),
             'login_brand_name'    => $allSettings['login_brand_name'] ?? '',
             'manager_brand_name'  => $allSettings['manager_brand_name'] ?? ($allSettings['app_name'] ? $allSettings['app_name'] . ' Manager' : 'Multani Manager'),
             'delivery_brand_name' => $allSettings['delivery_brand_name'] ?? ($allSettings['app_name'] ? $allSettings['app_name'] . ' Delivery' : 'Multani Delivery'),
-            'manager_logo'        => $allSettings['manager_logo'] ?? ($allSettings['app_logo'] ?? ''),
+            'manager_logo'        => $allSettings['manager_logo'],
             ...$allSettings
         ]);
     }

@@ -17,6 +17,7 @@ import {
   RefreshCw,
   LogOut,
 } from 'lucide-react';
+import { resolveKitchenAssetUrl } from '@/components/KitchenBrandingProvider';
 
 export type KitchenViewType =
   | 'kds'
@@ -73,7 +74,7 @@ export default function KitchenSidebar({
   useEffect(() => {
     setIsSidebarMounted(true);
     try {
-      const savedLogo = localStorage.getItem('kds_brand_logo');
+      const savedLogo = resolveKitchenAssetUrl(localStorage.getItem('kds_brand_logo'));
       if (savedLogo) setLiveBrandLogo((prev) => prev || savedLogo);
       const savedName = localStorage.getItem('kds_brand_name');
       if (savedName) setLiveBrandName((prev) => prev || savedName);
@@ -97,7 +98,7 @@ export default function KitchenSidebar({
           process.env.VITE_API_BASE_URL;
         const isVercel = window.location.hostname.endsWith('.vercel.app');
         const apiBase =
-          envApiBase && (!isVercel || !envApiBase.includes('127.0.0.1'))
+          envApiBase && (!isVercel || (!envApiBase.includes('127.0.0.1') && !envApiBase.includes('localhost')))
             ? envApiBase
             : isVercel
               ? 'https://restaurant-backend-iota.vercel.app/api'
@@ -118,7 +119,7 @@ export default function KitchenSidebar({
           (s.app_name ? `${s.app_name} Kitchen` : '') ||
           'Kitchen Display';
         const resolvedParent = s.restaurant_name || s.app_name || 'Restaurant POS';
-        const resolvedLogo = s.app_logo || s.logo_url || s.logo || s.restaurantLogo || '';
+        const resolvedLogo = resolveKitchenAssetUrl(s.app_logo || s.logo_url || s.logo || s.restaurantLogo || '');
 
         setLiveBrandName((prev: string) => brandName || prev || resolvedName);
         setLiveParentName((prev: string) => parentAppName || prev || resolvedParent);

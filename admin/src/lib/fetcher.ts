@@ -1,6 +1,7 @@
 // SWR Reusable Fetcher Utility with Laravel Sanctum Bearer Token Support and Supabase Fallback
 import { supabase } from "./supabase";
 import { API_BASE, isBackendOnline, markBackendOffline, markBackendOnline } from "./circuitBreaker";
+import { normalizeSettingsAssets } from "./brandAsset";
 
 export { API_BASE };
 
@@ -99,7 +100,7 @@ export async function fetcher<T = any>(endpointOrUrl: string): Promise<T> {
             if (row.key) acc[row.key] = row.value;
             return acc;
           }, {});
-          return mapped as unknown as T;
+          return normalizeSettingsAssets(mapped) as unknown as T;
         }
         return {
           app_name: "Restaurant",
@@ -176,7 +177,11 @@ export async function fetcher<T = any>(endpointOrUrl: string): Promise<T> {
     return {} as T;
   }
 
-  return response.json();
+  const data = await response.json();
+  if (cleanEndpoint === "/settings" || cleanEndpoint.endsWith("/settings")) {
+    return normalizeSettingsAssets(data) as T;
+  }
+  return data;
 }
 
 export default fetcher;

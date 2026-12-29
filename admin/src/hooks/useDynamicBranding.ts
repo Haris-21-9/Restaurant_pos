@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import { useEffect } from "react";
 import { fetcher } from "@/lib/fetcher";
+import { resolveBrandAssetUrl } from "@/lib/brandAsset";
 
 export interface DynamicSettings {
   app_name?: string;
@@ -32,6 +33,14 @@ export function useDynamicBranding() {
   useEffect(() => {
     if (!settings) return;
 
+    const resolvedLogo = resolveBrandAssetUrl(
+      settings.app_logo || settings.logo_url || settings.logo || settings.restaurantLogo,
+    );
+    const resolvedFavicon = resolveBrandAssetUrl(
+      settings.app_favicon || settings.favicon_url || settings.favicon || resolvedLogo,
+      "/favicon.ico",
+    );
+
     // 1. Maintain "Admin dashboard" title on dashboard instead of overriding with store app_name
     if (typeof window !== "undefined") {
       const isDashboard = window.location.pathname === "/" || window.location.pathname === "";
@@ -40,19 +49,21 @@ export function useDynamicBranding() {
       }
     }
 
-    if (settings.app_name) {
+    if (settings.app_name || resolvedLogo) {
       // Persist and broadcast branding changes for immediate shell brand sync
       if (typeof window !== "undefined") {
         try {
-          localStorage.setItem("website-brand-name", settings.app_name);
-          if (settings.app_logo) {
-            localStorage.setItem("website-brand-logo", settings.app_logo);
+          if (settings.app_name) {
+            localStorage.setItem("website-brand-name", settings.app_name);
+          }
+          if (resolvedLogo) {
+            localStorage.setItem("website-brand-logo", resolvedLogo);
           }
           window.dispatchEvent(
             new CustomEvent("website-branding-change", {
               detail: {
                 brandName: settings.app_name,
-                logoUrl: settings.app_logo,
+                logoUrl: resolvedLogo,
               },
             }),
           );
@@ -63,14 +74,14 @@ export function useDynamicBranding() {
     }
 
     // 2. Dynamically update <link rel="icon">
-    if (settings.app_favicon) {
+    if (resolvedFavicon) {
       let link: HTMLLinkElement | null = document.querySelector("link[rel*='icon']");
       if (!link) {
         link = document.createElement("link");
         link.rel = "icon";
         document.head.appendChild(link);
       }
-      link.href = settings.app_favicon;
+      link.href = resolvedFavicon;
     }
   }, [settings]);
 

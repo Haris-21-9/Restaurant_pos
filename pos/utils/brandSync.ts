@@ -65,14 +65,20 @@ export const DEFAULT_BRAND_SETTINGS: BrandSettings = {
 
 export function resolveBrandAssetUrl(url?: string | null): string {
   if (!url) return '';
-  let sanitized = url;
-  // Strip dead port 8000 prefixes if stored in local storage
-  if (sanitized.includes('127.0.0.1:8000') || sanitized.includes('localhost:8000')) {
-    sanitized = sanitized.replace(/https?:\/\/(127\.0\.0\.1|localhost):8000/, '');
+  let sanitized = url.trim();
+  if (sanitized.startsWith('data:') || sanitized.startsWith('blob:')) return sanitized;
+  // Strip dead localhost/127.0.0.1 port 8000 prefixes if stored in local storage so Next.js rewrites handle them
+  const localMatch = sanitized.match(/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    sanitized = localMatch[3] || '';
   }
-  if (sanitized.startsWith('http://') || sanitized.startsWith('https://') || sanitized.startsWith('data:')) {
+  if (typeof window !== 'undefined' && window.location.protocol === 'https:' && sanitized.startsWith('http://')) {
+    return `https://${sanitized.slice(7)}`;
+  }
+  if (sanitized.startsWith('http://') || sanitized.startsWith('https://')) {
     return sanitized;
   }
+  if (!sanitized) return '';
   const clean = sanitized.startsWith('/') ? sanitized : `/${sanitized}`;
   return clean;
 }
@@ -119,7 +125,8 @@ export function updateBrowserFavicon(iconUrl: string) {
   if (typeof window === 'undefined' || !iconUrl) return;
   try {
     // Safely update existing icon links without removing them to prevent React reconciliation crashes
-    const cleanUrl = iconUrl.includes('?') ? iconUrl : `${iconUrl}?v=${Date.now()}`;
+    const isInlineOrBlob = iconUrl.startsWith('data:') || iconUrl.startsWith('blob:');
+    const cleanUrl = isInlineOrBlob || iconUrl.includes('?') ? iconUrl : `${iconUrl}?v=${Date.now()}`;
     const lower = iconUrl.toLowerCase();
     let mimeType = 'image/png';
     if (lower.includes('.svg')) mimeType = 'image/svg+xml';

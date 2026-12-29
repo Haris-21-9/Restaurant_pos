@@ -8,11 +8,30 @@ const isVercelHost =
     ? window.location.hostname.endsWith(".vercel.app")
     : Boolean(process.env.VERCEL);
 const API_BASE =
-  envApiBase && (!isVercelHost || !envApiBase.includes("127.0.0.1"))
+  envApiBase && (!isVercelHost || (!envApiBase.includes("127.0.0.1") && !envApiBase.includes("localhost")))
     ? envApiBase
     : isVercelHost
       ? "https://restaurant-backend-iota.vercel.app/api"
       : "http://127.0.0.1:8000/api";
+
+const BACKEND_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
+
+export function resolveKitchenAssetUrl(url?: unknown): string {
+  if (typeof url !== "string" || !url.trim()) return "";
+  const trimmed = url.trim();
+  if (trimmed.startsWith("data:") || trimmed.startsWith("blob:")) return trimmed;
+  const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
+  if (localMatch) {
+    return `${BACKEND_ORIGIN}${localMatch[3] || ""}`;
+  }
+  if (trimmed.startsWith("/storage/") || trimmed.startsWith("/api/branding/") || trimmed.startsWith("/branding/")) {
+    return `${BACKEND_ORIGIN}${trimmed}`;
+  }
+  if (typeof window !== "undefined" && window.location.protocol === "https:" && trimmed.startsWith("http://")) {
+    return `https://${trimmed.slice(7)}`;
+  }
+  return trimmed;
+}
 
 export function KitchenBrandingProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -36,11 +55,12 @@ export function KitchenBrandingProvider({ children }: { children: React.ReactNod
         document.title = settings.kitchen_brand_name || kitchenTitle;
 
         // 2. Dynamically pull global app_favicon for browser tab icon
-        const fav =
+        const fav = resolveKitchenAssetUrl(
           settings.app_favicon ||
-          settings.favicon_url ||
-          settings.favicon ||
-          settings.app_logo;
+            settings.favicon_url ||
+            settings.favicon ||
+            settings.app_logo,
+        );
         if (fav) {
           try {
             localStorage.setItem("kds_brand_favicon", fav);
