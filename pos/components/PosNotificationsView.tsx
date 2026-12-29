@@ -97,7 +97,7 @@ export default function PosNotificationsView() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.15 }}
-      className="max-w-4xl space-y-4 pb-12 select-none"
+      className="w-full max-w-5xl mx-auto space-y-4 pb-12 select-none"
     >
       {/* 1. Header with Breadcrumb & Action Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 dark:border-slate-800">

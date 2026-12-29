@@ -831,7 +831,7 @@ function PosTerminalContent({ defaultTab }: { defaultTab?: NavbarTab }) {
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
-                  className="space-y-4 max-w-6xl pb-10"
+                  className="space-y-4 w-full max-w-7xl mx-auto pb-10"
                 >
                   {/* Summary Metric Stats Row */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1081,7 +1081,7 @@ function PosTerminalContent({ defaultTab }: { defaultTab?: NavbarTab }) {
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
-                  className="space-y-4 max-w-6xl pb-10"
+                  className="space-y-4 w-full max-w-7xl mx-auto pb-10"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-3 dark:border-slate-800">
                     <div className="flex items-center gap-2.5">
@@ -1232,7 +1232,7 @@ function PosTerminalContent({ defaultTab }: { defaultTab?: NavbarTab }) {
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
-                  className="space-y-4 max-w-6xl pb-10"
+                  className="space-y-4 w-full max-w-7xl mx-auto pb-10"
                 >
                   {/* Table Management Top Bar & Metrics */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1438,13 +1438,15 @@ function PosTerminalContent({ defaultTab }: { defaultTab?: NavbarTab }) {
             </AnimatePresence>
           </div>
 
-          {/* 3. Rightmost Column: SanPOS Order Ticket Sidebar */}
-          <OrderTicket
-            onOrderSuccess={() => {
-              mutateProducts();
-              mutateOrders();
-            }}
-          />
+          {/* 3. Rightmost Column: SanPOS Order Ticket Sidebar (only visible on Menu/POS view) */}
+          {activeNavbarTab === 'pos' && (
+            <OrderTicket
+              onOrderSuccess={() => {
+                mutateProducts();
+                mutateOrders();
+              }}
+            />
+          )}
         </div>
 
       {/* Global Thermal Receipt On-Screen Preview Modal */}

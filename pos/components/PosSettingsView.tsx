@@ -99,7 +99,7 @@ export default function PosSettingsView() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.15 }}
-      className="max-w-4xl space-y-6 pb-16 select-none"
+      className="w-full max-w-5xl mx-auto space-y-6 pb-16 select-none"
     >
       {/* 1. Header */}
       <div className="flex items-center gap-3 border-b border-slate-200/80 pb-4 dark:border-slate-800">
