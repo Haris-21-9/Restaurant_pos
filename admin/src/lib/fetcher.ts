@@ -299,14 +299,13 @@ export async function fetcher<T = any>(endpointOrUrl: string): Promise<T> {
         });
 
         const records = Object.values(merged).sort((a: any, b: any) => b.date.localeCompare(a.date));
-        let present = 0, late = 0, half = 0, leave = 0, absent = 0, worked = 0, leaveHrs = 0;
+        let present = 0, late = 0, half = 0, absent = 0, worked = 0, leaveHrs = 0;
         records.forEach((r: any) => {
           worked += Number(r.total_worked_hours || 0);
           leaveHrs += Number(r.leave_hours || 0);
           if (r.status === "Late") late++;
           else if (r.status === "Half Day") half++;
-          else if (r.status === "Full Day Leave") leave++;
-          else if (r.status === "Absent") absent++;
+          else if (r.status === "Full Day Leave" || r.status === "Absent") absent++;
           else present++;
         });
         const evalTotal = present + late;
@@ -319,7 +318,7 @@ export async function fetcher<T = any>(endpointOrUrl: string): Promise<T> {
             present_days: present,
             late_days: late,
             half_day_leaves: half,
-            full_day_leaves: leave,
+            full_day_leaves: 0,
             absent_days: absent,
             total_worked_hours: Number(worked.toFixed(2)),
             total_leave_hours: Number(leaveHrs.toFixed(2)),

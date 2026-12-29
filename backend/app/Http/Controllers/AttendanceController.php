@@ -553,8 +553,7 @@ class AttendanceController extends Controller
                 'Present', 'Active', 'On Break' => $presentCount++,
                 'Late'                          => $lateCount++,
                 'Half Day'                      => $halfDayCount++,
-                'Full Day Leave'                => $fullDayLeaves++,
-                'Absent'                        => $absentCount++,
+                'Full Day Leave', 'Absent'      => $absentCount++,
                 default                         => $presentCount++,
             };
         }
@@ -700,16 +699,22 @@ class AttendanceController extends Controller
         $attendance->user_id              = $user?->id ?? $attendance->user_id;
         $attendance->scheduled_start_time = $attendance->scheduled_start_time ?: $schedStart;
         $attendance->scheduled_end_time   = $attendance->scheduled_end_time ?: $schedEnd;
-        if ($signInObj) {
-            $attendance->sign_in_time = $signInObj;
+        if ($validated['status'] === 'Full Day Leave' || $validated['status'] === 'Absent') {
+            $attendance->sign_in_time = null;
+            $attendance->sign_out_time = null;
+        } else {
+            if ($signInObj) {
+                $attendance->sign_in_time = $signInObj;
+            }
+            if ($signOutObj) {
+                $attendance->sign_out_time = $signOutObj;
+            }
         }
-        if ($signOutObj) {
-            $attendance->sign_out_time = $signOutObj;
-        }
-        $attendance->status               = $validated['status'];
+        $normalizedStatus = $validated['status'] === 'Full Day Leave' ? 'Absent' : $validated['status'];
+        $attendance->status               = $normalizedStatus;
         $attendance->leave_hours          = $leaveHours;
         $attendance->total_worked_hours   = $workedHours;
-        $attendance->notes                = $validated['notes'] ?? ($attendance->notes ?: "Recorded {$validated['status']} by supervisor");
+        $attendance->notes                = $validated['notes'] ?? ($attendance->notes ?: "Recorded {$normalizedStatus} by supervisor");
         $attendance->save();
 
         return response()->json([

@@ -161,8 +161,7 @@ export async function GET(request: NextRequest) {
           totalLeave += Number(r.leave_hours || 0);
           if (r.status === 'Late') late++;
           else if (r.status === 'Half Day') halfDay++;
-          else if (r.status === 'Full Day Leave') fullLeave++;
-          else if (r.status === 'Absent') absent++;
+          else if (r.status === 'Full Day Leave' || r.status === 'Absent') absent++;
           else present++;
         });
 
@@ -429,33 +428,45 @@ export async function POST(request: NextRequest) {
 
     if (action === 'record-leave') {
       const targetDate = String(body.date || new Date().toISOString().slice(0, 10));
-      const leaveStatus = String(body.status || 'Full Day Leave');
-      let workedHrs = leaveStatus === 'Present' || leaveStatus === 'Late' ? 8 : leaveStatus === 'Half Day' ? 4 : 0;
-      const signInIso = body.sign_in_time ? new Date(`${targetDate}T${body.sign_in_time}`).toISOString() : null;
-      const signOutIso = body.sign_out_time ? new Date(`${targetDate}T${body.sign_out_time}`).toISOString() : null;
+      const rawStatus = String(body.status || 'Absent');
+      const normalizedStatus = rawStatus === 'Full Day Leave' ? 'Absent' : rawStatus;
+      let workedHrs = normalizedStatus === 'Present' || normalizedStatus === 'Late' ? 8 : normalizedStatus === 'Half Day' ? 4 : 0;
+      const isAbsent = normalizedStatus === 'Absent';
+      const signInIso = !isAbsent && body.sign_in_time ? new Date(`${targetDate}T${body.sign_in_time}`).toISOString() : null;
+      const signOutIso = !isAbsent && body.sign_out_time ? new Date(`${targetDate}T${body.sign_out_time}`).toISOString() : null;
       if (signInIso && signOutIso) {
         const diff = (new Date(signOutIso).getTime() - new Date(signInIso).getTime()) / 3600000;
         if (diff > 0) workedHrs = Number(diff.toFixed(2));
       }
-      const leaveHours = body.leave_hours ?? (leaveStatus === 'Full Day Leave' || leaveStatus === 'Absent' ? 8 : leaveStatus === 'Half Day' ? Math.max(0, 8 - workedHrs) : 0);
+      const leaveHours = body.leave_hours ?? (isAbsent ? 8 : normalizedStatus === 'Half Day' ? Math.max(0, 8 - workedHrs) : 0);
 
-      await supabase.from('attendances').upsert(
-        {
-          employee_id: Number(employeeId),
-          date: targetDate,
-          status: leaveStatus,
-          leave_hours: leaveHours,
-          total_worked_hours: workedHrs,
-          ...(signInIso ? { sign_in_time: signInIso } : {}),
-          ...(signOutIso ? { sign_out_time: signOutIso } : {}),
-          notes: body.notes || `Updated by Manager (${leaveStatus})`,
-        },
-        { onConflict: 'employee_id,date' }
-      );
+      const payloadRow = {
+        employee_id: Number(employeeId),
+        date: targetDate,
+        status: normalizedStatus,
+        leave_hours: leaveHours,
+        total_worked_hours: workedHrs,
+        sign_in_time: signInIso,
+        sign_out_time: signOutIso,
+        notes: body.notes || `Updated by Manager (${normalizedStatus})`,
+      };
+
+      const { data: existingRow } = await supabase
+        .from('attendances')
+        .select('id')
+        .eq('employee_id', Number(employeeId))
+        .eq('date', targetDate)
+        .maybeSingle();
+
+      if (existingRow?.id) {
+        await supabase.from('attendances').update(payloadRow).eq('id', existingRow.id);
+      } else {
+        await supabase.from('attendances').insert(payloadRow);
+      }
 
       return NextResponse.json({
         success: true,
-        message: `Marked ${targetDate} as ${leaveStatus}`,
+        message: `Marked ${targetDate} as ${normalizedStatus}`,
       });
     }
 

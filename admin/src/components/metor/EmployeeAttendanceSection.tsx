@@ -54,9 +54,9 @@ type DayStatus =
   | "break"
   | "late"
   | "half_day"
-  | "day_off"
   | "absent"
   | "weekend"
+  | "unlogged"
   | "scheduled";
 
 function formatLocalTime(iso?: string | null, fallback?: string | null): string | undefined {
@@ -105,7 +105,7 @@ export function EmployeeAttendanceSection({
 
   // Add / Update Attendance Form State
   const [entryStatus, setEntryStatus] = useState<
-    "Present" | "Late" | "Half Day" | "Full Day Leave" | "Absent"
+    "Present" | "Late" | "Half Day" | "Absent"
   >("Present");
   const [entryInTime, setEntryInTime] = useState<string>("09:00");
   const [entryOutTime, setEntryOutTime] = useState<string>("17:00");
@@ -141,7 +141,9 @@ export function EmployeeAttendanceSection({
     const rec = records.find((r) => r.date?.slice(0, 10) === selectedIsoDate);
     if (rec) {
       const st = rec.status;
-      if (st === "Late" || st === "Half Day" || st === "Full Day Leave" || st === "Absent") {
+      if (st === "Full Day Leave" || st === "Absent") {
+        setEntryStatus("Absent");
+      } else if (st === "Late" || st === "Half Day") {
         setEntryStatus(st);
       } else {
         setEntryStatus("Present");
@@ -188,11 +190,8 @@ export function EmployeeAttendanceSection({
               : `${todayRecord.status} (${Number(todayRecord.total_worked_hours || 0).toFixed(1)}h)`,
         };
       }
-      if (todayRecord.status === "Full Day Leave") {
-        return { time: "On Leave", sub: "Full Day Leave" };
-      }
-      if (todayRecord.status === "Absent") {
-        return { time: "Absent", sub: "Marked Absent" };
+      if (todayRecord.status === "Full Day Leave" || todayRecord.status === "Absent") {
+        return { time: "Absent", sub: "Absent / Leave" };
       }
     }
     if (isOnDuty) return { time: "Active", sub: "On Duty Today" };
@@ -263,12 +262,9 @@ export function EmployeeAttendanceSection({
         } else if (stLower.includes("late")) {
           status = "late";
           statusLabel = "Late";
-        } else if (stLower.includes("leave")) {
-          status = "day_off";
-          statusLabel = "Day Off";
-        } else if (stLower.includes("absent")) {
+        } else if (stLower.includes("leave") || stLower.includes("absent")) {
           status = "absent";
-          statusLabel = "Absent";
+          statusLabel = "Absent / Leave";
         }
         const hrsNum = Number(rec.total_worked_hours || 0);
         cells.push({
@@ -327,8 +323,8 @@ export function EmployeeAttendanceSection({
           isCurrentMonth: true,
           isToday,
           isWeekend: false,
-          status: isToday ? "scheduled" : "day_off",
-          statusLabel: isToday ? "Pending" : "Off / Unlogged",
+          status: isToday ? "scheduled" : "unlogged",
+          statusLabel: isToday ? "Pending" : "No Record",
           notes: isToday ? "Not clocked in yet today" : "No punch recorded",
         });
       }
@@ -400,42 +396,54 @@ export function EmployeeAttendanceSection({
       }
 
       if (!saved) {
+        const isAbsent = entryStatus === "Absent";
         let workedHrs =
           entryStatus === "Present" || entryStatus === "Late"
             ? 8
             : entryStatus === "Half Day"
             ? 4
             : 0;
-        const signInIso = includeTimes && entryInTime
-          ? new Date(`${selectedDay.isoDate}T${entryInTime}`).toISOString()
-          : null;
-        const signOutIso = includeTimes && entryOutTime
-          ? new Date(`${selectedDay.isoDate}T${entryOutTime}`).toISOString()
-          : null;
+        const signInIso =
+          !isAbsent && includeTimes && entryInTime
+            ? new Date(`${selectedDay.isoDate}T${entryInTime}`).toISOString()
+            : null;
+        const signOutIso =
+          !isAbsent && includeTimes && entryOutTime
+            ? new Date(`${selectedDay.isoDate}T${entryOutTime}`).toISOString()
+            : null;
         if (signInIso && signOutIso) {
           const diff = (new Date(signOutIso).getTime() - new Date(signInIso).getTime()) / 3600000;
           if (diff > 0) workedHrs = Number(diff.toFixed(2));
         }
-        const leaveHrs =
-          entryStatus === "Full Day Leave" || entryStatus === "Absent"
-            ? 8
-            : entryStatus === "Half Day"
-            ? Math.max(0, 8 - workedHrs)
-            : 0;
+        const leaveHrs = isAbsent
+          ? 8
+          : entryStatus === "Half Day"
+          ? Math.max(0, 8 - workedHrs)
+          : 0;
 
-        await supabase.from("attendances").upsert(
-          {
-            employee_id: Number(employeeId),
-            date: selectedDay.isoDate,
-            status: entryStatus,
-            leave_hours: leaveHrs,
-            total_worked_hours: workedHrs,
-            ...(signInIso ? { sign_in_time: signInIso } : {}),
-            ...(signOutIso ? { sign_out_time: signOutIso } : {}),
-            notes: entryNotes.trim() || `Logged ${entryStatus} by Admin`,
-          },
-          { onConflict: "employee_id,date" },
-        );
+        const payloadRow = {
+          employee_id: Number(employeeId),
+          date: selectedDay.isoDate,
+          status: entryStatus,
+          leave_hours: leaveHrs,
+          total_worked_hours: workedHrs,
+          sign_in_time: signInIso,
+          sign_out_time: signOutIso,
+          notes: entryNotes.trim() || `Logged ${entryStatus} by Admin`,
+        };
+
+        const { data: existingRow } = await supabase
+          .from("attendances")
+          .select("id")
+          .eq("employee_id", Number(employeeId))
+          .eq("date", selectedDay.isoDate)
+          .maybeSingle();
+
+        if (existingRow?.id) {
+          await supabase.from("attendances").update(payloadRow).eq("id", existingRow.id);
+        } else {
+          await supabase.from("attendances").insert(payloadRow);
+        }
       }
 
       toast.success(`Attendance saved for ${employeeName} (${selectedDay.isoDate})`);
@@ -448,12 +456,9 @@ export function EmployeeAttendanceSection({
   };
 
   const dotColorClass = (status: DayStatus) => {
-    if (status === "present" || status === "active") return "bg-emerald-500";
-    if (status === "late" || status === "break") return "bg-amber-500";
     if (status === "half_day") return "bg-rose-500";
-    if (status === "day_off") return "bg-violet-500";
-    if (status === "absent") return "bg-red-500";
-    return "bg-transparent";
+    if (status === "late" || status === "break") return "bg-amber-500";
+    return "";
   };
 
   const presentTotal = (summary?.present_days || 0) + (summary?.late_days || 0);
@@ -471,7 +476,7 @@ export function EmployeeAttendanceSection({
         </div>
         <div className="flex items-center flex-wrap gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Present
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-emerald-500" /> Present
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-amber-500" /> Late
@@ -480,10 +485,7 @@ export function EmployeeAttendanceSection({
             <span className="w-2 h-2 rounded-full bg-rose-500" /> Half Day
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-violet-500" /> Leave
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-red-500" /> Absent
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-red-500" /> Absent / Leave
           </span>
         </div>
       </div>
@@ -603,8 +605,7 @@ export function EmployeeAttendanceSection({
                       <option value="Present">Present</option>
                       <option value="Late">Late</option>
                       <option value="Half Day">Half Day</option>
-                      <option value="Full Day Leave">Full Day Leave</option>
-                      <option value="Absent">Absent</option>
+                      <option value="Absent">Absent / Leave</option>
                     </select>
                   </div>
 
@@ -616,7 +617,7 @@ export function EmployeeAttendanceSection({
                       type="time"
                       value={entryInTime}
                       onChange={(e) => setEntryInTime(e.target.value)}
-                      disabled={entryStatus === "Full Day Leave" || entryStatus === "Absent"}
+                      disabled={entryStatus === "Absent"}
                       className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-medium text-slate-900 dark:text-white disabled:opacity-50"
                     />
                   </div>
@@ -629,7 +630,7 @@ export function EmployeeAttendanceSection({
                       type="time"
                       value={entryOutTime}
                       onChange={(e) => setEntryOutTime(e.target.value)}
-                      disabled={entryStatus === "Full Day Leave" || entryStatus === "Absent"}
+                      disabled={entryStatus === "Absent"}
                       className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-medium text-slate-900 dark:text-white disabled:opacity-50"
                     />
                   </div>
@@ -718,9 +719,12 @@ export function EmployeeAttendanceSection({
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-0.5">
+          <div className="grid grid-cols-7 gap-1">
             {calendarCells.map((cell) => {
               const isSelected = selectedDay?.isoDate === cell.isoDate && cell.isCurrentMonth;
+              const isPresentBox = cell.isCurrentMonth && (cell.status === "present" || cell.status === "active");
+              const isAbsentBox = cell.isCurrentMonth && cell.status === "absent";
+              const dotClass = cell.isCurrentMonth ? dotColorClass(cell.status) : "";
               return (
                 <button
                   key={cell.isoDate}
@@ -731,18 +735,26 @@ export function EmployeeAttendanceSection({
                   className={`h-8 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition cursor-pointer ${
                     !cell.isCurrentMonth
                       ? "opacity-20 cursor-default"
-                      : isSelected
-                      ? "bg-sky-600 text-white shadow-sm"
+                      : isPresentBox
+                      ? "bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
+                      : isAbsentBox
+                      ? "bg-red-500 text-white shadow-xs hover:bg-red-600"
                       : cell.isToday
                       ? "border border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
                       : cell.isWeekend
                       ? "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                       : "text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  } ${
+                    isSelected
+                      ? isPresentBox || isAbsentBox
+                        ? "ring-2 ring-sky-600 ring-offset-1 dark:ring-offset-slate-950"
+                        : "ring-2 ring-sky-600 bg-sky-500/15 text-sky-700 dark:text-sky-300"
+                      : ""
                   }`}
                 >
                   <span className="leading-none">{cell.day}</span>
-                  {cell.isCurrentMonth && (
-                    <span className={`w-1 h-1 rounded-full ${dotColorClass(cell.status)}`} />
+                  {dotClass && (
+                    <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
                   )}
                 </button>
               );

@@ -846,6 +846,10 @@ export default function StaffShiftsPage() {
         onClose={() => setSelectedEmployee(null)}
         onToggleAttendance={handleToggleAttendance}
         onToggleBreak={handleToggleBreak}
+        onAttendanceUpdated={() => {
+          loadStaff();
+          loadActiveAttendance();
+        }}
         refreshKey={modalRefreshKey}
       />
 

@@ -27,6 +27,7 @@ export interface EmployeeAttendanceModalProps {
   onClose: () => void;
   onToggleAttendance?: (staff: StaffMember) => void;
   onToggleBreak?: (staff: StaffMember) => void;
+  onAttendanceUpdated?: () => void;
   refreshKey?: number;
 }
 
@@ -69,9 +70,9 @@ type DayStatus =
   | 'break'
   | 'late'
   | 'half_day'
-  | 'day_off'
   | 'absent'
   | 'weekend'
+  | 'unlogged'
   | 'scheduled';
 
 interface CalendarDayCell {
@@ -131,6 +132,7 @@ export default function EmployeeAttendanceModal({
   onClose,
   onToggleAttendance,
   onToggleBreak,
+  onAttendanceUpdated,
   refreshKey = 0,
 }: EmployeeAttendanceModalProps) {
   const [backendRecords, setBackendRecords] = useState<BackendAttendanceRecord[]>([]);
@@ -152,7 +154,7 @@ export default function EmployeeAttendanceModal({
   const [selectedIsoDate, setSelectedIsoDate] = useState<string>(todayIso);
 
   // Add / Edit Attendance Form State for selected day
-  const [entryStatus, setEntryStatus] = useState<'Present' | 'Late' | 'Half Day' | 'Full Day Leave' | 'Absent'>('Present');
+  const [entryStatus, setEntryStatus] = useState<'Present' | 'Late' | 'Half Day' | 'Absent'>('Present');
   const [entryInTime, setEntryInTime] = useState<string>('09:00');
   const [entryOutTime, setEntryOutTime] = useState<string>('17:00');
   const [entryNotes, setEntryNotes] = useState<string>('');
@@ -196,7 +198,9 @@ export default function EmployeeAttendanceModal({
     const rec = backendRecords.find((r) => r.date?.slice(0, 10) === selectedIsoDate);
     if (rec) {
       const st = rec.status;
-      if (st === 'Late' || st === 'Half Day' || st === 'Full Day Leave' || st === 'Absent') {
+      if (st === 'Full Day Leave' || st === 'Absent') {
+        setEntryStatus('Absent');
+      } else if (st === 'Late' || st === 'Half Day') {
         setEntryStatus(st);
       } else {
         setEntryStatus('Present');
@@ -318,11 +322,8 @@ export default function EmployeeAttendanceModal({
               : `Completed (${Number(todayRecord.total_worked_hours || 0).toFixed(1)}h)`,
         };
       }
-      if (todayRecord.status === 'Full Day Leave') {
-        return { time: 'On Leave', sub: 'Approved Full Day Leave' };
-      }
-      if (todayRecord.status === 'Absent') {
-        return { time: 'Absent', sub: 'Marked Absent Today' };
+      if (todayRecord.status === 'Full Day Leave' || todayRecord.status === 'Absent') {
+        return { time: 'Absent', sub: 'Marked Absent / Leave Today' };
       }
     }
     if (isActive) {
@@ -392,12 +393,9 @@ export default function EmployeeAttendanceModal({
         } else if (stLower.includes('late')) {
           status = 'late';
           statusLabel = 'Late';
-        } else if (stLower.includes('leave')) {
-          status = 'day_off';
-          statusLabel = 'Day Off';
-        } else if (stLower.includes('absent')) {
+        } else if (stLower.includes('leave') || stLower.includes('absent')) {
           status = 'absent';
-          statusLabel = 'Absent';
+          statusLabel = 'Absent / Leave';
         }
 
         const punchIn = formatLocalTime(rec.sign_in_iso, rec.sign_in_time);
@@ -474,8 +472,8 @@ export default function EmployeeAttendanceModal({
           isToday,
           isFuture: false,
           isWeekend: false,
-          status: isToday ? 'scheduled' : 'day_off',
-          statusLabel: isToday ? 'Pending' : 'Off / Unlogged',
+          status: isToday ? 'scheduled' : 'unlogged',
+          statusLabel: isToday ? 'Pending' : 'No Record',
           notes: isToday ? 'Not clocked in yet today' : 'No shift punch recorded',
         });
       }
@@ -529,8 +527,9 @@ export default function EmployeeAttendanceModal({
         notes: entryNotes.trim() || `Logged ${entryStatus} by Manager`,
       });
       if (res?.success) {
-        setStatusFeedback(`Saved ${selectedDayCell.isoDate} → ${entryStatus}`);
+        setStatusFeedback(`Saved ${selectedDayCell.isoDate} → ${entryStatus === 'Absent' ? 'Absent / Leave' : entryStatus}`);
         await loadMonthAttendance();
+        onAttendanceUpdated?.();
       } else {
         setStatusFeedback('Unable to save attendance entry. Please retry.');
       }
@@ -581,7 +580,7 @@ export default function EmployeeAttendanceModal({
           r.leave_hours && parseFloat(String(r.leave_hours)) > 0
             ? `${Number(r.leave_hours).toFixed(2)} hrs`
             : '0.00 hrs',
-        status: r.status || 'Present',
+        status: r.status === 'Full Day Leave' ? 'Absent / Leave' : r.status || 'Present',
         notes: r.notes || 'Standard shift operation',
       };
     });
@@ -741,7 +740,7 @@ export default function EmployeeAttendanceModal({
 
               <div className={styles.legendRow}>
                 <span className={styles.legendItem}>
-                  <span className={`${styles.legendDot} ${styles.dotPresent}`} /> Present
+                  <span className={`${styles.legendSwatch} ${styles.swatchPresent}`} /> Present
                 </span>
                 <span className={styles.legendItem}>
                   <span className={`${styles.legendDot} ${styles.dotLate}`} /> Late
@@ -750,10 +749,7 @@ export default function EmployeeAttendanceModal({
                   <span className={`${styles.legendDot} ${styles.dotHalfDay}`} /> Half Day
                 </span>
                 <span className={styles.legendItem}>
-                  <span className={`${styles.legendDot} ${styles.dotDayOff}`} /> Leave
-                </span>
-                <span className={styles.legendItem}>
-                  <span className={`${styles.legendDot} ${styles.dotAbsent}`} /> Absent
+                  <span className={`${styles.legendSwatch} ${styles.swatchAbsent}`} /> Absent / Leave
                 </span>
               </div>
             </div>
@@ -819,8 +815,7 @@ export default function EmployeeAttendanceModal({
                             <option value="Present">Present</option>
                             <option value="Late">Late</option>
                             <option value="Half Day">Half Day</option>
-                            <option value="Full Day Leave">Full Day Leave</option>
-                            <option value="Absent">Absent</option>
+                            <option value="Absent">Absent / Leave</option>
                           </select>
                         </div>
 
@@ -830,7 +825,7 @@ export default function EmployeeAttendanceModal({
                             type="time"
                             value={entryInTime}
                             onChange={(e) => setEntryInTime(e.target.value)}
-                            disabled={entryStatus === 'Full Day Leave' || entryStatus === 'Absent'}
+                            disabled={entryStatus === 'Absent'}
                             className={styles.formInput}
                           />
                         </div>
@@ -841,7 +836,7 @@ export default function EmployeeAttendanceModal({
                             type="time"
                             value={entryOutTime}
                             onChange={(e) => setEntryOutTime(e.target.value)}
-                            disabled={entryStatus === 'Full Day Leave' || entryStatus === 'Absent'}
+                            disabled={entryStatus === 'Absent'}
                             className={styles.formInput}
                           />
                         </div>
@@ -924,18 +919,22 @@ export default function EmployeeAttendanceModal({
                 <div className={styles.phoneDaysGrid}>
                   {calendarCells.map((cell) => {
                     const isSelected = selectedDayCell?.isoDate === cell.isoDate && cell.isCurrentMonth;
-                    const dotClass =
-                      cell.status === 'present' || cell.status === 'active'
-                        ? styles.dotPresent
-                        : cell.status === 'break' || cell.status === 'late'
-                        ? styles.dotLate
-                        : cell.status === 'half_day'
-                        ? styles.dotHalfDay
-                        : cell.status === 'day_off'
-                        ? styles.dotDayOff
+                    const boxClass =
+                      !cell.isCurrentMonth
+                        ? styles.phoneDayMuted
+                        : cell.status === 'present' || cell.status === 'active'
+                        ? styles.phoneDayPresentBox
                         : cell.status === 'absent'
-                        ? styles.dotAbsent
-                        : styles.dotNone;
+                        ? styles.phoneDayAbsentBox
+                        : cell.isWeekend
+                        ? styles.phoneDayWeekend
+                        : '';
+                    const dotClass =
+                      cell.status === 'half_day'
+                        ? styles.dotHalfDay
+                        : cell.status === 'late' || cell.status === 'break'
+                        ? styles.dotLate
+                        : '';
 
                     return (
                       <button
@@ -948,14 +947,12 @@ export default function EmployeeAttendanceModal({
                             ? `${cell.isoDate}: ${cell.statusLabel}${cell.punchIn ? ` (${cell.punchIn})` : ''}`
                             : undefined
                         }
-                        className={`${styles.phoneDayBtn} ${
-                          !cell.isCurrentMonth ? styles.phoneDayMuted : ''
-                        } ${cell.isWeekend && cell.isCurrentMonth ? styles.phoneDayWeekend : ''} ${
-                          cell.isToday ? styles.phoneDayToday : ''
+                        className={`${styles.phoneDayBtn} ${boxClass} ${
+                          cell.isToday && cell.isCurrentMonth ? styles.phoneDayToday : ''
                         } ${isSelected ? styles.phoneDaySelected : ''}`}
                       >
                         <span className={styles.phoneDayNumber}>{cell.day}</span>
-                        {cell.isCurrentMonth && (
+                        {cell.isCurrentMonth && dotClass && (
                           <span className={`${styles.phoneStatusDot} ${dotClass}`} />
                         )}
                       </button>
