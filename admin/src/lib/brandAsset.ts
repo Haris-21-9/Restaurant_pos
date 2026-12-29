@@ -24,20 +24,42 @@ export function resolveBrandAssetUrl(url?: unknown, fallback = ""): string {
   const backendOrigin = getBackendOrigin();
   const isHttpsPage =
     typeof window !== "undefined" && window.location.protocol === "https:";
+  const isVercelProd = backendOrigin.startsWith("https://");
+
+  const mapLegacyBrandingPath = (path: string): string => {
+    if (isVercelProd && path.startsWith("/storage/branding/")) {
+      const lower = path.toLowerCase();
+      return lower.includes("favicon")
+        ? `${backendOrigin}/api/branding/favicon`
+        : `${backendOrigin}/api/branding/logo`;
+    }
+    return `${backendOrigin}${path}`;
+  };
 
   const localMatch = trimmed.match(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i);
   if (localMatch) {
     const path = localMatch[3] || "";
     if (!path) return fallback;
-    return `${backendOrigin}${path}`;
+    return mapLegacyBrandingPath(path);
   }
 
   if (trimmed.startsWith("/storage/") || trimmed.startsWith("/api/branding/") || trimmed.startsWith("/branding/")) {
-    return `${backendOrigin}${trimmed}`;
+    return mapLegacyBrandingPath(trimmed);
   }
 
   if (trimmed.startsWith("/")) {
     return trimmed;
+  }
+
+  if (isVercelProd && trimmed.includes("/storage/branding/")) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.pathname.startsWith("/storage/branding/")) {
+        return mapLegacyBrandingPath(parsed.pathname);
+      }
+    } catch {
+      // ignore invalid URL
+    }
   }
 
   if (isHttpsPage && trimmed.startsWith("http://")) {

@@ -35,7 +35,7 @@ class SettingsController extends Controller
     }
 
     /**
-     * Rewrite legacy localhost/127.0.0.1 or relative asset URLs to the active backend origin.
+     * Rewrite legacy localhost/127.0.0.1 or missing /storage/branding paths to the active backend origin.
      */
     protected function normalizeAssetUrl(?string $url, string $appUrl, string $fallbackPath): string
     {
@@ -46,16 +46,34 @@ class SettingsController extends Controller
         if (str_starts_with($trimmed, 'data:') || str_starts_with($trimmed, 'blob:')) {
             return $trimmed;
         }
+
+        $path = $trimmed;
         if (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?(/.*)?$#i', $trimmed, $matches)) {
             $path = $matches[3] ?? $fallbackPath;
+        } elseif (str_starts_with($trimmed, 'http://') || str_starts_with($trimmed, 'https://')) {
+            $parsedPath = parse_url($trimmed, PHP_URL_PATH) ?: '';
+            if (str_starts_with($parsedPath, '/storage/branding/')) {
+                $path = $parsedPath;
+            } else {
+                if (str_starts_with($appUrl, 'https://') && str_starts_with($trimmed, 'http://')) {
+                    return 'https://' . substr($trimmed, 7);
+                }
+                return $trimmed;
+            }
+        }
+
+        if (str_starts_with($path, '/storage/branding/')) {
+            $relStoragePath = substr($path, strlen('/storage/'));
+            if (!file_exists(storage_path('app/public/' . $relStoragePath))) {
+                $isFavicon = str_contains(strtolower(basename($path)), 'favicon');
+                return $appUrl . ($isFavicon ? '/api/branding/favicon' : '/api/branding/logo');
+            }
+        }
+
+        if (str_starts_with($path, '/')) {
             return $appUrl . ($path !== '' ? $path : $fallbackPath);
         }
-        if (str_starts_with($trimmed, '/')) {
-            return $appUrl . $trimmed;
-        }
-        if (str_starts_with($appUrl, 'https://') && str_starts_with($trimmed, 'http://')) {
-            return 'https://' . substr($trimmed, 7);
-        }
+
         return $trimmed;
     }
 

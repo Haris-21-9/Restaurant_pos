@@ -8,13 +8,14 @@ describe("brandAsset URL sanitization", () => {
 
   it("rewrites localhost:8000 and 127.0.0.1:8000 URLs to the active backend origin", () => {
     const origin = getBackendOrigin();
+    const isProd = origin.startsWith("https://");
     expect(
       resolveBrandAssetUrl("http://localhost:8000/storage/branding/logo_1792872313_6add0f79b8e44.jfif"),
-    ).toBe(`${origin}/storage/branding/logo_1792872313_6add0f79b8e44.jfif`);
+    ).toBe(isProd ? `${origin}/api/branding/logo` : `${origin}/storage/branding/logo_1792872313_6add0f79b8e44.jfif`);
 
     expect(
       resolveBrandAssetUrl("http://127.0.0.1:8000/storage/branding/favicon_1792872314_6add0f7ac0e33.jfif"),
-    ).toBe(`${origin}/storage/branding/favicon_1792872314_6add0f7ac0e33.jfif`);
+    ).toBe(isProd ? `${origin}/api/branding/favicon` : `${origin}/storage/branding/favicon_1792872314_6add0f7ac0e33.jfif`);
   });
 
   it("resolves relative /storage/, /branding/, and /api/branding/ paths to backend origin", () => {

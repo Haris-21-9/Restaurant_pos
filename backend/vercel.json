@@ -20,6 +20,14 @@
       "dest": "/public/branding/$1"
     },
     {
+      "src": "/storage/branding/.*favicon.*",
+      "dest": "/public/branding/favicon.jfif"
+    },
+    {
+      "src": "/storage/branding/.*",
+      "dest": "/public/branding/logo.jfif"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.php"
     }
