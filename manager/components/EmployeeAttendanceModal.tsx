@@ -9,7 +9,6 @@ import {
   Clock,
   Phone,
   Mail,
-  Check,
   ChevronLeft,
   ChevronRight,
   UserCheck,
@@ -19,6 +18,7 @@ import {
   AlertCircle,
   Loader2,
   CalendarDays,
+  PlusCircle,
 } from 'lucide-react';
 
 export interface EmployeeAttendanceModalProps {
@@ -87,10 +87,6 @@ interface CalendarDayCell {
   punchIn?: string;
   punchOut?: string;
   hours?: string;
-  leaveHours?: number;
-  lateMinutes?: number;
-  overtimeHours?: number;
-  undertimeHours?: number;
   notes?: string;
   isActiveNow?: boolean;
 }
@@ -107,6 +103,13 @@ function formatLocalTime(iso?: string | null, fallback?: string | null): string 
     }
   }
   return fallback || undefined;
+}
+
+function formatTime24Input(iso?: string | null): string {
+  if (!iso) return '';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return '';
+  return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
 }
 
 function formatTime24To12(timeStr?: string | null): string {
@@ -145,10 +148,15 @@ export default function EmployeeAttendanceModal({
   }, [now]);
 
   const [viewYear, setViewYear] = useState<number>(now.getFullYear());
-  const [viewMonth, setViewMonth] = useState<number>(now.getMonth() + 1); // 1-12
+  const [viewMonth, setViewMonth] = useState<number>(now.getMonth() + 1);
   const [selectedIsoDate, setSelectedIsoDate] = useState<string>(todayIso);
 
-  // Reset calendar view to current month & today when modal opens for an employee
+  // Add / Edit Attendance Form State for selected day
+  const [entryStatus, setEntryStatus] = useState<'Present' | 'Late' | 'Half Day' | 'Full Day Leave' | 'Absent'>('Present');
+  const [entryInTime, setEntryInTime] = useState<string>('09:00');
+  const [entryOutTime, setEntryOutTime] = useState<string>('17:00');
+  const [entryNotes, setEntryNotes] = useState<string>('');
+
   useEffect(() => {
     if (isOpen) {
       const current = new Date();
@@ -183,7 +191,28 @@ export default function EmployeeAttendanceModal({
     loadMonthAttendance();
   }, [loadMonthAttendance, refreshKey]);
 
-  // Close on Escape key press
+  // Sync form fields when selecting a different date
+  useEffect(() => {
+    const rec = backendRecords.find((r) => r.date?.slice(0, 10) === selectedIsoDate);
+    if (rec) {
+      const st = rec.status;
+      if (st === 'Late' || st === 'Half Day' || st === 'Full Day Leave' || st === 'Absent') {
+        setEntryStatus(st);
+      } else {
+        setEntryStatus('Present');
+      }
+      setEntryInTime(formatTime24Input(rec.sign_in_iso) || '09:00');
+      setEntryOutTime(formatTime24Input(rec.sign_out_iso) || '17:00');
+      setEntryNotes(rec.notes || '');
+    } else {
+      setEntryStatus('Present');
+      setEntryInTime('09:00');
+      setEntryOutTime('17:00');
+      setEntryNotes('');
+    }
+    setStatusFeedback(null);
+  }, [selectedIsoDate, backendRecords]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -241,12 +270,10 @@ export default function EmployeeAttendanceModal({
     setSelectedIsoDate(todayIso);
   };
 
-  // Find today's record
   const todayRecord = useMemo(() => {
     return backendRecords.find((r) => r.date === todayIso);
   }, [backendRecords, todayIso]);
 
-  // Dynamic KPIs from real backend data
   const totalWorkedHours = useMemo(() => {
     if (backendSummary && typeof backendSummary.total_worked_hours === 'number') {
       return `${backendSummary.total_worked_hours.toFixed(1)} hrs`;
@@ -307,7 +334,6 @@ export default function EmployeeAttendanceModal({
     return { time: 'Off Shift', sub: 'Not Clocked In Today' };
   }, [todayRecord, isActive, isBreak, employee]);
 
-  // Build real Mon-Sun monthly calendar matrix (leading + current month + trailing cells)
   const calendarCells: CalendarDayCell[] = useMemo(() => {
     const recMap: Record<string, BackendAttendanceRecord> = {};
     backendRecords.forEach((r) => {
@@ -316,12 +342,10 @@ export default function EmployeeAttendanceModal({
 
     const firstDayOfMonth = new Date(viewYear, viewMonth - 1, 1);
     const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
-    // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
     const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
 
     const cells: CalendarDayCell[] = [];
 
-    // Leading padding days from previous month
     const prevMonthLastDay = new Date(viewYear, viewMonth - 1, 0).getDate();
     for (let i = startOffset - 1; i >= 0; i--) {
       const d = prevMonthLastDay - i;
@@ -341,10 +365,9 @@ export default function EmployeeAttendanceModal({
       });
     }
 
-    // Actual days of selected month
     for (let d = 1; d <= daysInMonth; d++) {
       const dt = new Date(viewYear, viewMonth - 1, d);
-      const dayOfWeek = dt.getDay(); // 0=Sun, 6=Sat
+      const dayOfWeek = dt.getDay();
       const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
       const dayPadded = String(d).padStart(2, '0');
       const isoDate = `${viewYear}-${String(viewMonth).padStart(2, '0')}-${dayPadded}`;
@@ -396,11 +419,7 @@ export default function EmployeeAttendanceModal({
           punchIn,
           punchOut,
           hours: hrsNum > 0 ? `${hrsNum.toFixed(1)}h` : rec.is_active_now ? 'Live' : undefined,
-          leaveHours: Number(rec.leave_hours || 0),
-          lateMinutes: Number(rec.late_minutes || 0),
-          overtimeHours: Number(rec.overtime_hours || 0),
-          undertimeHours: Number(rec.undertime_hours || 0),
-          notes: rec.notes || `${rec.status} (${rec.day_name || ''})`,
+          notes: rec.notes || `${rec.status}`,
           isActiveNow: Boolean(rec.is_active_now),
         });
       } else if (isToday && (isActive || isBreak)) {
@@ -431,7 +450,7 @@ export default function EmployeeAttendanceModal({
           isWeekend: true,
           status: 'weekend',
           statusLabel: 'Weekend',
-          notes: 'Weekend / Off-Peak Roster',
+          notes: 'Weekend / Rest Day',
         });
       } else if (isFuture) {
         cells.push({
@@ -462,7 +481,6 @@ export default function EmployeeAttendanceModal({
       }
     }
 
-    // Trailing padding days to complete the last week row (35 or 42 cells)
     const remainder = cells.length % 7;
     if (remainder !== 0) {
       const needed = 7 - remainder;
@@ -495,31 +513,32 @@ export default function EmployeeAttendanceModal({
     );
   }, [calendarCells, selectedIsoDate]);
 
-  const handleMarkDayStatus = async (
-    newStatus: 'Present' | 'Half Day' | 'Full Day Leave' | 'Absent'
-  ) => {
+  const handleSaveDayEntry = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!employee?.id || !selectedDayCell) return;
     setIsUpdatingDay(true);
     setStatusFeedback(null);
+    const includeTimes = entryStatus === 'Present' || entryStatus === 'Late' || entryStatus === 'Half Day';
     try {
       const res = await recordEmployeeLeave({
         employee_id: employee.id,
         date: selectedDayCell.isoDate,
-        status: newStatus,
-        notes: `Marked ${newStatus} by Manager`,
+        status: entryStatus,
+        sign_in_time: includeTimes ? entryInTime : undefined,
+        sign_out_time: includeTimes ? entryOutTime : undefined,
+        notes: entryNotes.trim() || `Logged ${entryStatus} by Manager`,
       });
       if (res?.success) {
-        setStatusFeedback(`Updated ${selectedDayCell.isoDate} → ${newStatus}`);
+        setStatusFeedback(`Saved ${selectedDayCell.isoDate} → ${entryStatus}`);
         await loadMonthAttendance();
       } else {
-        setStatusFeedback('Unable to update day status. Please try again.');
+        setStatusFeedback('Unable to save attendance entry. Please retry.');
       }
     } finally {
       setIsUpdatingDay(false);
     }
   };
 
-  // Shift history rows directly from real backend records for the selected month
   const shiftHistoryRows = useMemo(() => {
     return backendRecords.map((r) => {
       const schedStart = formatTime24To12(r.scheduled_start_time);
@@ -705,7 +724,7 @@ export default function EmployeeAttendanceModal({
             </div>
           </div>
 
-          {/* Professional Monthly Attendance Calendar Section */}
+          {/* Compact Right-Side Phone-Style Calendar + Left Attendance Entry Panel */}
           <div className={styles.attendanceChartSection}>
             <div className={styles.chartTopHeader}>
               <div className={styles.chartTitleArea}>
@@ -713,217 +732,245 @@ export default function EmployeeAttendanceModal({
                   <CalendarDays className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className={styles.chartTitle}>Monthly Attendance Calendar</h2>
+                  <h2 className={styles.chartTitle}>Attendance &amp; Daily Log</h2>
                   <p className={styles.chartSubtitle}>
-                    Click any date to inspect punch timestamps or update daily attendance status
+                    Select any date on the calendar to inspect or add/update attendance data
                   </p>
                 </div>
               </div>
 
-              <div className={styles.monthNavGroup}>
-                <button
-                  type="button"
-                  className={styles.monthNavBtn}
-                  onClick={handlePrevMonth}
-                  aria-label="Previous month"
-                  title="Previous month"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className={styles.monthDisplayPill}>
-                  {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-500" />}
-                  {monthTitle}
+              <div className={styles.legendRow}>
+                <span className={styles.legendItem}>
+                  <span className={`${styles.legendDot} ${styles.dotPresent}`} /> Present
                 </span>
-                <button
-                  type="button"
-                  className={styles.monthNavBtn}
-                  onClick={handleNextMonth}
-                  aria-label="Next month"
-                  title="Next month"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-                {!isViewingCurrentMonth && (
-                  <button
-                    type="button"
-                    className={styles.todayJumpBtn}
-                    onClick={handleJumpToday}
-                  >
-                    Today
-                  </button>
-                )}
+                <span className={styles.legendItem}>
+                  <span className={`${styles.legendDot} ${styles.dotLate}`} /> Late
+                </span>
+                <span className={styles.legendItem}>
+                  <span className={`${styles.legendDot} ${styles.dotHalfDay}`} /> Half Day
+                </span>
+                <span className={styles.legendItem}>
+                  <span className={`${styles.legendDot} ${styles.dotDayOff}`} /> Leave
+                </span>
+                <span className={styles.legendItem}>
+                  <span className={`${styles.legendDot} ${styles.dotAbsent}`} /> Absent
+                </span>
               </div>
             </div>
 
-            {/* Status Legend */}
-            <div className={styles.legendRow}>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotPresent}`} />
-                <span>Present / Active</span>
-              </div>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotLate}`} />
-                <span>Late</span>
-              </div>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotHalfDay}`} />
-                <span>Half Day</span>
-              </div>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotDayOff}`} />
-                <span>Day Off / Leave</span>
-              </div>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotAbsent}`} />
-                <span>Absent</span>
-              </div>
-              <div className={styles.legendItem}>
-                <span className={`${styles.legendDot} ${styles.dotWeekend}`} />
-                <span>Weekend</span>
-              </div>
-            </div>
+            <div className={styles.attendanceSplitGrid}>
+              {/* Left: Selected Date Details & Add/Update Attendance Form */}
+              <div className={styles.attendanceLeftPanel}>
+                {selectedDayCell && (
+                  <>
+                    <div className={styles.selectedDayHeader}>
+                      <div className={styles.selectedDayTitleRow}>
+                        <Calendar className="w-4 h-4 text-sky-500" />
+                        <strong className={styles.selectedDayDate}>
+                          {new Date(`${selectedDayCell.isoDate}T12:00:00`).toLocaleDateString('en-US', {
+                            weekday: 'long',
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                        </strong>
+                      </div>
+                      <span className={styles.selectedDayBadge}>{selectedDayCell.statusLabel}</span>
+                    </div>
 
-            {/* 7-Column Calendar Grid */}
-            <div className={styles.calendarGridWrapper}>
-              <div className={styles.calendarWeekdays}>
-                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((wd) => (
-                  <div key={wd} className={styles.weekdayHeaderCell}>
-                    {wd}
-                  </div>
-                ))}
-              </div>
-
-              <div className={styles.calendarDaysGrid}>
-                {calendarCells.map((cell) => {
-                  const isSelected = selectedDayCell?.isoDate === cell.isoDate && cell.isCurrentMonth;
-                  const cellStatusClass = !cell.isCurrentMonth
-                    ? styles.calCellMuted
-                    : cell.status === 'active'
-                    ? styles.calCellActive
-                    : cell.status === 'break'
-                    ? styles.calCellBreak
-                    : cell.status === 'present'
-                    ? styles.calCellPresent
-                    : cell.status === 'late'
-                    ? styles.calCellLate
-                    : cell.status === 'half_day'
-                    ? styles.calCellHalfDay
-                    : cell.status === 'day_off'
-                    ? styles.calCellDayOff
-                    : cell.status === 'absent'
-                    ? styles.calCellAbsent
-                    : cell.status === 'weekend'
-                    ? styles.calCellWeekend
-                    : styles.calCellScheduled;
-
-                  return (
-                    <button
-                      key={cell.isoDate}
-                      type="button"
-                      disabled={!cell.isCurrentMonth}
-                      onClick={() => cell.isCurrentMonth && setSelectedIsoDate(cell.isoDate)}
-                      className={`${styles.calendarDayCell} ${cellStatusClass} ${
-                        cell.isToday ? styles.calCellToday : ''
-                      } ${isSelected ? styles.calCellSelected : ''}`}
-                    >
-                      <div className={styles.calCellTop}>
-                        <span className={styles.calDayNum}>{cell.dayPadded}</span>
-                        {cell.isToday && <span className={styles.calTodayPill}>Today</span>}
-                        {!cell.isToday && cell.isCurrentMonth && (cell.status === 'present' || cell.status === 'active') && (
-                          <span className={styles.calCheckBadge}>
-                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                    <div className={styles.selectedDaySummaryBox}>
+                      {selectedDayCell.punchIn ? (
+                        <>
+                          <span>
+                            Punch In: <strong>{selectedDayCell.punchIn}</strong>
                           </span>
-                        )}
+                          <span>·</span>
+                          <span>
+                            Punch Out: <strong>{selectedDayCell.punchOut || '-'}</strong>
+                          </span>
+                          {selectedDayCell.hours && (
+                            <>
+                              <span>·</span>
+                              <span>
+                                Worked: <strong>{selectedDayCell.hours}</strong>
+                              </span>
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        <span>{selectedDayCell.notes || 'No attendance data recorded for this date.'}</span>
+                      )}
+                    </div>
+
+                    <form onSubmit={handleSaveDayEntry} className={styles.addEntryForm}>
+                      <div className={styles.addEntryTitleRow}>
+                        <PlusCircle className="w-3.5 h-3.5 text-sky-500" />
+                        <span>Add / Update Attendance for {selectedDayCell.isoDate}</span>
                       </div>
 
-                      {cell.isCurrentMonth && (
-                        <div className={styles.calCellBody}>
-                          <span className={styles.calStatusText}>{cell.statusLabel}</span>
-                          {cell.punchIn && (
-                            <span className={styles.calMetaText}>
-                              {cell.punchIn}
-                              {cell.hours ? ` · ${cell.hours}` : ''}
-                            </span>
-                          )}
+                      <div className={styles.formFieldsGrid}>
+                        <div className={styles.formField}>
+                          <label className={styles.formLabel}>Status</label>
+                          <select
+                            value={entryStatus}
+                            onChange={(e) => setEntryStatus(e.target.value as any)}
+                            className={styles.formInput}
+                          >
+                            <option value="Present">Present</option>
+                            <option value="Late">Late</option>
+                            <option value="Half Day">Half Day</option>
+                            <option value="Full Day Leave">Full Day Leave</option>
+                            <option value="Absent">Absent</option>
+                          </select>
                         </div>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
 
-            {/* Selected Day Inspector & Quick Supervisor Actions */}
-            {selectedDayCell && (
-              <div className={styles.selectedDayPanel}>
-                <div className={styles.selectedDayInfo}>
-                  <div className={styles.selectedDayTitleRow}>
-                    <Calendar className="w-4 h-4 text-sky-500" />
-                    <strong className={styles.selectedDayDate}>
-                      {new Date(`${selectedDayCell.isoDate}T12:00:00`).toLocaleDateString('en-US', {
-                        weekday: 'long',
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}
-                    </strong>
-                    <span className={styles.selectedDayBadge}>{selectedDayCell.statusLabel}</span>
-                  </div>
-                  <div className={styles.selectedDayMeta}>
-                    {selectedDayCell.punchIn ? (
-                      <>
-                        <span>
-                          Punch In: <strong>{selectedDayCell.punchIn}</strong>
-                        </span>
-                        <span>·</span>
-                        <span>
-                          Punch Out: <strong>{selectedDayCell.punchOut || '-'}</strong>
-                        </span>
-                        {selectedDayCell.hours && (
-                          <>
-                            <span>·</span>
-                            <span>
-                              Duration: <strong>{selectedDayCell.hours}</strong>
-                            </span>
-                          </>
-                        )}
-                      </>
-                    ) : (
-                      <span>{selectedDayCell.notes || 'No punch logged for this date'}</span>
-                    )}
-                  </div>
-                  {statusFeedback && (
-                    <div className={styles.statusFeedbackMsg}>{statusFeedback}</div>
-                  )}
-                </div>
+                        <div className={styles.formField}>
+                          <label className={styles.formLabel}>Clock In</label>
+                          <input
+                            type="time"
+                            value={entryInTime}
+                            onChange={(e) => setEntryInTime(e.target.value)}
+                            disabled={entryStatus === 'Full Day Leave' || entryStatus === 'Absent'}
+                            className={styles.formInput}
+                          />
+                        </div>
 
-                {!selectedDayCell.isFuture && (
-                  <div className={styles.quickMarkActions}>
-                    <span className={styles.quickMarkLabel}>Set Day Status:</span>
-                    {(['Present', 'Half Day', 'Full Day Leave', 'Absent'] as const).map(
-                      (statusOption) => (
+                        <div className={styles.formField}>
+                          <label className={styles.formLabel}>Clock Out</label>
+                          <input
+                            type="time"
+                            value={entryOutTime}
+                            onChange={(e) => setEntryOutTime(e.target.value)}
+                            disabled={entryStatus === 'Full Day Leave' || entryStatus === 'Absent'}
+                            className={styles.formInput}
+                          />
+                        </div>
+                      </div>
+
+                      <div className={styles.formNotesRow}>
+                        <input
+                          type="text"
+                          placeholder="Optional note (e.g., Covered extra evening rush, medical leave...)"
+                          value={entryNotes}
+                          onChange={(e) => setEntryNotes(e.target.value)}
+                          className={styles.formInput}
+                        />
                         <button
-                          key={statusOption}
-                          type="button"
+                          type="submit"
                           disabled={isUpdatingDay}
-                          onClick={() => handleMarkDayStatus(statusOption)}
-                          className={styles.quickMarkBtn}
+                          className={styles.saveEntryBtn}
                         >
-                          {statusOption === 'Full Day Leave' ? 'Leave' : statusOption}
+                          {isUpdatingDay ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              <span>Saving...</span>
+                            </>
+                          ) : (
+                            <span>Save Attendance</span>
+                          )}
                         </button>
-                      )
-                    )}
-                  </div>
+                      </div>
+
+                      {statusFeedback && (
+                        <div className={styles.statusFeedbackMsg}>{statusFeedback}</div>
+                      )}
+                    </form>
+                  </>
                 )}
               </div>
-            )}
+
+              {/* Right: Compact Phone-Style Monthly Calendar Card */}
+              <div className={styles.phoneCalendarCard}>
+                <div className={styles.phoneCalHeader}>
+                  <button
+                    type="button"
+                    className={styles.phoneNavBtn}
+                    onClick={handlePrevMonth}
+                    aria-label="Previous month"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <div className={styles.phoneMonthCenter}>
+                    {isLoading && <Loader2 className="w-3 h-3 animate-spin text-sky-500" />}
+                    <span className={styles.phoneMonthLabel}>{monthTitle}</span>
+                    {!isViewingCurrentMonth && (
+                      <button
+                        type="button"
+                        className={styles.phoneTodayBtn}
+                        onClick={handleJumpToday}
+                      >
+                        Today
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.phoneNavBtn}
+                    onClick={handleNextMonth}
+                    aria-label="Next month"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className={styles.phoneWeekdaysRow}>
+                  {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((wd, idx) => (
+                    <span key={idx} className={styles.phoneWeekdayCell}>
+                      {wd}
+                    </span>
+                  ))}
+                </div>
+
+                <div className={styles.phoneDaysGrid}>
+                  {calendarCells.map((cell) => {
+                    const isSelected = selectedDayCell?.isoDate === cell.isoDate && cell.isCurrentMonth;
+                    const dotClass =
+                      cell.status === 'present' || cell.status === 'active'
+                        ? styles.dotPresent
+                        : cell.status === 'break' || cell.status === 'late'
+                        ? styles.dotLate
+                        : cell.status === 'half_day'
+                        ? styles.dotHalfDay
+                        : cell.status === 'day_off'
+                        ? styles.dotDayOff
+                        : cell.status === 'absent'
+                        ? styles.dotAbsent
+                        : styles.dotNone;
+
+                    return (
+                      <button
+                        key={cell.isoDate}
+                        type="button"
+                        disabled={!cell.isCurrentMonth}
+                        onClick={() => cell.isCurrentMonth && setSelectedIsoDate(cell.isoDate)}
+                        title={
+                          cell.isCurrentMonth
+                            ? `${cell.isoDate}: ${cell.statusLabel}${cell.punchIn ? ` (${cell.punchIn})` : ''}`
+                            : undefined
+                        }
+                        className={`${styles.phoneDayBtn} ${
+                          !cell.isCurrentMonth ? styles.phoneDayMuted : ''
+                        } ${cell.isWeekend && cell.isCurrentMonth ? styles.phoneDayWeekend : ''} ${
+                          cell.isToday ? styles.phoneDayToday : ''
+                        } ${isSelected ? styles.phoneDaySelected : ''}`}
+                      >
+                        <span className={styles.phoneDayNumber}>{cell.day}</span>
+                        {cell.isCurrentMonth && (
+                          <span className={`${styles.phoneStatusDot} ${dotClass}`} />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Recent Shifts & Punch History Table */}
           <div className={styles.shiftHistorySection}>
             <div className={styles.sectionHeader}>
               <div>
-                <h3 className={styles.sectionTitle}>Shift History & Punch Records ({monthTitle})</h3>
+                <h3 className={styles.sectionTitle}>Shift History &amp; Punch Records ({monthTitle})</h3>
                 <span className={styles.sectionSubtitle}>
                   Individual clock-in, clock-out timestamps, shift hours, and leave breakdown
                 </span>

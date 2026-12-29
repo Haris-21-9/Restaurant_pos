@@ -574,8 +574,10 @@ export async function toggleEmployeeBreak(employeeId: string | number, nextStatu
 export async function recordEmployeeLeave(payload: {
   employee_id: string | number;
   date: string;
-  status: 'Present' | 'Half Day' | 'Full Day Leave' | 'Absent';
+  status: 'Present' | 'Late' | 'Half Day' | 'Full Day Leave' | 'Absent';
   leave_hours?: number;
+  sign_in_time?: string;
+  sign_out_time?: string;
   notes?: string;
 }) {
   try {

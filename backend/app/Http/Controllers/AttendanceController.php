@@ -635,12 +635,14 @@ class AttendanceController extends Controller
     public function recordLeave(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'user_id'     => 'nullable|integer',
-            'employee_id' => 'nullable|integer',
-            'date'        => 'required|date',
-            'status'      => 'required|in:Full Day Leave,Half Day,Absent,Present',
-            'leave_hours' => 'nullable|numeric|min:0',
-            'notes'       => 'nullable|string|max:500',
+            'user_id'       => 'nullable|integer',
+            'employee_id'   => 'nullable|integer',
+            'date'          => 'required|date',
+            'status'        => 'required|in:Full Day Leave,Half Day,Absent,Present,Late',
+            'leave_hours'   => 'nullable|numeric|min:0',
+            'sign_in_time'  => 'nullable|string|max:40',
+            'sign_out_time' => 'nullable|string|max:40',
+            'notes'         => 'nullable|string|max:500',
         ]);
 
         [$employee, $user] = $this->resolveEmployeeAndUser($request);
@@ -652,29 +654,67 @@ class AttendanceController extends Controller
             ], 422);
         }
 
-        [, , $scheduledDuration] = $this->parseShiftTimings($employee?->shift_timing);
+        [$schedStart, $schedEnd, $scheduledDuration] = $this->parseShiftTimings($employee?->shift_timing);
 
-        $leaveHours = isset($validated['leave_hours'])
-            ? (float) $validated['leave_hours']
-            : ($validated['status'] === 'Full Day Leave' ? $scheduledDuration : ($scheduledDuration * 0.5));
-
+        $dateStr = Carbon::parse($validated['date'])->toDateString();
         $attendance = Attendance::firstOrNew([
-            'date' => $validated['date'],
+            'date'        => $dateStr,
             'employee_id' => $employee?->id,
         ]);
 
-        $attendance->user_id            = $user?->id ?? $attendance->user_id;
-        $attendance->status             = $validated['status'];
-        $attendance->leave_hours        = $leaveHours;
-        $attendance->total_worked_hours = $validated['status'] === 'Full Day Leave' || $validated['status'] === 'Absent'
-            ? 0.00
-            : $attendance->total_worked_hours;
-        $attendance->notes              = $validated['notes'] ?? $attendance->notes;
+        $signInObj = null;
+        $signOutObj = null;
+        if (!empty($validated['sign_in_time'])) {
+            try {
+                $signInObj = Carbon::parse($dateStr . ' ' . $validated['sign_in_time']);
+            } catch (\Throwable $e) {}
+        }
+        if (!empty($validated['sign_out_time'])) {
+            try {
+                $signOutObj = Carbon::parse($dateStr . ' ' . $validated['sign_out_time']);
+                if ($signInObj && $signOutObj->lessThanOrEqualTo($signInObj)) {
+                    $signOutObj->addDay();
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        $workedHours = $attendance->total_worked_hours ?? 0.00;
+        if ($signInObj && $signOutObj) {
+            $workedHours = round(max(0, $signInObj->diffInMinutes($signOutObj)) / 60, 2);
+        } elseif ($validated['status'] === 'Full Day Leave' || $validated['status'] === 'Absent') {
+            $workedHours = 0.00;
+        } elseif ($validated['status'] === 'Present' && (float) $workedHours === 0.0) {
+            $workedHours = $scheduledDuration;
+        } elseif ($validated['status'] === 'Half Day' && (float) $workedHours === 0.0) {
+            $workedHours = round($scheduledDuration * 0.5, 2);
+        }
+
+        $leaveHours = isset($validated['leave_hours'])
+            ? (float) $validated['leave_hours']
+            : match ($validated['status']) {
+                'Full Day Leave', 'Absent' => $scheduledDuration,
+                'Half Day' => round(max(0, $scheduledDuration - (float) $workedHours), 2),
+                default => 0.00,
+            };
+
+        $attendance->user_id              = $user?->id ?? $attendance->user_id;
+        $attendance->scheduled_start_time = $attendance->scheduled_start_time ?: $schedStart;
+        $attendance->scheduled_end_time   = $attendance->scheduled_end_time ?: $schedEnd;
+        if ($signInObj) {
+            $attendance->sign_in_time = $signInObj;
+        }
+        if ($signOutObj) {
+            $attendance->sign_out_time = $signOutObj;
+        }
+        $attendance->status               = $validated['status'];
+        $attendance->leave_hours          = $leaveHours;
+        $attendance->total_worked_hours   = $workedHours;
+        $attendance->notes                = $validated['notes'] ?? ($attendance->notes ?: "Recorded {$validated['status']} by supervisor");
         $attendance->save();
 
         return response()->json([
             'success'    => true,
-            'message'    => "Leave recorded for {$attendance->date->toDateString()} as '{$attendance->status}' ({$attendance->leave_hours} hrs).",
+            'message'    => "Attendance updated for {$dateStr} as '{$attendance->status}'.",
             'attendance' => $attendance,
         ]);
     }

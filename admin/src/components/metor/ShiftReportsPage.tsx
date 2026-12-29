@@ -76,7 +76,32 @@ export function ShiftReportsPage() {
 
   // Client filtering & sorting
   const filteredList = useMemo(() => {
-    let list = [...rawList];
+    let list = rawList.map((item) => {
+      const mins = Number(item.total_minutes ?? (item as any).duration_minutes ?? 0);
+      const hrs = Number.isFinite(Number(item.total_hours))
+        ? Number(item.total_hours)
+        : Number((mins / 60).toFixed(1));
+      const count = Number(item.shifts_count ?? 0);
+      const status =
+        item.status ||
+        ((item as any).is_active_now
+          ? "Active"
+          : count > 0
+          ? "Completed"
+          : "No Shifts");
+
+      return {
+        ...item,
+        user_name: item.user_name || (item as any).cashier_name || `Staff #${item.user_id || "—"}`,
+        role: item.role || (item as any).cashier_role || "Employee",
+        month: item.month || MONTHS.find((m) => m.value === selectedMonth)?.label || "—",
+        year: item.year || Number(selectedYear),
+        total_minutes: mins,
+        total_hours: hrs,
+        shifts_count: count,
+        status,
+      };
+    });
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
@@ -89,7 +114,7 @@ export function ShiftReportsPage() {
     }
 
     if (roleFilter !== "all") {
-      list = list.filter((item) => item.role.toLowerCase() === roleFilter.toLowerCase());
+      list = list.filter((item) => item.role.toLowerCase().includes(roleFilter.toLowerCase()));
     }
 
     list.sort((a, b) => {
@@ -105,14 +130,18 @@ export function ShiftReportsPage() {
     });
 
     return list;
-  }, [rawList, searchQuery, roleFilter, sortBy, sortOrder]);
+  }, [rawList, searchQuery, roleFilter, sortBy, sortOrder, selectedMonth, selectedYear]);
 
   // Aggregate KPI summary
   const summaryMetrics = useMemo(() => {
     const totalHours = filteredList.reduce((acc, curr) => acc + Number(curr.total_hours || 0), 0);
-    const totalMinutes = filteredList.reduce((acc, curr) => acc + Number(curr.total_minutes || (curr as any).duration_minutes || 0), 0);
+    const totalMinutes = filteredList.reduce((acc, curr) => acc + Number(curr.total_minutes || 0), 0);
     const totalShifts = filteredList.reduce((acc, curr) => acc + Number(curr.shifts_count || 0), 0);
-    const distinctUsers = new Set(filteredList.map((i) => i.user_id)).size;
+    const activeStaffUsers = new Set(
+      filteredList
+        .filter((i) => Number(i.shifts_count || 0) > 0 || i.status === "Active" || i.status === "On Break")
+        .map((i) => i.user_id)
+    ).size;
     const avgShiftMinutes = totalShifts > 0 ? Math.round(totalMinutes / totalShifts) : 0;
     const avgShiftHours = (avgShiftMinutes / 60).toFixed(1);
 
@@ -120,7 +149,7 @@ export function ShiftReportsPage() {
       totalHours: totalHours.toFixed(1),
       totalMinutes,
       totalShifts,
-      distinctUsers,
+      distinctUsers: activeStaffUsers,
       avgShiftHours,
     };
   }, [filteredList]);
@@ -505,10 +534,23 @@ export function ShiftReportsPage() {
 
                       {/* Status */}
                       <td className="text-center">
-                        <span className="status-badge active">
-                          <span className="status-dot" />
-                          Active
-                        </span>
+                        {(() => {
+                          const st = String(item.status || "No Shifts");
+                          const stLower = st.toLowerCase();
+                          const badgeMod = stLower.includes("active")
+                            ? "active"
+                            : stLower.includes("break")
+                            ? "break"
+                            : stLower.includes("completed")
+                            ? "completed"
+                            : "inactive";
+                          return (
+                            <span className={`status-badge ${badgeMod}`}>
+                              <span className="status-dot" />
+                              {st}
+                            </span>
+                          );
+                        })()}
                       </td>
                     </tr>
                   );

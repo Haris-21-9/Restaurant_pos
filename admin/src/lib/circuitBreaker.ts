@@ -84,7 +84,7 @@ export async function isBackendOnline(): Promise<boolean> {
   inflightProbe = (async () => {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 1200);
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
 
       // Probe /settings endpoint
       const response = await fetch(`${API_BASE}/settings`, {

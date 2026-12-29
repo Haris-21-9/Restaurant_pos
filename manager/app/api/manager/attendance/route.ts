@@ -430,7 +430,14 @@ export async function POST(request: NextRequest) {
     if (action === 'record-leave') {
       const targetDate = String(body.date || new Date().toISOString().slice(0, 10));
       const leaveStatus = String(body.status || 'Full Day Leave');
-      const leaveHours = body.leave_hours ?? (leaveStatus === 'Full Day Leave' ? 8 : leaveStatus === 'Half Day' ? 4 : 0);
+      let workedHrs = leaveStatus === 'Present' || leaveStatus === 'Late' ? 8 : leaveStatus === 'Half Day' ? 4 : 0;
+      const signInIso = body.sign_in_time ? new Date(`${targetDate}T${body.sign_in_time}`).toISOString() : null;
+      const signOutIso = body.sign_out_time ? new Date(`${targetDate}T${body.sign_out_time}`).toISOString() : null;
+      if (signInIso && signOutIso) {
+        const diff = (new Date(signOutIso).getTime() - new Date(signInIso).getTime()) / 3600000;
+        if (diff > 0) workedHrs = Number(diff.toFixed(2));
+      }
+      const leaveHours = body.leave_hours ?? (leaveStatus === 'Full Day Leave' || leaveStatus === 'Absent' ? 8 : leaveStatus === 'Half Day' ? Math.max(0, 8 - workedHrs) : 0);
 
       await supabase.from('attendances').upsert(
         {
@@ -438,7 +445,9 @@ export async function POST(request: NextRequest) {
           date: targetDate,
           status: leaveStatus,
           leave_hours: leaveHours,
-          total_worked_hours: leaveStatus === 'Present' ? 8 : 0,
+          total_worked_hours: workedHrs,
+          ...(signInIso ? { sign_in_time: signInIso } : {}),
+          ...(signOutIso ? { sign_out_time: signOutIso } : {}),
           notes: body.notes || `Updated by Manager (${leaveStatus})`,
         },
         { onConflict: 'employee_id,date' }

@@ -40,6 +40,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { EmployeeAttendanceSection } from "./EmployeeAttendanceSection";
 import "./EmployeeManagementPage.css";
 
 interface Employee {
@@ -1765,6 +1766,14 @@ export function EmployeeManagementPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* ===================== INDIVIDUAL ATTENDANCE & CALENDAR SECTION ===================== */}
+                <EmployeeAttendanceSection
+                  employeeId={viewEmployee.id}
+                  employeeName={viewEmployee.name}
+                  employeeStatus={viewEmployee.status}
+                  shiftTiming={viewEmployee.shiftTiming}
+                />
 
                 {/* ===================== ASSIGNED INVOICES & ORDERS LEDGER ===================== */}
                 <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5">

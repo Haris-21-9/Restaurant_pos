@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Employee Individual Attendance & Calendar Shift Details Modal
+   Employee Individual Attendance & Compact Phone-Style Calendar Modal
    ========================================================================== */
 
 .modalOverlay {
@@ -35,9 +35,9 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26), 0 4px 16px rgba(0, 0, 0, 0.1);
   border-radius: 18px;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1060px;
   max-height: 94vh;
-  height: min(94vh, 920px);
+  height: min(94vh, 900px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 26px;
+  padding: 16px 24px;
   border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   background: var(--bg-badge, rgba(0, 0, 0, 0.015));
 }
@@ -69,23 +69,22 @@
 .profileHeaderLeft {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .avatarBox {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
   background: linear-gradient(135deg, rgba(2, 132, 199, 0.18) 0%, rgba(56, 189, 248, 0.1) 100%);
   border: 2px solid rgba(56, 189, 248, 0.4);
   color: #0284c7;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
 }
 
 .empMetaGroup {
@@ -102,15 +101,14 @@
 }
 
 .empName {
-  font-size: 1.22rem;
+  font-size: 1.18rem;
   font-weight: 750;
   color: var(--text-primary);
   margin: 0;
-  letter-spacing: -0.01em;
 }
 
 .empCode {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 650;
   color: var(--text-secondary);
   background: var(--bg-badge, rgba(0, 0, 0, 0.04));
@@ -124,7 +122,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .rolePill {
@@ -134,7 +132,7 @@
   background: rgba(2, 132, 199, 0.12);
   color: #0284c7;
   font-weight: 650;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
 
 .deptText {
@@ -145,15 +143,15 @@
 .headerRightGroup {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .closeBtn {
   background: var(--bg-badge, rgba(0, 0, 0, 0.04));
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   color: var(--text-secondary);
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -174,10 +172,10 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 26px;
+  padding: 18px 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -187,11 +185,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   border-radius: 10px;
   background: var(--bg-badge, rgba(0, 0, 0, 0.02));
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.06));
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .contactItem {
@@ -215,23 +213,22 @@
 /* 4 KPI Metrics */
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 12px;
 }
 
 .metricCard {
-  padding: 14px 16px;
+  padding: 13px 15px;
   border-radius: 12px;
   background: var(--bg-card);
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  gap: 3px;
 }
 
 .metricLabel {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 650;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -246,27 +243,27 @@
 }
 
 .metricVal {
-  font-size: 1.4rem;
+  font-size: 1.32rem;
   font-weight: 750;
   color: var(--text-primary);
   line-height: 1.15;
 }
 
 .metricSub {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 /* ==========================================================================
-   Professional Monthly Attendance Calendar Section
+   Attendance Section: Left Add/Inspector Panel + Right Phone-Style Calendar
    ========================================================================== */
 .attendanceChartSection {
   border-radius: 16px;
   background: var(--bg-card);
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
-  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -277,19 +274,19 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .chartTitleArea {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .calendarIconBadge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: rgba(2, 132, 199, 0.12);
   color: #0284c7;
   display: flex;
@@ -299,101 +296,37 @@
 }
 
 .chartTitle {
-  font-size: 1.06rem;
+  font-size: 1rem;
   font-weight: 750;
   color: var(--text-primary);
   margin: 0;
-  letter-spacing: -0.01em;
 }
 
 .chartSubtitle {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
-  margin: 2px 0 0 0;
+  margin: 1px 0 0 0;
 }
 
-.monthNavGroup {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.monthNavBtn {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
-  background: var(--bg-badge, rgba(0, 0, 0, 0.03));
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.monthNavBtn:hover {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #0284c7;
-}
-
-.monthDisplayPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 148px;
-  justify-content: center;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  background: var(--bg-badge, rgba(0, 0, 0, 0.04));
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
-}
-
-.todayJumpBtn {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid rgba(2, 132, 199, 0.35);
-  background: rgba(2, 132, 199, 0.1);
-  color: #0284c7;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.todayJumpBtn:hover {
-  background: #0284c7;
-  color: #ffffff;
-}
-
-/* Legend Row */
 .legendRow {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--bg-badge, rgba(0, 0, 0, 0.02));
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
+  gap: 12px;
 }
 
 .legendItem {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
+  gap: 5px;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   font-weight: 600;
 }
 
 .legendDot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -407,8 +340,7 @@
 }
 
 .dotHalfDay {
-  background: linear-gradient(to right, transparent 50%, #f43f5e 50%);
-  border: 1.5px solid #f43f5e;
+  background: #f43f5e;
 }
 
 .dotDayOff {
@@ -419,320 +351,329 @@
   background: #ef4444;
 }
 
-.dotWeekend {
-  background: #cbd5e1;
+.dotNone {
+  background: transparent;
 }
 
-/* Calendar 7-Column Matrix */
-.calendarGridWrapper {
+/* Split Grid: Left Entry/Details + Right Compact Phone Calendar */
+.attendanceSplitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 304px;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .attendanceSplitGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.attendanceLeftPanel {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.calendarWeekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.weekdayHeaderCell {
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
-  padding: 6px 4px;
-}
-
-.calendarDaysGrid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.calendarDayCell {
-  min-height: 76px;
-  padding: 8px 9px;
-  border-radius: 11px;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg-badge, rgba(148, 163, 184, 0.06));
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
-  background: var(--bg-card);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  position: relative;
 }
 
-.calendarDayCell:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
-  border-color: rgba(2, 132, 199, 0.45);
-}
-
-.calCellMuted {
-  opacity: 0.32;
-  cursor: default;
-  background: var(--bg-badge, rgba(0, 0, 0, 0.02));
-}
-
-.calCellPresent {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.28);
-}
-
-.calCellActive {
-  background: rgba(16, 185, 129, 0.14);
-  border-color: rgba(16, 185, 129, 0.5);
-  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.25);
-}
-
-.calCellBreak {
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.4);
-}
-
-.calCellLate {
-  background: rgba(249, 115, 22, 0.1);
-  border-color: rgba(249, 115, 22, 0.35);
-}
-
-.calCellHalfDay {
-  background: rgba(244, 63, 94, 0.09);
-  border-color: rgba(244, 63, 94, 0.32);
-}
-
-.calCellDayOff {
-  background: rgba(139, 92, 246, 0.08);
-  border-color: rgba(139, 92, 246, 0.25);
-}
-
-.calCellAbsent {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.35);
-}
-
-.calCellWeekend {
-  background: var(--bg-badge, rgba(148, 163, 184, 0.08));
-  border-color: var(--border-color, rgba(148, 163, 184, 0.18));
-}
-
-.calCellScheduled {
-  border-style: dashed;
-  border-color: var(--border-color, rgba(148, 163, 184, 0.3));
-}
-
-.calCellToday {
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 1.5px rgba(2, 132, 199, 0.4);
-}
-
-.calCellSelected {
-  outline: 2px solid #0284c7;
-  outline-offset: 1px;
-}
-
-.calCellTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
-
-.calDayNum {
-  font-size: 0.8rem;
-  font-weight: 750;
-  color: var(--text-primary);
-}
-
-.calTodayPill {
-  font-size: 0.62rem;
-  font-weight: 750;
-  padding: 1px 6px;
-  border-radius: 9999px;
-  background: #0284c7;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-}
-
-.calCheckBadge {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #10b981;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.calCellBody {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 6px;
-}
-
-.calStatusText {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.calCellPresent .calStatusText,
-.calCellActive .calStatusText {
-  color: #059669;
-}
-
-.calCellBreak .calStatusText {
-  color: #d97706;
-}
-
-.calCellLate .calStatusText {
-  color: #ea580c;
-}
-
-.calCellHalfDay .calStatusText {
-  color: #e11d48;
-}
-
-.calCellDayOff .calStatusText {
-  color: #7c3aed;
-}
-
-.calCellAbsent .calStatusText {
-  color: #dc2626;
-}
-
-.calCellWeekend .calStatusText,
-.calCellScheduled .calStatusText {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.calMetaText {
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Selected Day Inspector Panel */
-.selectedDayPanel {
+.selectedDayHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--bg-badge, rgba(2, 132, 199, 0.04));
-  border: 1px solid var(--border-color, rgba(2, 132, 199, 0.16));
-}
-
-.selectedDayInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .selectedDayTitleRow {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 8px;
 }
 
 .selectedDayDate {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .selectedDayBadge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 9999px;
   background: rgba(2, 132, 199, 0.12);
   color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.25);
 }
 
-.selectedDayMeta {
+.selectedDaySummaryBox {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.78rem;
   color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.07));
 }
 
-.statusFeedbackMsg {
-  font-size: 0.75rem;
-  font-weight: 650;
-  color: #10b981;
-  margin-top: 2px;
+.addEntryForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color, rgba(0, 0, 0, 0.1));
 }
 
-.quickMarkActions {
+.addEntryTitleRow {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.quickMarkLabel {
-  font-size: 0.74rem;
-  font-weight: 650;
+.formFieldsGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .formFieldsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
-  margin-right: 4px;
 }
 
-.quickMarkBtn {
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 0.74rem;
-  font-weight: 650;
+.formInput {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
   background: var(--bg-card);
   color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  outline: none;
+  width: 100%;
+}
+
+.formInput:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+.formInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formNotesRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saveEntryBtn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+
+.saveEntryBtn:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.saveEntryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statusFeedbackMsg {
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: #10b981;
+}
+
+/* ==========================================================================
+   Right Column: Compact Phone-Style Monthly Calendar Widget (~304px)
+   ========================================================================== */
+.phoneCalendarCard {
+  width: 100%;
+  max-width: 304px;
+  justify-self: end;
+  border-radius: 18px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .phoneCalendarCard {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+.phoneCalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.phoneNavBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+  background: var(--bg-badge, rgba(0, 0, 0, 0.03));
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.quickMarkBtn:hover:not(:disabled) {
+.phoneNavBtn:hover {
   background: #0284c7;
   color: #ffffff;
   border-color: #0284c7;
 }
 
-.quickMarkBtn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+.phoneMonthCenter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-@media (max-width: 720px) {
-  .calendarDaysGrid,
-  .calendarWeekdays {
-    gap: 4px;
-  }
+.phoneMonthLabel {
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--text-primary);
+}
 
-  .calendarDayCell {
-    min-height: 62px;
-    padding: 5px 6px;
-  }
+.phoneTodayBtn {
+  padding: 2px 7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-  .calTodayPill {
-    display: none;
-  }
+.phoneWeekdaysRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  padding: 2px 0;
+}
+
+.phoneWeekdayCell {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.phoneDaysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.phoneDayBtn {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  padding: 0;
+}
+
+.phoneDayBtn:hover:not(:disabled) {
+  background: rgba(2, 132, 199, 0.1);
+}
+
+.phoneDayMuted {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.phoneDayWeekend .phoneDayNumber {
+  color: var(--text-secondary);
+}
+
+.phoneDayToday {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.phoneDaySelected {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.32);
+}
+
+.phoneDaySelected .phoneDayNumber {
+  color: #ffffff !important;
+}
+
+.phoneDayNumber {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.phoneStatusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
 }
 
 /* ==========================================================================
@@ -748,7 +689,7 @@
 }
 
 .sectionHeader {
-  padding: 14px 20px;
+  padding: 13px 18px;
   border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   display: flex;
   align-items: center;
@@ -758,14 +699,14 @@
 }
 
 .sectionTitle {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
 }
 
 .sectionSubtitle {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
 }
 
@@ -777,7 +718,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   text-align: left;
 }
 
@@ -786,8 +727,8 @@
 }
 
 .th {
-  padding: 10px 16px;
-  font-size: 0.72rem;
+  padding: 9px 14px;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -806,14 +747,14 @@
 }
 
 .td {
-  padding: 11px 16px;
+  padding: 10px 14px;
   vertical-align: middle;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
 .emptyTableCell {
-  padding: 28px 16px;
+  padding: 24px 16px;
   text-align: center;
   color: var(--text-secondary);
 }
@@ -822,7 +763,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -833,7 +774,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -908,7 +849,7 @@
 /* Modal Footer */
 .modalFooter {
   flex-shrink: 0;
-  padding: 14px 26px;
+  padding: 13px 24px;
   border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   display: flex;
   align-items: center;
@@ -928,7 +869,7 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));

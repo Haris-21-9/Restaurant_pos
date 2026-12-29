@@ -638,6 +638,7 @@ class ShiftController extends \App\Http\Controllers\Controller
                         'total_hours'      => 0.0,
                         'shifts_count'     => 0,
                         'dates'            => [],
+                        'has_open_shift'   => false,
                     ];
                 }
             }
@@ -692,6 +693,7 @@ class ShiftController extends \App\Http\Controllers\Controller
                         'total_hours'      => 0.0,
                         'shifts_count'     => 0,
                         'dates'            => [],
+                        'has_open_shift'   => false,
                     ];
                 }
 
@@ -699,13 +701,35 @@ class ShiftController extends \App\Http\Controllers\Controller
                 $records[$bucketKey]['total_minutes'] += $durationMins;
                 $records[$bucketKey]['shifts_count'] += 1;
                 $records[$bucketKey]['dates'][] = $dt->toDateString();
+                if ($s->clock_in && !$s->clock_out && Carbon::parse($s->clock_in)->isToday()) {
+                    $records[$bucketKey]['has_open_shift'] = true;
+                }
             }
 
-            // Finalize totals and days count
-            $finalList = collect($records)->map(function ($item) {
+            // Index employees by id for live duty status lookup
+            $empById = $employees->keyBy('id');
+
+            // Finalize totals, days count, and real shift status
+            $finalList = collect($records)->map(function ($item) use ($empById) {
                 $item['total_hours'] = round($item['duration_minutes'] / 60, 1);
                 $item['days'] = count(array_unique($item['dates']));
-                unset($item['dates']);
+                $emp = $empById->get($item['employee_id'] ?? $item['user_id']);
+                $empStatusLower = strtolower(trim((string) ($emp->status ?? '')));
+                $isActiveNow = !empty($item['has_open_shift']) || $empStatusLower === 'on duty' || $empStatusLower === 'active';
+                $isOnBreak = $empStatusLower === 'on break' || $empStatusLower === 'break';
+
+                if ($isOnBreak) {
+                    $item['status'] = 'On Break';
+                } elseif ($isActiveNow) {
+                    $item['status'] = 'Active';
+                } elseif ((int) ($item['shifts_count'] ?? 0) > 0) {
+                    $item['status'] = 'Completed';
+                } else {
+                    $item['status'] = 'No Shifts';
+                }
+                $item['is_active_now'] = $isActiveNow;
+
+                unset($item['dates'], $item['has_open_shift']);
                 return $item;
             })->values();
 
