@@ -167,9 +167,13 @@ export async function GET(request: NextRequest) {
         });
 
         const evalTotal = present + late;
+        const safeEmployee = empRow ? { ...empRow } : { id: userId };
+        if ('password' in safeEmployee) {
+          delete safeEmployee.password;
+        }
         return NextResponse.json({
           success: true,
-          employee: empRow || { id: userId },
+          employee: safeEmployee,
           period: {
             month,
             month_name: new Date(year, month - 1, 1).toLocaleString('en-US', { month: 'long' }),
